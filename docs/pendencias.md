@@ -107,14 +107,14 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P86 | Rodas de liga leve: refazer a traseira e fazer a dianteira em 3D detalhado, pelas fotos | 3D | feito (31/12/2026) |
 | P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | feito (31/12/2026) |
 | P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
-| P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
+| P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | feito (31/12/2026) |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026) |
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
 | P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
 | P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | aberta |
-| P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | aberta |
+| P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | feito (31/12/2026) |
 | P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | aberta |
 | P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
@@ -901,6 +901,10 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 
 ## P89: unidade do ABS em 3D detalhado
 
+**Feito (31/12/2026):** unidade JR131984, suporte, guia das mangueiras, coxins e parafusos em 3D detalhado (`ref/blender/abs_unidade_ug2.py`, `abs-unidade.glb`) nas páginas dos dois freios, na ficha e em `#MOTO`, com cada mangueira na ligação dela (ordem pela nota de treinamento da FI USD, p. 126 e 127, e pela prancha 37). 18 fotos registradas. Juízes às cegas: 3,83 (unidade 4,00; suporte 3,67), com as mesmas fotos que serviram para modelar. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
+**Suposto:** `abs.x` foi a 0,89 m (suposição: o desenho da nota dá uns 0,94, mas ali o suporte bate no radiador do 3D); `abs.altura` a 0,706 m (lida no desenho, confiança baixa); o caminho das mangueiras. A escala vem da cabeça do parafuso banjo (14 mm), com erro possível de uns 6 %.
+**Sem conferir:** a folga com o quadro, que não existe como peça própria, e a das mangueiras com a casca. Os dois parafusos da unidade (`u3.8`) não aparecem em `#MOTO`.
+
 **Pedido do dono (31/12/2026):** a unidade do ABS (JR131984) é a peça do sistema que ficou sem 3D detalhado. Pedido repetido no mesmo dia, junto com a caixa do filtro de ar (P97).
 **Ler:** prancha 37 da UG2 (`lab/public/catalogo/fotos/ug2-37.jpg`); ficha `abs.unidade`; a P87; `lab/src/pecas/freio-d.ts` (`abs.unidade`, `r.abs` e as pontas das mangueiras) e `freio-t.ts`; `ref/blender/freio_d_ug2.py` e `abs_ug2.py`; skill `mecanismo-vivo`.
 **Situação:** nas páginas dos dois freios, na moto inteira e na ficha, a unidade é uma caixa roxa de 90 × 75 × 65 mm com um cilindro embaixo. Tamanho e forma são supostos, e o cilindro não aparece nas fotos nem na prancha. A ficha só tem foto da unidade antiga, de um canal (JL131929).
@@ -1071,6 +1075,9 @@ As duas entraram na moto inteira em 31/12/2026 (abaixo).
 **Não fazer:** esticar a peça para caber; desenhar o adesivo.
 
 ## P96: a tampa da embreagem sai por fora ao separar as peças
+
+**Feito (31/12/2026):** a tampa anda 0,043 m a mais que a peça da embreagem que mais se afasta, número tirado de `deslocar` (`pontaDaEmbreagem`, em `simples-da-malha.ts`). No máximo fica a uns 7 cm da última peça, o mesmo espaço que há em média entre as da fileira (segunda versão, a pedido do dono: a primeira parava a 28 cm). É sempre a mais externa, e a 50 % já está toda fora. Ao mexer em "Separar as peças", a câmera acompanha a peça em destaque, e a tampa abre vista mais de lado, para a fileira aparecer na ordem. Teste `lab/test/moto-separar.test.ts`, que falha com o valor antigo.
+**Ordem das outras:** primária, bomba de óleo, engrenagem dela e câmbio ficam por dentro da tampa. O filtro de óleo (prancha 10) e a bomba d'água (prancha 12) têm tampa própria e, pelo manual de serviço, não precisam sair para tirar a da embreagem (p. 6-7): ficaram como estavam. No tanque, a tampa de abastecimento sobe acima dele e a bomba desce. **Fica dito:** abaixo de uns 35 % a haste ainda está dentro da tampa, como na peça montada; a boia sai pelo lado do tanque, e não pela abertura de cima (assunto da P98, que põe o sensor no lugar).
 
 **Pedido do dono (31/12/2026):** na vista explodida de `#MOTO/u15.1`, a tampa deve ficar do lado de fora, respeitando a ordem de montagem, e não no meio da embreagem. (O pedido diz "rampa"; `u15.1` é a tampa, e é ela que aparece no lugar errado.)
 **Ler:** `lab/src/pecas/simples-da-malha.ts` (`NA_MOTO`); `deslocar` em `lab/src/pecas/embreagem.ts`; a linha `dir:` em `lab/src/ui/moto.ts`; pranchas 15 a 17 da UG2.

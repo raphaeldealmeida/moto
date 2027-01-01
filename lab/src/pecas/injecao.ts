@@ -173,7 +173,8 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   const P = r.pivoBoia;
   const pontaBraco = soma(P, [r.bracoBoia, 0, 0]);
   g.push({
-    id: 'injecao.boia', cor: '#c9a640', explosao: [-0.1, 0, 0.2], rotulo: soma(P, esc(zt, 0.09)),
+    id: 'injecao.boia', cor: '#c9a640', explosao: [0.0265, 0.0025, 0.243],   // em #MOTO, sobe mais que o tanque e sai pela abertura de cima, na direção dela
+    rotulo: soma(P, esc(zt, 0.09)),
     formas: [
       { tipo: 'caixa', centro: soma(P, esc(zt, 0.035)), ex: xt, dims: [0.016, 0.01, 0.085] },          // haste, pendurada na abertura de cima do tanque
       { tipo: 'cilindro', centro: soma(P, [r.bracoBoia / 2, 0, 0]), eixo: [1, 0, 0], raio: 0.002, comprimento: r.bracoBoia },

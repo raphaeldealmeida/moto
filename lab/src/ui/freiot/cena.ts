@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { esc, soma, type V3 } from '../../pecas/freio-d';
 import { CAUDA_T, deslocarFreioT, estadoFreioT, FUNDO_MESTRE_T, FUNDO_PINCA_T, giroFreioT, MOLA_T, PARTES_T, PONTA_T, torcaoT, torceT, type ArquivoT, type EstadoT } from '../../pecas/freio-t-vivo';
 import { refFreioT } from '../../pecas/freio-t';
+import { absNaCena, COM_FLUIDO, DO_ABS } from '../abs-na-cena';
 import { esmaecer } from '../deslize';
 import { clarao, comCorte, material, type Acabamento, type Estudio, type MaterialDeEstudio } from '../estudio';
 import { fioAceso, luz } from '../fio-aceso';
@@ -18,7 +19,7 @@ const DA_PINCA = ['freio.t.pinca', 'freio.t.pistao', 'freio.t.pastilha_pistao', 
 const M1 = 'freio.t.mangueira_mestre_abs', M2 = 'freio.t.mangueira_abs_pinca', PEDAL = new Set(['freio.t.pedal', DO_MESTRE, 'freio.t.reservatorio']);
 /** De perto, só isto fica em cena; de longe, o que está aqui fica cheio e o resto, translúcido. */
 const PERTO = { pinca: new Set([...DA_PINCA, 'abs.fonica_t', 'abs.sensor_t', 'quadro.balanca', 'roda.t.eixo']), mestre: PEDAL };
-const CHEIO: Partial<Record<VerF, Set<string>>> = { fluido: new Set(['freio.t.reservatorio', DO_MESTRE, M1, M2, 'abs.unidade', 'freio.t.banjo', 'freio.t.pinca', 'freio.t.pistao', 'freio.t.sangrador']), pedal: PEDAL, abs: new Set(['abs.unidade', 'abs.sensor_t', 'abs.fonica_t']) };
+const CHEIO: Partial<Record<VerF, Set<string>>> = { fluido: new Set(['freio.t.reservatorio', DO_MESTRE, M1, M2, ...DO_ABS, 'freio.t.banjo', 'freio.t.pinca', 'freio.t.pistao', 'freio.t.sangrador']), pedal: PEDAL, abs: new Set([...DO_ABS, 'abs.sensor_t', 'abs.fonica_t']) };
 const FRACO = 0.12, VIDRO = 0.42, APAGA = new THREE.Color(0), REALCE = new THREE.Color(0x4a2c10);
 type NomeSeta = 'pistao' | 'pinca' | 'borrachaVai' | 'borrachaVolta' | 'pe' | 'haste';
 
@@ -67,12 +68,12 @@ export function cenaFreioT(est: Estudio) {
   const VIVAS_IDS = new Set(Object.values(PARTES_T).map((p) => p.peca));
   for (const g of PECAS_F) {
     const grupo = new THREE.Group(); cena.add(grupo); itens.set(g.id, { grupo, vis: 0, veu: 1, mats: [], anda: new THREE.Vector3(), explode: v3(g.explosao), contexto: 'contexto' in g });
-    if (g.id === M1 || g.id === M2 || g.id === 'roda.t') continue;                                       // as mangueiras são fios que acendem
+    if (g.id === M1 || g.id === M2 || g.id === 'roda.t' || DO_ABS.has(g.id)) continue;                                       // as mangueiras são fios que acendem
     for (const f of g.formas) if (!VIVAS_IDS.has(g.id) || f.tipo === 'tubo') { const me = material(VIVAS_IDS.has(g.id) ? 0x1d1f22 : g.cor, 'plastico'); me.mat.side = THREE.FrontSide; poe(g.id, malha(f, me.mat), me, grupo); }
   }
   const quadroDe = (a: ArquivoT, id: string) => { const q = new THREE.Group(); q.applyMatrix4(QUADRO[a]); itens.get(id)!.grupo.add(q); return q; };
   const vivas = new Map<string, THREE.Mesh>(), ACAB = (nome: string, cor: string): Acabamento => (/vedador|guarda_po|labio|coifa|sanfona|capa|copo|fluido|tampa/.test(nome) ? 'plastico' : /atrito/.test(nome) ? 'escuro' : /^(corpo|suporte|pedal|eixo_pedal)/.test(nome) ? 'fundido' : cor === '#8b8f97' ? 'escuro' : 'aco');
-  let faltam = 5;
+  let faltam = 6; const abs = absNaCena(PECAS_F.find((g) => g.id === 'abs.unidade')!, (id) => itens.get(id)!.grupo, (id, m, me, onde, nome) => poe(id, m, me, onde, { nome }), () => { faltam--; });
   for (const arquivo of ['pinca', 'disco', 'mestre', 'reserva'] as ArquivoT[]) new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/freio-t-${arquivo}.glb`, (gltf) => {
     const quadros = new Map<string, THREE.Group>(), lista: THREE.Mesh[] = []; gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh && PARTES_T[o.name]) lista.push(o); });
     for (const o of lista) {
@@ -143,6 +144,7 @@ export function cenaFreioT(est: Estudio) {
       if (g) { const c = Math.cos(g.a), sn = Math.sin(g.a), [px, pz] = [g.em[0] / 1000, g.em[1] / 1000]; m.rotation.y = g.a; m.position.x += px - (c * px + sn * pz); m.position.z += pz - (c * pz - sn * px); }
       if (nome === 'mola_mestre') { const e = (MOLA_T.fim - MOLA_T.ini - s.curso) / (MOLA_T.fim - MOLA_T.ini); m.scale.z = e; m.position.z += (MOLA_T.fim * (1 - e)) / 1000; }
     }
+    abs.separar(ex.sistema);
     const tor = abreDe('pinca') > 0.03 ? 0 : torcaoT(s), bor = vivas.get('vedador');
     if (bor && Math.abs(tor - torAgora) > 0.004) {
       torAgora = tor; const pos = bor.geometry.getAttribute('position') as THREE.BufferAttribute, z0 = (bor.userData.z0 ??= Float32Array.from({ length: pos.count }, (_, i) => pos.getZ(i))) as Float32Array;
@@ -153,7 +155,7 @@ export function cenaFreioT(est: Estudio) {
     const press = Math.min(1, v.pDepois / 30e5); cor.copy(FRIO).lerp(QUENTE, press);
     const enche = (f: typeof fPinca, a: number, b: number, tem: boolean) => { f.m.visible = tem; f.m.scale.z = b - a - 0.04; f.m.position.z = (a + b) / 2000; f.me.mat.color.copy(cor); (f.me.mat.userData.secao as THREE.Color).copy(cor); };
     enche(fPinca, CAUDA_T - s.pistao, FUNDO_PINCA_T + s.pinca, vivas.has('pistao') && abreDe('pinca') <= 0.03); enche(fMestre, PONTA_T + s.curso, FUNDO_MESTRE_T, vivas.has('pistao_mestre') && abreDe('mestre') <= 0.03);
-    for (const { me, nome } of malhas) if (nome) { const naPinca = /^(pistao|pastilha_(pistao|fixa)_(placa|atrito))$/.test(nome), noPedal = /^(pedal|eixo_pedal|haste|pistao_mestre)$/.test(nome); if (naPinca || noPedal) { me.onda.frente = 9; me.onda.forca = abreDe('pinca') > 0.03 ? 0 : (naPinca ? press : Math.min(1, v.pe / 130)) * 0.4; } }
+    for (const { me, nome, id } of malhas) if (nome) { if (id !== 'freio.t.pinca' && COM_FLUIDO.test(nome)) { me.onda.cor.copy(cor); me.onda.frente = 9; me.onda.forca = q.ver === 'fluido' && !q.perto && s.fase > 1 ? 0.55 : 0; } const naPinca = /^(pistao|pastilha_(pistao|fixa)_(placa|atrito))$/.test(nome), noPedal = /^(pedal|eixo_pedal|haste|pistao_mestre)$/.test(nome); if (naPinca || noPedal) { me.onda.frente = 9; me.onda.forca = abreDe('pinca') > 0.03 ? 0 : (naPinca ? press : Math.min(1, v.pe / 130)) * 0.4; } }
     const perna = q.perto === 'pinca' && ex.pinca < 0.03; toques.forEach((t, i) => { const op = perna && s.fase >= (i ? 4 : 3) ? 0.2 + 0.3 * press : 0; t.visible = op > 0; t.material.opacity = op * itens.get('freio.t.pinca')!.vis; });
 
     // Mangueiras: sem pressão, o clarão só anda quando o fluido anda; com pressão, o tubo todo avermelha. O ABS aliviando aparece em azul, para trás.

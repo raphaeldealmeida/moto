@@ -332,6 +332,50 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0242-mangueiras-abs-2025-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709926/00531626-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"Kit Cano Mangueiras do ABS Dominar NS 200 2025-2026 Original\"; as quatro mangueiras, com as pontas de tubo rígido e os olhais (códigos 36JL0242 a 36JL0245); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "7fecb05c6670d535bb6cdd3010f307f517cc193814ecc125e5919d7320ab93c7"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0242-mangueiras-abs-2025-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709927/00531626-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"Kit Cano Mangueiras do ABS Dominar NS 200 2025-2026 Original\"; as quatro mangueiras, com as pontas de tubo rígido e os olhais (códigos 36JL0242 a 36JL0245); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "d2f6f0188b6cd428cbafa4b0ff1136fadebed9d66f0d86576a734be98379b15d"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0242-mangueiras-abs-2025-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709929/00531626-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"Kit Cano Mangueiras do ABS Dominar NS 200 2025-2026 Original\"; as quatro mangueiras, com as pontas de tubo rígido e os olhais (códigos 36JL0242 a 36JL0245); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "ee291fc76630744bc7b1478e67ca261a6ec65e55fc3c6d06889f8627470a7bbd"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0242-mangueiras-abs-2025-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709928/00531626-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"Kit Cano Mangueiras do ABS Dominar NS 200 2025-2026 Original\"; as quatro mangueiras, com as pontas de tubo rígido e os olhais (códigos 36JL0242 a 36JL0245); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "55d9c3cf1546d3d8e670f6fa2800851b2b2328d50b62d7d649ad8a53662de272"
     }
    ],
    "compra": [],
@@ -416,7 +460,28 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "bloco",
+      "tampoes",
+      "caixa",
+      "tampa",
+      "pinos"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "O miolo (válvulas, bomba e motor) não aparece em foto nenhuma e não é desenhado; a profundidade dos furos é suposta. Os números, o código e as letras gravados ficam de fora. Três juízes sem contexto deram 4, 4 e 4 à forma (docs/lotes/conferencia-p89.md). Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -462,6 +527,116 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "ac1d68f098d184fb3db355d36ebd0f9d55ca266a74c6987d66518398905dd2fa"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2023-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643171/00515363-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"Central ABS Dominar D200 2023-2025 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "319f49651184596821da59acbf89f1f8ccd836519ec3f4f94552fd981966bba0"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2023-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643172/00515363-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"Central ABS Dominar D200 2023-2025 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "64b6731deb61e8cd408ba71617ece7ff4716879478c5530d7d588fce9dde3097"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2023-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643174/00515363-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"Central ABS Dominar D200 2023-2025 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "8a4cc8aed0c225b6752856486e10f23a9ff41d9ed18fb8814316ce98c726a628"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2023-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643173/00515363-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"Central ABS Dominar D200 2023-2025 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "36be195e6d32500b08efe0d9c0ae9d36c7e856e31b9f909b45297ac8a72b3a95"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2023-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643175/00515363-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"Central ABS Dominar D200 2023-2025 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "50515b22680d7bdb3fc3f05c4aa600e2171c6e0b017f10b80cf9b36ed8532fdb"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2023-chapamotoparts-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643176/00515363-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-d200-2023-2025-original",
+     "local": "foto 6 do anúncio \"Central ABS Dominar D200 2023-2025 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "9aff1bf504fc4e2f7e1a5add8b7ad8d67e12082f82dfdc533f2db2fd5049a4e3"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2025-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709788/00531606-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"Central ABS Dominar NS 200 2025-2026 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "5fd50d24667e536e918119f459bc80ab0ac23d1a75b2d779148f34fff307fd9c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2025-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709789/00531606-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"Central ABS Dominar NS 200 2025-2026 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "e516647d1e799d346f71d0d6e8d816eeed46351db4784ddbd454438e1ee9b2ff"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2025-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709790/00531606-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"Central ABS Dominar NS 200 2025-2026 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "07824173d866a9cc1c2dfbe7cd9312fb124feba490b637b9d64ef63ac0fe8e67"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131984-abs-unidade-2025-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709791/00531606-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"Central ABS Dominar NS 200 2025-2026 Original\"; peça usada, com as pontas das quatro mangueiras cortadas rente às ligações; fitas azuis e letras são do vendedor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "e5c3b44ee797c9da3a1bb3a4b850354f271d76d22f1e122db0933d305fccb051"
     }
    ],
    "compra": [
@@ -576,6 +751,50 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0242-mangueiras-abs-2025-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709926/00531626-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"Kit Cano Mangueiras do ABS Dominar NS 200 2025-2026 Original\"; as quatro mangueiras, com as pontas de tubo rígido e os olhais (códigos 36JL0242 a 36JL0245); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "7fecb05c6670d535bb6cdd3010f307f517cc193814ecc125e5919d7320ab93c7"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0242-mangueiras-abs-2025-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709927/00531626-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"Kit Cano Mangueiras do ABS Dominar NS 200 2025-2026 Original\"; as quatro mangueiras, com as pontas de tubo rígido e os olhais (códigos 36JL0242 a 36JL0245); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "d2f6f0188b6cd428cbafa4b0ff1136fadebed9d66f0d86576a734be98379b15d"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0242-mangueiras-abs-2025-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709929/00531626-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"Kit Cano Mangueiras do ABS Dominar NS 200 2025-2026 Original\"; as quatro mangueiras, com as pontas de tubo rígido e os olhais (códigos 36JL0242 a 36JL0245); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "ee291fc76630744bc7b1478e67ca261a6ec65e55fc3c6d06889f8627470a7bbd"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0242-mangueiras-abs-2025-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709928/00531626-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"Kit Cano Mangueiras do ABS Dominar NS 200 2025-2026 Original\"; as quatro mangueiras, com as pontas de tubo rígido e os olhais (códigos 36JL0242 a 36JL0245); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "55d9c3cf1546d3d8e670f6fa2800851b2b2328d50b62d7d649ad8a53662de272"
     }
    ],
    "compra": [],
@@ -3355,7 +3574,7 @@
    "id": "u37.4",
    "nome": "Parafuso banjo",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Parafuso oco que prende a ponta da mangueira: o fluido entra pelos furos de lado e passa por dentro dele. São oito: quatro na unidade do ABS e um em cada outra ponta das quatro mangueiras (cilindros mestres e pinças).",
    "noGrafo": false,
    "codigos": [
     {
@@ -3370,9 +3589,30 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "banjo_1",
+      "banjo_2",
+      "banjo_3",
+      "banjo_4"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "São oito na moto: quatro na unidade, que aparecem aqui, e uma em cada outra ponta das mangueiras. A cabeça de 14 mm vem da chave dada na nota de treinamento; a rosca e o furo de lado são supostos. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3390,7 +3630,7 @@
    "id": "u37.5",
    "nome": "Arruela de cobre",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Veda a ligação: uma de cada lado do olhal da mangueira, amassada pelo parafuso banjo. São duas por ligação, 16 ao todo.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3405,9 +3645,34 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "arruela_1a",
+      "arruela_1b",
+      "arruela_2a",
+      "arruela_2b",
+      "arruela_3a",
+      "arruela_3b",
+      "arruela_4a",
+      "arruela_4b"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "Duas por ligação, uma de cada lado do olhal. A de baixo fica escondida nas fotos; espessura suposta. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3425,7 +3690,7 @@
    "id": "u37.6",
    "nome": "Guia da mangueira",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Encaixa em volta das quatro ligações, em cima da unidade do ABS, e mantém cada mangueira no canal dela. Uso lido nos desenhos; nenhuma foto da peça solta.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3440,9 +3705,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "guia"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "Nenhuma foto achada: forma lida na prancha 37 da UG2 e nos desenhos da nota de treinamento da FI USD (versão anterior, com o painel de antes do TFT). Altura, espessura e recortes supostos. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3460,7 +3743,7 @@
    "id": "u37.11",
    "nome": "Arruela lisa",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Fica sob a cabeça de um dos três parafusos que prendem o suporte da unidade ao quadro (lido na prancha 37).",
    "noGrafo": false,
    "codigos": [
     {
@@ -3475,9 +3758,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "arruela_lisa"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "Lida na prancha, em um dos três parafusos do suporte; tamanho suposto. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3495,7 +3796,7 @@
    "id": "u37.12",
    "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Prendem o suporte da unidade do ABS ao quadro. São três, nas porcas soldadas da aba da frente.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3510,9 +3811,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "parafusos_suporte"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "M6 pelo nome no catálogo; comprimento e cabeça supostos. São os três que prendem o suporte ao quadro. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3530,7 +3849,7 @@
    "id": "u37.13",
    "nome": "Suporte da unidade ABS",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Chapa dobrada que segura a unidade do ABS por dois parafusos M6 com coxim de borracha, um por baixo e um na ponta direita, e se prende ao quadro por três parafusos.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3545,11 +3864,75 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "suporte",
+      "almofada"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "Inclui a almofada colada na chapa, que as fotos mostram e a prancha não lista. As espessuras da chapa (2,5 mm) e da almofada são supostas. Três juízes sem contexto deram 3, 4 e 4 à forma: as dobras saíram um pouco suaves demais, e a borda da frente, reta demais (docs/lotes/conferencia-p89.md). Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JF113852-suporte-abs-2025-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709977/00531679-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-central-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"Suporte Central ABS Dominar NS 200 2025-2026 Original\"; peça usada, com coxins, luvas e almofada, sem os parafusos; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "896ebff54e8fc398658160d0a4cd0324027f3643e5c6e98d5de298b5bffc999a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113852-suporte-abs-2025-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709980/00531679-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-central-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"Suporte Central ABS Dominar NS 200 2025-2026 Original\"; peça usada, com coxins, luvas e almofada, sem os parafusos; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "447fcbc13db15985ccf3fa8ebe7a6e06e6c7b48af49406a69bcd8efe72afc401"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113852-suporte-abs-2025-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709979/00531679-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-central-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"Suporte Central ABS Dominar NS 200 2025-2026 Original\"; peça usada, com coxins, luvas e almofada, sem os parafusos; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "7450727037a6cde0f4dbf2fb649bcb34ec4fbcbc74fb3067a16cac2631d11a79"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113852-suporte-abs-2025-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709978/00531679-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-central-abs-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"Suporte Central ABS Dominar NS 200 2025-2026 Original\"; peça usada, com coxins, luvas e almofada, sem os parafusos; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "a657361e79503549920779ef498d294d3c804d551f2dae4119ec90b973e3f138"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

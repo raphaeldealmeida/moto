@@ -1760,38 +1760,56 @@
     {
       "id": "abs.x",
       "nome": "Posição da unidade ABS à frente do contato traseiro",
-      "valor": 0.92,
+      "valor": 0.89,
       "unidade": "m",
       "faixa": [
-        0.8,
-        1.05
+        0.88,
+        0.97
       ],
       "status": "estimado",
       "confianca": "baixa",
       "metodo": "suposicao",
       "fonte": {
-        "documento": "manuais/NS200-manual-consolidado.md",
-        "local": "Anexo C: unidade ABS 'abaixo do tanque'; foto do roteamento das mangueiras (p. 126) a mostra logo atrás da coluna de direção"
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "p. 126, figuras 3 e 4 (ABS hose routine SOP; versão anterior, painel de antes do TFT): os dois desenhos, lidos pela unidade, pelo garfo e pela viga do quadro, dão uns 0,94 m (0,90 a 0,97). O valor é o mais perto disso em que o suporte não bate no radiador do 3D, que tem lugar suposto"
       },
       "variante": "FI USD (Anexo C)"
     },
     {
       "id": "abs.altura",
       "nome": "Altura da unidade ABS",
-      "valor": 0.78,
+      "valor": 0.706,
       "unidade": "m",
       "faixa": [
-        0.7,
-        0.88
+        0.66,
+        0.76
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": "manuais/NS200-manual-consolidado.md",
-        "local": "Idem"
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "p. 126, figuras 3 e 4, lidas como em abs.x: uns 0,70 m; é o centro do conjunto, e a face das ligações fica uns 19 mm acima. Com 0,706 m a unidade cabe entre o motor e o tanque interno (P92)"
       },
       "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "abs.bloco_comprimento",
+      "nome": "Comprimento do bloco de alumínio da unidade do ABS",
+      "valor": 0.0848,
+      "unidade": "m",
+      "faixa": [
+        0.075,
+        0.092
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "https://www.chapamotoparts.com.br/central-abs-dominar-d200-2023-2025-original",
+        "local": "fotos 1 a 5 e fotos 1 e 3 do anúncio 00531606; escala pela cabeça do parafuso banjo, de 14 mm entre faces (Training Notes pulsar ns200.pdf, retirada da pinça). O desenho da p. 126 da mesma nota, medido do mesmo jeito, dá 88 mm"
+      },
+      "variante": "Dominar NS200 2023-2026 (JR131984)"
     },
     {
       "id": "roda.d.fonica_raio",

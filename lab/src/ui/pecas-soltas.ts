@@ -79,6 +79,10 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const COR: Record<string, string> = { tela: '#17181a', moldura: '#1b1c1f', parafusos: '#5b6067' };
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.544, l === 'e' ? 0.105 : -0.105, 0.763]), cor: (n) => COR[n] ?? '#2a2c31' };
   }]),
+  ['abs-', async () => {      // eixos da moto, origem no centro da unidade (P89)
+    const [{ referencias }, { PARTES_ABS }] = await Promise.all([import('../pecas/freio-d'), import('../pecas/abs-unidade')]), LISO: Record<string, number> = { fundido: 0.55, plastico: 0.75, escuro: 0.7, aco: 0.35, latao: 0.4 };
+    return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().abs), cor: (n) => PARTES_ABS[n].cor, aspereza: (n) => LISO[PARTES_ABS[n].acab] };
+  }],
   ['roda-d', async () => {
     const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().eixoRoda), cor: corRoda };

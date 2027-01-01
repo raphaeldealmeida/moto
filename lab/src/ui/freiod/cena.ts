@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { refDirecao } from '../../pecas/direcao';
 import { esc, soma, type V3 } from '../../pecas/freio-d';
 import { CAUDA, FUNDO_MESTRE, FUNDO_PINCA, MOLA_M, PARTES, PIVO, PONTA_MESTRE, torcao, torce, XP, type Arquivo, type Estado } from '../../pecas/freio-vivo';
+import { absNaCena, COM_FLUIDO, DO_ABS } from '../abs-na-cena';
 import { esmaecer } from '../deslize';
 import { clarao, comCorte, material, type Acabamento, type Estudio, type MaterialDeEstudio } from '../estudio';
 import { fioAceso, luz } from '../fio-aceso';
@@ -19,12 +20,12 @@ import { mm, PECAS_D, r, type NomeSeta, type VerD } from './definicao';
 const DO_MESTRE = 'freio.d.cilindro_mestre', PINCA = 'freio.d.pinca', M1 = 'freio.d.mangueira_mestre_abs', M2 = 'freio.d.mangueira_abs_pinca';
 /** O que o corte da pinça atravessa. */
 const DA_PINCA = [PINCA, 'freio.d.pistoes', 'freio.d.pastilha_pistao', 'freio.d.pastilha_fixa', 'freio.d.disco', 'freio.d.suporte', 'freio.d.pino', 'freio.d.mola', 'freio.d.travas', 'freio.d.sangrador', 'freio.d.banjo'];
-const FREIO = PECAS_D.filter((g) => !g.lugar).map((g) => g.id), DIRECAO = PECAS_D.filter((g) => /^(direcao|garfo)/.test(g.id)).map((g) => g.id);
+const FREIO = PECAS_D.filter((g) => !g.lugar).map((g) => g.id), ABS = [...DO_ABS], DIRECAO = PECAS_D.filter((g) => /^(direcao|garfo)/.test(g.id)).map((g) => g.id);
 /** De perto, só isto fica em cena; de longe, o que está aqui fica cheio e o resto, translúcido. */
 const PERTO = { pinca: new Set([...DA_PINCA, 'abs.fonica_d', 'abs.sensor_d', 'freio.d.parafusos_pinca', 'garfo.tubos', 'roda.d']), mestre: new Set([DO_MESTRE, 'freio.d.manete', M1]) };
 const CHEIO: Record<VerD, Set<string>> = {
-  tudo: new Set(FREIO), pinca: PERTO.pinca, mestre: PERTO.mestre, freio: new Set([...FREIO, 'garfo.tubos']), fluido: new Set([DO_MESTRE, 'freio.d.manete', M1, 'abs.unidade', M2, 'freio.d.banjo', PINCA, 'freio.d.pistoes', 'freio.d.sangrador']),
-  abs: new Set([DO_MESTRE, 'freio.d.manete', M1, 'abs.unidade', M2, 'abs.sensor_d', 'abs.fonica_d', PINCA]), roda: new Set(['roda.d', 'roda.d.eixo', 'freio.d.disco', 'abs.fonica_d']), direcao: new Set([...DIRECAO, 'roda.d', 'roda.d.eixo', 'quadro.tanque']),
+  tudo: new Set(FREIO), pinca: PERTO.pinca, mestre: PERTO.mestre, freio: new Set([...FREIO, 'garfo.tubos']), fluido: new Set([DO_MESTRE, 'freio.d.manete', M1, ...ABS, M2, 'freio.d.banjo', PINCA, 'freio.d.pistoes', 'freio.d.sangrador']),
+  abs: new Set([DO_MESTRE, 'freio.d.manete', M1, ...ABS, M2, 'abs.sensor_d', 'abs.fonica_d', PINCA]), roda: new Set(['roda.d', 'roda.d.eixo', 'freio.d.disco', 'abs.fonica_d']), direcao: new Set([...DIRECAO, 'roda.d', 'roda.d.eixo', 'quadro.tanque']),
 };
 const FRACO = 0.12, SOMBRA = 0.05, VIDRO = 0.3, APAGA = new THREE.Color(0), REALCE = new THREE.Color(0x4a2c10), DENTRO_IDS = new Set(['freio.d.pistoes', 'freio.d.pastilha_pistao', 'freio.d.pastilha_fixa']);
 
@@ -69,16 +70,16 @@ export function cenaFreioD(est: Estudio) {
 
   // ---------- Peças simples (lugar, ABS, sensor, parafusos do garfo) e detalhadas ----------
   const VIVAS_IDS = new Set(Object.values(PARTES).map((p) => p.peca));
-  const FEITIO: Record<string, [Acabamento, string?]> = { 'garfo.tubos': ['aco'], 'roda.d.eixo': ['aco'], 'freio.d.parafusos_pinca': ['aco'], 'direcao.coluna': ['aco'], 'direcao.rolamentos': ['latao'], 'direcao.mesa_superior': ['fundido', '#565d68'], 'direcao.mesa_inferior': ['fundido', '#565d68'], 'direcao.guidao': ['escuro'], 'abs.unidade': ['fundido'] };
+  const FEITIO: Record<string, [Acabamento, string?]> = { 'garfo.tubos': ['aco'], 'roda.d.eixo': ['aco'], 'freio.d.parafusos_pinca': ['aco'], 'direcao.coluna': ['aco'], 'direcao.rolamentos': ['latao'], 'direcao.mesa_superior': ['fundido', '#565d68'], 'direcao.mesa_inferior': ['fundido', '#565d68'], 'direcao.guidao': ['escuro'] };
   for (const g of PECAS_D) {
     const grupo = new THREE.Group(); cena.add(grupo); itens.set(g.id, { grupo, vis: 0, veu: 1, anda: new THREE.Vector3(), explode: v3(g.explosao), lugar: g.lugar });
-    if (g.id === M1 || g.id === M2 || g.id === 'roda.d') continue;   // as mangueiras são fios que acendem; a roda vem do GLB
+    if (g.id === M1 || g.id === M2 || g.id === 'roda.d' || DO_ABS.has(g.id)) continue;   // as mangueiras são fios que acendem; a roda e a unidade do ABS vêm do GLB
     const [acab, cor] = FEITIO[g.id] ?? ['plastico'];
     for (const f of g.formas) { if (VIVAS_IDS.has(g.id) && !(g.id === 'abs.sensor_d' && f.tipo === 'tubo')) continue; const me = material(cor ?? g.cor, acab); me.mat.side = THREE.FrontSide; poe(g.id, malha(f, me.mat), me, grupo); }
   }
   const quadroDe = (a: Arquivo, id: string) => { const q = new THREE.Group(); q.applyMatrix4(QUADRO[a]); itens.get(id)!.grupo.add(q); return q; };
   const vivas = new Map<string, THREE.Mesh>(), ACAB = (nome: string): Acabamento => (/vedador|guarda_po|labio|capa/.test(nome) ? 'plastico' : /atrito|placa|aranha|tampa/.test(nome) ? 'escuro' : /^(metade|suporte|corpo|manete|bracadeira)/.test(nome) ? 'fundido' : 'aco');
-  let faltam = 4;
+  let faltam = 5; const abs = absNaCena(PECAS_D.find((g) => g.id === 'abs.unidade')!, (id) => itens.get(id)!.grupo, poe, () => { faltam--; });
   for (const arquivo of ['pinca', 'disco', 'mestre'] as Arquivo[]) new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/freio-d-${arquivo}.glb`, (gltf) => {
     const quadros = new Map<string, THREE.Group>(), lista: THREE.Mesh[] = []; gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh && PARTES[o.name]) lista.push(o); });
     for (const o of lista) {
@@ -141,7 +142,7 @@ export function cenaFreioD(est: Estudio) {
       it.vis = q.quente ? +mostra : esmaecer(it.vis, mostra, dt); it.veu += ((cheio ? (id === 'quadro.tanque' ? VIDRO : 1) : it.lugar ? SOMBRA + (q.perto ? 0.13 : 0) : FRACO) - it.veu) * k; it.grupo.visible = it.vis > 0.02;
       const m = q.mover[id], simples = !VIVAS_IDS.has(id); aux.copy(it.explode).multiplyScalar(simples ? ex.sistema : 0); if (m) aux.add(new THREE.Vector3(m[0], m[1], m[2]).multiplyScalar(0.001)); it.anda.lerp(aux, k);
       if (id === 'roda.d') girarEmYMoto(it.grupo, r.eixoRoda, q.giro, zero, qId, it.anda); else { it.grupo.position.copy(it.anda); it.grupo.quaternion.identity(); }
-      if (vira && id !== 'quadro.tanque' && id !== 'abs.unidade') { it.grupo.position.sub(PE).applyQuaternion(qVira).add(PE); it.grupo.quaternion.premultiply(qVira); }   // a frente vira inteira em volta do eixo de direção
+      if (vira && id !== 'quadro.tanque' && !DO_ABS.has(id)) { it.grupo.position.sub(PE).applyQuaternion(qVira).add(PE); it.grupo.quaternion.premultiply(qVira); }   // a frente vira inteira em volta do eixo de direção
     }
     for (const { m, me, id, nome } of malhas) {
       const it = itens.get(id)!, c = nome === 'saida_mangueira' ? undefined : corteDe(id); opaco(me.mat, it.vis * it.veu); m.renderOrder = me.mat.opacity < 0.999 ? 5 : 0;
@@ -158,6 +159,7 @@ export function cenaFreioD(est: Estudio) {
       if (nome === 'manete') { const c = Math.cos(s.angulo), sn = Math.sin(s.angulo), [px, py] = [PIVO[0] / 1000, PIVO[1] / 1000]; m.rotation.z = -s.angulo; m.position.x += px - (c * px + sn * py); m.position.y += py - (c * py - sn * px); }
       if (nome === 'mola_mestre') { const e = (MOLA_M.fim - MOLA_M.ini - s.curso) / (MOLA_M.fim - MOLA_M.ini); m.scale.y = e; m.position.y += (MOLA_M.fim * (1 - e)) / 1000; }
     }
+    abs.separar(ex.sistema);
     const tor = abreDe('pinca') > 0.03 ? 0 : torcao(s);
     if (Math.abs(tor - torAgora) > 0.004 && vivas.has('vedador_1')) {
       torAgora = tor; for (const [nome, x] of [['vedador_0', -XP], ['vedador_1', XP]] as const) {
@@ -174,7 +176,7 @@ export function cenaFreioD(est: Estudio) {
     const chegou = q.frente === null ? 1 : Math.max(0, q.frente), noAbs = chegou * PERCURSO > tubos[0].f.q.L, naPinca = chegou > 0.985, mostraFluido = !q.perto && q.ver === 'fluido';
     for (const { me, nome, id } of malhas) {
       const quem = !nome ? '' : /^(pistao_[01]|pastilha_(pistao|fixa)_(placa|atrito))$/.test(nome) ? 'aperto' : /^(manete|pistao_mestre)$/.test(nome) ? 'mao' : ''; let forca = quem === 'aperto' ? press * 0.4 : quem === 'mao' ? Math.min(1, v.mao / 150) * 0.4 : 0;
-      if (mostraFluido && (id === 'abs.unidade' || (id === PINCA && nome))) { const aqui = (id === PINCA ? naPinca : noAbs) && s.fase > 0; me.onda.cor.copy(FRIO).lerp(QUENTE, press); forca = aqui ? 0.75 : 0; } else me.onda.cor.copy(QUENTE);
+      if (mostraFluido && ((DO_ABS.has(id) && COM_FLUIDO.test(nome ?? '')) || (id === PINCA && nome))) { const aqui = (id === PINCA ? naPinca : noAbs) && s.fase > 0; me.onda.cor.copy(FRIO).lerp(QUENTE, press); forca = aqui ? 0.75 : 0; } else me.onda.cor.copy(QUENTE);
       if (abreDe(quem === 'mao' ? 'mestre' : 'pinca') > 0.03) forca = 0; me.onda.frente = 9; me.onda.forca += (forca - me.onda.forca) * Math.min(1, dt * 8);
     }
     const perna = q.perto === 'pinca' && ex.pinca < 0.03; toques.forEach((t, i) => { const op = perna && s.fase >= (i ? 4 : 3) ? 0.2 + 0.3 * press : 0; t.visible = op > 0; t.material.opacity = op * itens.get(PINCA)!.vis; });

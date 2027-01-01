@@ -21,6 +21,9 @@ export function girarEmYMoto(obj: THREE.Object3D, centro: V3, ang: number, p0: T
   if (off) obj.position.add(off);
 }
 
+/** Para onde uma peça vai em #MOTO com a separação em 100 %: um pouco para fora do centro da moto e, principalmente, ao longo do eixo dela (g.explosao), na ordem da prancha. */
+export const aoSepararNaMoto = (centroDaPeca: THREE.Vector3, centroDaMoto: THREE.Vector3, explosao: V3) => centroDaPeca.clone().sub(centroDaMoto).multiplyScalar(0.5).add(v3(explosao).multiplyScalar(2.5));
+
 export function malha(f: Forma, mat: THREE.Material): THREE.Mesh {
   let geo: THREE.BufferGeometry;
   const m = new THREE.Mesh();

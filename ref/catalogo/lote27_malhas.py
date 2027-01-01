@@ -167,6 +167,18 @@ CT = "A mesma forma vale para as quatro cores; o desenho está na vermelha. Pint
 a("capa-tanque"); f("u54.1b", "capa capa_dentro faixa traseira_preta presilhas", nota=CT)
 for x in ("u54.1", "u54.1c", "u54.1d"): g(x, "u54.1b", nota=CT + " " + S["capa-tanque"][3])
 
+# ---- 15. Unidade do ABS e o que a prende (P89)
+S["abs-"] = ("F5", "Ver no freio dianteiro", "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios", "Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.")
+a("abs-unidade")
+f("abs.unidade", "bloco tampoes caixa tampa pinos", nota="O miolo (válvulas, bomba e motor) não aparece em foto nenhuma e não é desenhado; a profundidade dos furos é suposta. Os números, o código e as letras gravados ficam de fora. Três juízes sem contexto deram 4, 4 e 4 à forma (docs/lotes/conferencia-p89.md).")
+f("u37.4", "banjo_1 banjo_2 banjo_3 banjo_4", nota="São oito na moto: quatro na unidade, que aparecem aqui, e uma em cada outra ponta das mangueiras. A cabeça de 14 mm vem da chave dada na nota de treinamento; a rosca e o furo de lado são supostos.")
+f("u37.5", [f"arruela_{i}{x}" for i in range(1, 5) for x in "ab"], nota="Duas por ligação, uma de cada lado do olhal. A de baixo fica escondida nas fotos; espessura suposta.")
+f("u37.6", "guia", nota="Nenhuma foto achada: forma lida na prancha 37 da UG2 e nos desenhos da nota de treinamento da FI USD (versão anterior, com o painel de antes do TFT). Altura, espessura e recortes supostos.")
+f("u37.13", "suporte almofada", nota="Inclui a almofada colada na chapa, que as fotos mostram e a prancha não lista. As espessuras da chapa (2,5 mm) e da almofada são supostas. Três juízes sem contexto deram 3, 4 e 4 à forma: as dobras saíram um pouco suaves demais, e a borda da frente, reta demais (docs/lotes/conferencia-p89.md).")
+f("u37.11", "arruela_lisa", nota="Lida na prancha, em um dos três parafusos do suporte; tamanho suposto."); f("u37.12", "parafusos_suporte", nota="M6 pelo nome no catálogo; comprimento e cabeça supostos. São os três que prendem o suporte ao quadro.")
+VIZ = "O catálogo usa o mesmo código em outros lugares da moto; aqui aparecem os dois que seguram a unidade do ABS (prancha 37 da UG2). "
+f("p15.3", "coxins", nota=VIZ + "Forma pelas fotos do suporte; a espessura das golas é lida com folga."); f("p15.4", "luva_1 luva_2", nota=VIZ + "O comprimento sai da distância entre a chapa e o bloco, e a parede é suposta.")
+
 # ---- Mesmo código em outro lugar da moto: a forma é a mesma, o link leva a onde o site a mostra
 COD = "O código é o mesmo da ficha {}, e a forma também; o lugar mostrado no link é o de lá. Nada medido."
 def codigo(ficha, de, texto): g(ficha, de, nota=COD.format(de), texto=texto)

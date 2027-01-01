@@ -3,17 +3,18 @@
 import { esc, geometriaFreioD, soma, type V3 } from '../../pecas/freio-d';
 import { geometriaFreioT, refFreioT } from '../../pecas/freio-t';
 import { geometriaTrem } from '../../pecas/trem-forca';
+import { ABS_NO_CATALOGO, juntoDoAbs } from '../abs-na-cena';
 import type { Definicao, NomeDePeca, P3, Pergunta, Vista } from '../sistema/definicao';
 import { PE_100, RAZAO, VEZES } from './conta';
 
 export type VerF = 'tudo' | 'pinca' | 'mestre' | 'fluido' | 'pedal' | 'abs';
 export type FocoF = 'sistema' | 'pinca' | 'mestre';
-export type NomeVistaF = 'lado' | 'pinca' | 'pincaFora' | 'pincaCorte' | 'pincaAberta' | 'borracha' | 'pedal' | 'pedalCorte' | 'pedalAberto' | 'cima' | 'separado' | 'fluido' | 'abs';
+export type NomeVistaF = 'lado' | 'pinca' | 'pincaFora' | 'pincaCorte' | 'pincaAberta' | 'borracha' | 'pedal' | 'pedalCorte' | 'pedalAberto' | 'cima' | 'separado' | 'fluido' | 'abs' | 'abs2';
 
 const r = refFreioT(), CONTEXTO = new Set(['roda.t', 'roda.t.eixo', 'quadro.balanca']);
 /** Tudo o que está na cena. A roda, o eixo e a balança só dão o lugar. */
 export const PECAS_F = [
-  ...geometriaTrem().filter((g) => CONTEXTO.has(g.id)).map((g) => ({ ...g, contexto: true, explosao: [0, 0, 0] as V3 })), ...geometriaFreioD().filter((g) => g.id === 'abs.unidade'), ...geometriaFreioT(),
+  ...geometriaTrem().filter((g) => CONTEXTO.has(g.id)).map((g) => ({ ...g, contexto: true, explosao: [0, 0, 0] as V3 })), ...geometriaFreioD().filter((g) => g.id === 'abs.unidade'), ...geometriaFreioT(), ...juntoDoAbs(),
 ];
 /** Ponto da moto (ISO, m) na cena (mm). */
 export const mm = (p: V3): P3 => [-p[1] * 1000, p[2] * 1000, -p[0] * 1000];
@@ -23,7 +24,7 @@ const frente = esc(r.t, -1), dir = (x: number, y: number, z: number): V3 => soma
 const vista = (a: V3, d: V3, w: number, h: number, moto = 0): Vista => ({ a: mm(a), d: mm(d), w, h, moto }), L = r.lado;
 const VISTAS: Record<NomeVistaF, Vista> = {
   lado: vista([0.52, 0, 0.5], [0.05, L, 0.12], 2150, 1180, 1), cima: vista([0.45, L * 0.05, 0.4], [0.02, L * 0.15, 1.6], 1350, 560, 0.7), separado: vista([0.46, L * 0.12, 0.49], [0.35, L, 0.35], 1500, 1180, 0.5),
-  fluido: vista([0.47, L * 0.08, 0.52], [0.25, L, 0.3], 1200, 780, 0.6), abs: vista([0.42, L * 0.06, 0.54], [0.3, L, 0.4], 1200, 840, 0.5),
+  fluido: vista([0.47, L * 0.08, 0.52], [0.25, L, 0.3], 1200, 780, 0.6), abs: vista([0.42, L * 0.06, 0.54], [0.3, L, 0.4], 1200, 840, 0.5), abs2: vista(soma(r.abs, [0.02, 0, 0.004]), [-0.55, L, 0.75], 250, 200, 0.06),
   pinca: vista(naPinca(4, -34, 12), dir(-0.23, 0.197, 0.493), 360, 300), pincaFora: vista(naPinca(4, 14, 30), dir(-0.23, 0.197, 0.493), 460, 410), pincaCorte: vista(naPinca(0, -4, 8), dir(0.3, 0.045, 0.06), 170, 150), pincaAberta: vista(naPinca(6, 16, 72), dir(0.68, 0.17, 0.33), 420, 420),
   borracha: vista(naPinca(-1, 14.2, 24), dir(0.05, -0.008, 0.005), 30, 21),
   pedal: vista(soma(r.fimBraco, [0.075, 0, 0.07]), [0.14, L * 0.86, 0.2], 460, 360, 0.35), pedalCorte: vista(soma(r.fimBraco, [0.108, L * 0.01, 0.028]), [0.055, L * 0.56, 0.1], 360, 262), pedalAberto: vista(soma(r.fimBraco, [0.06, 0, 0.02]), [0.3, L * 0.86, 0.2], 520, 470),
@@ -57,7 +58,7 @@ export const PASSOS: PassoF[] = [
 // ---------- Nomes de longe e de médio ----------
 const meio = (id: string): V3 => { const f = PECAS_F.find((g) => g.id === id)!.formas[0]; return f.tipo === 'tubo' ? f.pontos[Math.floor(f.pontos.length / 2)] : f.centro; }, n = (id: string, t: string, em: V3, extra: Partial<NomeDePeca> = {}): NomeDePeca => ({ id, t, em: mm(em), ...extra });
 const NOMES: NomeDePeca[] = [
-  n('freio.t.pedal', 'Pedal', soma(r.fimBraco, [0.095, L * 0.036, -0.012]), { g: true, m: true }), n('freio.t.cilindro_mestre', 'Cilindro mestre', r.mestre, { g: true, m: true }), n('freio.t.reservatorio', 'Reservatório', r.reservatorio, { g: true }), n('abs.unidade', 'Unidade do ABS', r.abs, { g: true, m: true }),
+  n('freio.t.pedal', 'Pedal', soma(r.fimBraco, [0.095, L * 0.036, -0.012]), { g: true, m: true }), n('freio.t.cilindro_mestre', 'Cilindro mestre', r.mestre, { g: true, m: true }), n('freio.t.reservatorio', 'Reservatório', r.reservatorio, { g: true }), n('abs.unidade', 'Unidade do ABS', soma(r.abs, [0.015, -0.02, -0.01]), { g: true, m: true }), n('u37.13', 'Suporte da unidade', soma(r.abs, [0.072, 0.002, -0.021])), n('u37.6', 'Guia das mangueiras', soma(r.abs, [-0.016, -0.011, 0.022])),
   n('freio.t.mangueira_mestre_abs', 'Mangueira do mestre ao ABS', meio('freio.t.mangueira_mestre_abs'), { g: true }), n('freio.t.mangueira_abs_pinca', 'Mangueira do ABS à pinça', meio('freio.t.mangueira_abs_pinca'), { g: true }),
   n('freio.t.disco', 'Disco', soma(r.eixo, [-0.08, r.yDisco, -0.06]), { g: true, m: true }), n('freio.t.pinca', 'Pinça', naPinca(-2, 4, 42), { g: true, m: true }), n('roda.t', 'Roda traseira', soma(r.eixo, [-0.2, 0, -0.18])), n('quadro.balanca', 'Balança', soma(esc(r.eixo, 0.45), esc(r.pivoBalanca, 0.55)), { g: true }),
   n('abs.sensor_t', 'Sensor da roda', meio('abs.sensor_t')), n('abs.fonica_t', 'Roda fônica', soma(r.eixo, [0, r.yFonica, -r.raioFonica + 0.006])),
@@ -67,7 +68,7 @@ const NOMES: NomeDePeca[] = [
 export const DEFINICAO: Definicao<VerF, FocoF> = {
   titulo: 'Freio traseiro', linha: 'Pedal do freio: arraste', perguntas: PASSOS, vistas: (x, estreita) => (estreita && EM_PE[x as NomeVistaF]) || VISTAS[x as NomeVistaF], moto: { origem: [0, 0, 0], giro: Math.PI / 2 },
   paraQue: { entender: 'Seis perguntas, do pé que pisa ao pistão que volta.', mexer: 'Pise no pedal, desligue o ABS e veja a pressão e a moto parar. Clique numa peça para abrir a ficha.', desmontar: 'Troque as pastilhas como no manual, separe as peças ou corte a pinça e o cilindro mestre.' },
-  deOnde: [['lado', 'Lado direito'], ['pinca', 'Pinça, de perto'], ['pedal', 'Pedal e cilindro mestre'], ['cima', 'De cima']],
+  deOnde: [['lado', 'Lado direito'], ['pinca', 'Pinça, de perto'], ['pedal', 'Pedal e cilindro mestre'], ['cima', 'De cima'], ['abs2', 'Unidade do ABS']],
   oQueVer: [
     { v: 'tudo', t: 'Tudo, no lugar', vista: 'lado' }, { v: 'pinca', t: 'Só a pinça e o disco', vista: 'pinca', perto: true }, { v: 'mestre', t: 'Só o pedal, o mestre e o reservatório', vista: 'pedal', perto: true },
     { v: 'fluido', t: 'O caminho do fluido', vista: 'fluido' }, { v: 'pedal', t: 'Pedal, mestre e reservatório, no lugar', vista: 'lado' }, { v: 'abs', t: 'O ABS: sensor, roda fônica e unidade', vista: 'abs' },
@@ -77,5 +78,6 @@ export const DEFINICAO: Definicao<VerF, FocoF> = {
   nomes: NOMES, pecas: new Set(PECAS_F.map((g) => g.id)), vistaDoProc: (proc, feitos) => (!proc ? 'lado' : feitos.includes('pt2') ? 'pincaFora' : 'pinca'),
   mover: (p) => { const d = mm(esc(p.movimento.direcao === 'radial' ? r.c : p.movimento.direcao === 'tras' ? [-1, 0, 0] : [0, r.lado, 0], p.movimento.distancia)); return Object.fromEntries(p.pecas.map((id) => [id, d])); },
   // A unidade do ABS fica sob o tanque e o banco (Anexo C da nota de treinamento da FI ABS).
+  soNoCatalogo: ABS_NO_CATALOGO,
   sobACarenagem: [{ id: 'abs.unidade', pontos: [mm(r.abs)] }], 
 };

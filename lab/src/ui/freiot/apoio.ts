@@ -1,5 +1,6 @@
 // Textos de apoio do freio traseiro: perguntas do caderno, o que é suposto, medidas, imagens de referência e ligações.
 import { COTAS_FREIO_T } from '../../pecas/freio-t-vivo';
+import { SOBRE_O_ABS } from '../abs-na-cena';
 import { h } from '../comum';
 
 const PERGUNTAS = [
@@ -17,7 +18,7 @@ export function apoioFreioT(): HTMLElement[] {
   liga.innerHTML = 'Veja também a conta deste freio, na <a href="#E016">E016 (freio traseiro)</a>.';
   return [
     det(`<summary>Três perguntas para tentar antes</summary><p><strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E016-freio-traseiro.md</code>):</p><ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`),
-    det('<summary>O que este desenho é, e o que é suposto</summary><p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1), nada medido. A pinça, as pastilhas, o disco, o pedal, o cilindro mestre e o reservatório têm a forma tirada de fotos das peças. '
+    det('<summary>O que este desenho é, e o que é suposto</summary><p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1), nada medido. A pinça, as pastilhas, o disco, o pedal, o cilindro mestre e o reservatório têm a forma tirada de fotos das peças. ' + SOBRE_O_ABS
       + 'O disco à direita vem da foto do manual BR; a posição da pinça (no alto do disco, sobre a balança), do eixo do pedal, do mestre e do reservatório vem da figura de roteamento das mangueiras do ABS (Anexo C), com o disco de 230 mm como escala. '
       + 'A razão do pedal e o pistão da pinça são suposições (pendência P08), as mesmas da <a href="#E016">E016 (freio traseiro)</a>.</p><p class="nota">Arraste para girar, role para aproximar, clique numa peça; duplo clique centraliza nela.</p><p class="nota">Moto translúcida: modelo de Nicole Rozas (Sketchfab), CC BY-NC 4.0, modificado.</p>'),
     det('<summary>De onde vem cada medida do freio (e o que é suposto)</summary><table><tbody>' + COTAS_FREIO_T.map((c) => `<tr><td>${c.o}<br><small>${c.fonte}</small></td><td>${c.valor}</td><td><span class="selo ${c.origem === 'manual' ? 'oficial' : 'estimado'}">${c.origem}</span></td></tr>`).join('')
