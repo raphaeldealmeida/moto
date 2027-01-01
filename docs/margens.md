@@ -425,6 +425,21 @@ Três juízes novos, sem contexto, numa rodada só. Mesma luz, mesma câmera e m
 
 Sem rodada de correção. Se dois de três preferirem a P77 na maioria das vistas, as malhas dela voltam. Nos outros casos a nova fica, com o que falhou escrito. As imagens dos juízes saem do Blender, e não da tela do site. Vale a média sem arredondar.
 
+## P109: tensor, vista da boca com a câmera da foto (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as seis fotos do JC101034 entram na montagem e no julgamento, e não há foto independente.
+**Câmera:** em perspectiva, uma por foto, ajustada com a forma da P79 e só com ela (`ref/blender/perspectiva_pecas.py`; o `comparar_perspectiva.py` só serve para a roda). Sobreposição das silhuetas: boca (foto 3) 0,975, a 131 mm; fundo (foto 2) 0,979; de lado (foto 1) 0,940. Todas as formas são vistas pela mesma câmera, e ela não se reajusta depois.
+**Lido nas fotos com a câmera, antes de modelar** (boca com 24,1 mm por fora): garras de 2,4 mm de espessura (a P79 usou 2,7, e o que fazia parecerem finas era a imagem sem perspectiva e a falta do sulco); sulco escuro entre o domo da placa e as garras, de 8,7 a 9,6 mm de raio; anel de trava com 0,7 mm de largura aparente; aba da placa com dois riscos finos; ponta redonda de 14,5 mm de diâmetro (fotos 1 e 3 juntas; o modelo tem 13,8); borda do flange em arco, de 1 a 1,5 mm de raio; setores claros do fundo de 3,3 a 4,6 mm de raio, com rasgos de 1,3 mm. **Suposto:** a fundura do sulco e dos riscos, a ponte entre o domo e as abas, e o tampão, que afina de 9,7 para 8,9 mm para caber no furo de 9,2.
+
+Três juízes novos, sem contexto, numa rodada só. Mesma luz, mesma câmera e mesmas cores; nomes neutros, ordem trocada entre juízes e entre vistas, sem dizer qual é a nova nem quantas versões são antigas. Na boca entram três formas: P77, P79 e a nova. No fundo e de lado, a P79 e a nova. Passa se:
+1. boca: dois de três escolhem a nova como a mais parecida com a foto, entre as três; e a média dela na boca é de 3,5 ou mais (1 a 5);
+2. fundo e de lado: média da nova de 3,5 ou mais em cada vista, e dois de três não preferem a P79;
+3. perguntas de sim ou não sobre a nova, cada uma com dois sins de três: o sulco entre a placa e as garras é escuro e fundo como na foto; a região do anel de trava está limpa, sem degraus que a foto não mostra; a borda do flange é arredondada como na foto; os setores claros e os rasgos do fundo têm a proporção da foto;
+4. `tensor3d.test.ts` (com os erros forçados) e `tensor-ficha.test.ts` passam;
+5. as outras peças do comando ficam idênticas, ponto a ponto. Podem mudar só o corpo, a placa, o anel de trava, a ponta e o tampão.
+
+Sem rodada de correção. Se dois de três preferirem outra forma na boca, as malhas da P79 ficam no site e o motivo vai para a ficha. Se só outro item falhar, a nova fica, com a falha escrita no laudo e na ficha. Vale a média sem arredondar. As imagens saem do Blender, e não da tela do site.
+
 ## P89: unidade do ABS em 3D detalhado (regra escrita antes de pôr no site e de julgar, 31/12/2026)
 
 **Só verificação.** Nenhum dado publicado é previsto: fotos, prancha e nota de treinamento entram na montagem. O modelo já estava em rascunho quando esta regra foi escrita; nenhuma nota tinha sido dada.
