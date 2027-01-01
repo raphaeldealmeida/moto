@@ -52,7 +52,7 @@ export const DEFINICAO: Definicao<VerQ, FocoQ> = {
   paraQue: { entender: 'Oito perguntas: por onde as vigas passam, o que prende nelas e por onde a força anda.', mexer: 'Escolha uma situação e veja por onde a força passa. Clique numa peça para abrir a ficha.', desmontar: 'Afaste a direção, o motor e a balança para ver o quadro sozinho, ou corte as vigas ao meio.' },
   deOnde: [['lado', 'De lado, a moto inteira'], ['direita', 'Do outro lado'], ['cima', 'De cima: o contorno'], ['alto', 'Do alto, pela frente'], ['fixa', 'Do alto, por trás'], ['joelho', 'De onde senta quem pilota']],
   oQueVer: [{ v: 'tudo', t: 'Quadro, rodas, garfo e balança', vista: 'frente' }, { v: 'quadro', t: 'Só o quadro e o motor', vista: 'alto', perto: true }, { v: 'fixa', t: 'Onde cada coisa prende', vista: 'fixa', perto: true }],
-  separar: [{ v: 'tudo', t: 'a direção, o motor e a balança', vista: 'separada' }], cortes: [{ v: 'viga', t: 'As duas vigas em corte, vistas de frente', vista: 'corte' }],
+  separar: [{ v: 'tudo', t: 'o que o cerca', vista: 'separada' }], cortes: [{ v: 'viga', t: 'As duas vigas em corte, vistas de frente', vista: 'corte' }],
   nomes: [],   // os nomes mudam com a situação: estão em ./cena.ts
   pecas: new Set(['direcao.coluna', 'direcao.mesa_superior', 'direcao.mesa_inferior', 'direcao.rolamentos', 'garfo.tubos', 'roda.d', 'roda.t', 'quadro.balanca', 'motor.carcaca']), mover: () => ({}), sobACarenagem: [], vistaDoProc: () => 'frente',
   soNoCatalogo: {

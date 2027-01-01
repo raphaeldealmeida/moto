@@ -27,6 +27,6 @@ export const NA_MOTO: Record<string, V3> = { 'u15.1': [0, -(pontaDaEmbreagem() +
 export function geometriaDaMalha(): Geometria[] {
   return Object.entries(SIMPLES).map(([id, { cor, soltas, resumo, formas }]) => {
     const f = formas[0], rotulo: V3 = 'centro' in f ? f.centro : [0, 0, 0];
-    return { id, cor, formas, explosao: NA_MOTO[id] ?? [0, 0, 0], rotulo, semEnvelope: soltas, resumo };
+    return { id, cor, formas, explosao: NA_MOTO[id] ?? [0, 0, 0], rotulo, semEnvelope: soltas, resumo: id === 'u25.1' ? resumo?.map((x) => x.tipo === 'caixa' ? { ...x, noLugar: true } : x) : resumo };
   });
 }
