@@ -117,8 +117,10 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | feito (31/12/2026) |
 | P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | feito (01/01/2027); duto curto, ver P99 |
 | P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | feito (01/01/2027) |
-| P99 | Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar, que disputam o mesmo espaço | 3D | aberta |
+| P99 | Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar, que disputam o mesmo espaço | 3D | feito (01/01/2027); tampa com duto em 3,3, ver P101 |
 | P100 | Arquivo da moto inteira (`ns200-ug2.glb`) no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças | site | aberta |
+| P101 | Injeção: inclinar juntos o corpo de borboleta, o injetor, o tubo e a caixa de ar, como nos desenhos da nota, e devolver ao duto a forma da peça solta | 3D | aberta |
+| P102 | Arrefecimento: o sensor de temperatura fica na face de trás do cabeçote (prancha 2 da UG2), e o modelo simples o põe na frente | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1148,6 +1150,9 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P99: debaixo do tanque, unidade do ABS, bomba e duto de ar
 
+**Feito (01/01/2027), com ressalva:** unidade do ABS em 0,94 m, radiador com o topo para a frente (1,022 m; 0,5675 m; 34°) e duto com 93 % do comprimento da foto, pela nota de treinamento da FI USD (p. 36, 37, 45, 47 e 126; versão anterior, painel de antes do TFT) e por um vídeo da moto sem o tanque. `inj-vizinhos.test.ts` sem exceção. Mangueiras, cabos e o cabeçote simples da injeção refeitos (34 mm mais baixo). Tampa com o duto: 3,3 dos juízes (antes 2,8), abaixo da meta de 3,5: o duto ainda faz um S que a peça solta não tem (P101). Só verificação.
+**Suposto:** a altura do duto sob o tanque, o caminho das mangueiras e dos cabos e o lugar exato do radiador atrás das capas; o radiador ficou 18 mm à frente do da casca, porque ali a ventoinha batia no cabeçote do 3D. **Sem conferir:** a folga com o quadro.
+
 **Origem (01/01/2027):** as P89, P97 e P98 puseram no mesmo lugar três peças detalhadas cujo lugar é estimado, e elas não cabem todas.
 **Situação:** a placa da bomba entra até uns 7 mm nos parafusos e olhais das mangueiras da unidade do ABS e um pouco na guia delas (exceção escrita em `lab/test/inj-vizinhos.test.ts`); o duto de ar está uns 25 % mais curto que na foto, em S, para não atravessar a unidade, e a tampa dele tirou 3,0 dos juízes; a unidade está em `abs.x` 0,89, mas o desenho da nota de treinamento dá uns 0,94, onde o suporte bate no radiador, que também tem lugar suposto. Só baixar a unidade não resolve: a 0,700 m o suporte já bate no radiador e na ventoinha.
 **Ler:** P89, P97 e P98; `docs/lotes/conferencia-p89.md`; nota de treinamento da FI USD, p. 126 e 127; `lab/test/abs3d.test.ts` e `inj-vizinhos.test.ts`; `arref.` em `dados/fatos.json`.
@@ -1168,3 +1173,19 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** medir as opções sem perda visível (compressão meshopt, com o decodificador que já vem no Three.js; faces escondidas; duplicatas), contando o tamanho que chega ao navegador com gzip e o tempo até a moto aparecer em computador e celular; aplicar a melhor no fim do script, para valer em toda regravação; ensinar os testes a ler o formato. Dizer se vale para os arquivos de `detalhado/`, e aplicar se for o mesmo caminho.
 **Pronto:** arquivo da casca com folga de 2 MB ou mais no limite atual; mesmas peças, nomes e triângulos, e posição com erro máximo escrito; imagens iguais às de antes nas fotos do giro; tempo até a moto aparecer igual ou menor; testes e `moto-cheia.mjs` passam.
 **Não fazer:** aumentar o limite no lugar de resolver; tirar triângulo à vista; decodificador de outro site.
+
+## P101: inclinar a admissão e devolver a forma do duto
+
+**Origem (01/01/2027):** na P99 o duto voltou ao comprimento da foto, mas faz um S na saída da caixa, e a tampa ficou em 3,3. No 3D, corpo de borboleta, injetor, tubo e caixa estão na horizontal; a p. 39 da nota de treinamento e as fotos da tampa (o duto sobe uns 27°) indicam uns 30° com a frente para baixo.
+**Ler:** P97, P98 e P99; nota de treinamento da FI USD, p. 36, 37, 39, 45 e 47; `lab/src/pecas/inj-caixa.ts`, `inj-viva.ts`, `injecao.ts`; `ref/blender/caixa_ar_ug2.py`; `lab/test/inj-vizinhos.test.ts`.
+**Fazer:** medir o ângulo em duas figuras ou mais, com a faixa; conferir também o lugar do motor, que no 3D parece uns 3 cm acima e 1 cm à frente do desenho de lado, e decidir se ele entra aqui ou vira pendência própria; girar o conjunto junto, com a saída na boca do cabeçote; refazer duto, mangueira, cabos e câmeras; julgar de novo só a tampa com o duto.
+**Pronto:** ângulo com fonte e faixa; duto sem o S, com o comprimento da foto (±10 %); tampa com média ≥ 3,5, ou o motivo na ficha; nenhuma exceção no teste dos vizinhos; seis perguntas, cortes e "Separar" conferidos em tela larga e no celular.
+**Não fazer:** mudar a conta do consumo (E019); mover o motor sem medir o efeito nas outras páginas; chamar de medida.
+
+## P102: sensor de temperatura na face de trás do cabeçote
+
+**Origem (01/01/2027):** visto na P99. A prancha 2 da UG2 mostra o sensor de temperatura do motor na face de trás do cabeçote; o modelo simples o desenha na frente.
+**Ler:** prancha 2 da UG2; `arref.sensor_temperatura` em `lab/src/pecas/` e em `dados/catalogo/`; as páginas do arrefecimento, da injeção e a moto inteira.
+**Fazer:** confirmar na prancha e no manual de serviço; pôr no lugar em todas as telas, com o fio; conferir textos e etiquetas que dizem onde ele fica.
+**Pronto:** mesma posição em todas as telas, com a fonte na ficha; nada atravessa nada; testes passam.
+**Não fazer:** mudar a conta do arrefecimento (E017).

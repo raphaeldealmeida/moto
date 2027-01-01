@@ -136,14 +136,15 @@ if QUAL == "radiador":
         oco = prisma([(s * (Y0 - 1), t0 + 3.5), (s * (Y1 - 11), t0 + 3.5), (s * (Y1 - 3.2), t0 + 18), (s * (Y1 - 3.2), t1 - 14), (s * (Y1 - 9), t1 - 3.5), (s * (Y0 - 1), t1 - 3.5)], -12.5, 12.5, "x")
         agua = prisma([(s * (Y0 + 0.1), t0 + 3.7), (s * (Y1 - 11), t0 + 3.7), (s * (Y1 - 3.4), t0 + 18), (s * (Y1 - 3.4), t1 - 14), (s * (Y1 - 9), t1 - 3.7), (s * (Y0 + 0.1), t1 - 3.7)], -12.3, 12.3, "x")
         menos(t, oco)
-        # Bicos: a entrada sai por trás, no alto da esquerda; a saída sai por baixo, na direita (nota de treinamento, p. 67).
+        # Bicos: a entrada sai por trás, no alto da esquerda; a saída sai por baixo, na direita (nota de treinamento, p. 67), e vira para o meio da moto,
+        # como nas fotos 1 e 5 do JL601234 (ChapaMotoParts). Até a P99 ela virava para trás, sem foto.
         if s > 0:
             P = curva([(-13, 150, 74), (-28, 150, 74), (-39, 145, 71), (-46, 134, 62), (-56, 116, 42)], retas="f"); menos(t, cil(8, -30, -8, (150, 74), "x")); pronta(cano(P, 9.9, 8), "bico_entrada")
             menos(t, cil(10.0, -30, -12.6, (150, 74), "x"))
             furo(t, 2.4, -9, 4, (166.5, -110), "x")
         else:
             menos(t, poe(cil(10.6, -12, 13.8), G, D), poe(cil(15.5, 13, 30), G, D), ligar(G + D * 17 + Vector((-10, 0, 0)), G + D * 17 + Vector((-60, 0, 0)), 1.9))
-            P = curva([(-3, -148, -109.4), (-3, -148, -117), (-9, -144, -129), (-27, -136, -143)], retas="if"); menos(t, cil(10.2, -125, -109.4, (-3, -148))); pronta(cano(P, 9.9, 8), "bico_saida")
+            P = curva([(-3, -148, -109.4), (-3, -148, -117), (-2, -144, -128), (1, -134.5, -143)], retas="if"); menos(t, cil(10.2, -125, -109.4, (-3, -148))); pronta(cano(P, 9.9, 8), "bico_saida")
             def serrilha(r, h, n=44):                             # borda recartilhada: contorno ondulado
                 return [((r + 0.7 * math.copysign(1, sen(n * a))) * cos(a), (r + 0.7 * math.copysign(1, sen(n * a))) * sen(a)) for a in (2 * PI * (k + 0.5) / (4 * n) for k in range(4 * n))], h
             tp = solido([serrilha(25.6, 21.9), serrilha(25.6, 26.9), serrilha(23.6, 28.8)]); menos(tp, cil(24, 10, 26.4)); mais(tp, cil(10, 2, 27.4), cil(14.8, 14.2, 16.4)); poe(tp, G, D); pronta(tp, "tampa_pressao")
@@ -300,7 +301,9 @@ elif QUAL == "bomba":
 
 else:
     # Pontas, no referencial da moto. As mesmas contas de lab/src/pecas/arref-viva.ts (QUADROS).
-    R = lambda x, y, z: Vector((1040 + 0.9553 * x - 0.2955 * z, y, 600 + 0.2955 * x + 0.9553 * z))
+    # Radiador: x, z (mm) e inclinação dos fatos arrefecimento.radiador_x, _z e _inclinacao; o topo pende para a frente (P99).
+    RX, RZ, RI = 1022, 567.5, -0.594
+    R = lambda x, y, z: Vector((RX + cos(RI) * x - sen(RI) * z, y, RZ + sen(RI) * x + cos(RI) * z))
     T = lambda x, y, z: Vector((918 + 0.819 * x + 0.574 * z, y, 562 - 0.574 * x + 0.819 * z))
     B = lambda x, y, z: Vector((812.6 + x, -125 - z, 336.3 + y))
     def mang(nome, P, ro, ri, g0, g1):
@@ -308,11 +311,11 @@ else:
         for k, (j, gi) in enumerate(((2, g0), (len(C) - 3, g1))):
             pronta(bracadeira(ro, C[j], C[j + 1] - C[j - 1], gi), f"abracadeira_{nome}_{k + 1}")
     mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(0, 3, 52), T(0, 13, 58), T(1, 27, 59.5), T(3, 70, 62), T(4.5, 84, 64), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
-    u = Vector((0.62, -0.2, 0.76)).normalized(); P0 = Vector((1015, -133, 399)); BI, BF = R(-9, -144, -129), R(-27, -136, -143); w = (BF - BI).normalized()
+    u = Vector((0.15, 0, 0.99)).normalized(); P0 = Vector((934, -119, 404)); BI, BF = R(-2, -144, -128), R(1, -134.5, -143); w = (BF - BI).normalized()
     mang("mangueira_fria", [BF - w * 15, BF + w * 5, P0 + u * 5, P0 - u * 15], 12.4, 10.05, 0.4, 2.2)
-    # Tubo em T: do alto até a base com duas orelhas, com o ramo da derivação para a frente.
-    P = curva([P0, P0 - u * 18, Vector((985, -123.5, 367)), Vector((960, -121, 353)), Vector((930, -128, 342.5)), Vector((900, -139, 337)), Vector((874, -142, 336.3)), Vector((851, -142, 336.3))], retas="if")
-    RA, RB = Vector((958, -121.5, 352)), Vector((990, -110.7, 339.4)); X0 = 856.8
+    # Tubo em T: sobe quase em pé, como na prancha 14, da base com duas orelhas até a mangueira que desce do radiador; o ramo da derivação sai para a frente.
+    P = curva([P0, P0 - u * 18, Vector((926, -120, 367)), Vector((913, -126, 350)), Vector((896, -135.5, 340.2)), Vector((874, -142, 336.3)), Vector((851, -142, 336.3))], retas="if")
+    RA, RB = Vector((923, -121.5, 362.6)), Vector((955, -110.7, 350)); X0 = 856.8
     t = tubo(P, 9.9, 32); mais(t, ligar(RA, RB, 8.1, 32), ligar(RA, RA + (RB - RA) * 0.42, 10.4, 32))
     mais(t, prisma([(y, z) for y, z in casco([(-142, 336.3, 15.5), (-153, 351.3, 6), (-131, 321.3, 6)])], X0, X0 + 5.4, "x"))
     menos(t, tubo([P[0] + (P[0] - P[1])] + P + [P[-1] + (P[-1] - P[-2])], 7.9, 32), ligar(RA, RB + (RB - RA) * 0.2, 6.5, 32))
@@ -322,5 +325,5 @@ else:
     for i, (y, z) in enumerate(((-153, 351.3), (-131, 321.3))):
         pronta(parafuso((X0 + 5.6, y, z), (1, 0, 0), 14), f"parafuso_t_{i + 1}", 0.3)
     # Derivação em "C": sai do cabeçote para a frente, desce e volta para trás até o ramo do T.
-    mang("mangueira_derivacao", [T(40, 0, -52), T(62, 0, -52), Vector((962, -11, 463)), Vector((987, -36, 440)), Vector((1007, -66, 406)), Vector((1015, -87, 370)), Vector((1008, -100, 342)), RB + (RB - RA) * 0.06, RB - (RB - RA) * 0.42], 10.8, 8.25, 0.6, 1.0)
+    mang("mangueira_derivacao", [T(40, 0, -52), T(66, 0, -52), Vector((944.5, -12, 464)), Vector((950, -27, 445)), Vector((964, -48, 419)), Vector((979, -70, 395)), Vector((982, -87, 375)), Vector((973, -100.5, 353)), RB + (RB - RA) * 0.06, RB - (RB - RA) * 0.42], 10.8, 8.25, 0.6, 1.0)
     exportar(SAIDA, REL, ["percurso das mangueiras entre as pontas; diâmetros pelas abraçadeiras da prancha 14 da UG2 (23 e 19 mm)"])

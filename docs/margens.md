@@ -405,6 +405,25 @@ Passa se:
 
 Para a forma, as fotos julgadas são as mesmas que serviram para modelar; não há foto independente. Uma correção é permitida depois da primeira rodada, com juízes novos. Se não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha.
 
+## P99: debaixo do tanque, unidade do ABS, radiador e duto de ar (regra escrita antes de gerar o duto e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: os desenhos da nota de treinamento e as fotos entram na montagem.
+**Fontes:** nota de treinamento da FI USD (versão anterior, painel de antes do TFT), p. 37 e 47 do PDF (moto sem o tanque: radiador, unidade do ABS, duto e mangote na ordem em que ficam), p. 45 e 36 (moto inteira de lado, com escala pelos dois eixos das rodas) e p. 39 (vista de cima); vídeo "How to remove the Bajaj NS 200 fuel tank" (a mesma ordem numa moto de verdade); seis fotos da tampa com o duto (ChapaMotoParts 00515524).
+**Comprimento do duto na foto:** câmera das seis fotos e lugar de onze anéis resolvidos juntos, com a escala da boca da caixa (160 × 175 mm): uns 347 mm no eixo, da parede da frente da tampa até a boca; anéis a uns 29 mm um do outro.
+**Suposto:** o lugar do radiador por trás das capas (o desenho só mostra as capas), a altura por onde o duto passa, o caminho das mangueiras.
+
+Passa se:
+1. `abs.x`, `abs.altura` e os fatos do radiador ficam onde as fontes os põem, cada um com a fonte, e a mudança está escrita no fato;
+2. `inj-vizinhos.test.ts` e `abs3d.test.ts` passam sem exceção, com o radiador e a ventoinha detalhados entre os vizinhos, e acusam uma colisão forçada;
+3. o duto mede de 312 a 382 mm no eixo, fora da tampa (347 mm ± 10 %), e o teste confere isso na malha do caminho;
+4. três juízes sem contexto dão média de 3,5 ou mais à forma da tampa com o duto (foto | modelo), sem arredondar, com a versão atual junto, em ordem trocada e sem dizer qual é a nova;
+5. o sensor de temperatura e os cabos elétricos do modelo simples não atravessam a unidade nem a caixa de ar;
+6. as páginas da injeção, dos dois freios, do arrefecimento e #MOTO abrem em tela larga e em 390 px sem erro no console.
+
+Uma correção é permitida depois da primeira rodada, com juízes novos. Se a tampa não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar.
+
+**Resultado (01/01/2027):** passam 1, 2, 3, 5 e 6; **o item 4 falhou**. Duto de 322 mm fora da tampa (93 % da foto). Notas da tampa com o duto: 1ª rodada 3,4, 3,5 e 3,3 (média 3,4); depois da correção permitida, com juízes novos, 3,4, 3,2 e 3,4 (média 3,3). A versão da P97, nas mesmas rodadas, teve 2,8, 2,9 e 2,8, e 2,8, 2,7 e 2,8; os seis preferiram a nova. O X da tampa e as nervuras, refeitos na correção, seguiram rasos para os juízes. Publicada assim, com o motivo na ficha.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -472,3 +491,4 @@ Para a forma, as fotos julgadas são as mesmas que serviram para modelar; não h
 | 28/12/2026 | P75 · Régua no ângulo da foto e quatro peças da casca (regra escrita antes, commit 23a087d; só verificação) | nenhum corte mudou | Régua serve: P74 2,92 contra P72 2,42, juízes a até 1 ponto nos 4 itens. Peças (nota nova, P74; preferência): para-lama 3,33, 2,67, 3 a 0; bolha 3,00, 2,00, 3 a 0; banco 2,67, 3,00, 1 a 1; aba 2,33, 2,67, 1 a 1. **Nenhuma chegou a 3,5**; banco e aba voltaram à P74. Silhueta 0,9186. Arquivo 8,94 MB |
 | 31/12/2026 | P77 · Tensor da corrente do comando por dentro (regra escrita antes, commit 2a91d5c; só verificação) | nenhuma | 3,44 na primeira rodada, não passou; 3,83 na segunda, com juízes novos. A imagem dos juízes ganhou luz ambiente entre as duas |
 | 31/12/2026 | P89 · Unidade do ABS em 3D (regra escrita antes, commit 452dcf1; só verificação) | uma emenda antes de conferir, no critério 4: a mangueira termina na borda do olhal, e não no meio | Primeira rodada: unidade 4, 4, 4 e suporte 3, 3, 3, média 3,50, no limite. Depois da correção permitida, com juízes novos: 4, 4, 4 e 3, 4, 4, **média 3,83: passou**; preferência 3 a 0 nas duas pranchas. Julgada com as mesmas fotos que serviram para modelar |
+| 01/01/2027 | Forma (P99, tampa com duto) | regra escrita antes de gerar e de julgar; margem de 3,5 inalterada | Não passou: 3,4 e, depois da correção, 3,3 (versão anterior: 2,8). O duto foi de 25 % mais curto para 7 % mais curto do que na foto |

@@ -9,8 +9,8 @@ Conferência independente: nessa escala o furo do tubo de ligação dá uns 43 m
 Referencial das contas (mm): x para a frente da moto, y para a esquerda, z para cima; origem no meio da boca da caixa, na altura da borda, e com o eixo do
 tubo de ligação 59 mm abaixo. No arquivo: o dos GLB da injeção (X para a frente, Y para cima, Z para a direita; origem no eixo da borboleta).
 Supostos: o desenho do papel, o que há por dentro do tubo de ligação, o respiro, o lugar das abraçadeiras e a altura por onde o duto passa (as fotos dão a curva vista
-de cima; a altura foi escolhida para caber entre o tanque, o cabeçote e o corpo de borboleta já desenhados). O duto é uns 25 % mais curto do que nas fotos,
-porque a unidade do ABS, de lugar estimado (abs.x), ocupa o lugar da curva.
+de cima; a altura foi escolhida para caber entre o tanque, o cabeçote e o corpo de borboleta já desenhados). O duto tem o comprimento das fotos (P99),
+mas sai da tampa sem subir, como fica na moto.
 """
 import json
 import pathlib
@@ -215,8 +215,8 @@ def tampa_corpo(x, y, z):
     vale = 1 - rampa(np.abs(y + 2), 13, 35); xb = -82.0 + 7 * t + vale * 24 * rampa(zz, 7, 44)
     xf = 82.0 - 4 * t; meia = 74.5 - 8.5 * t; R = 12.0; u, v = np.abs(y) - meia, r_(x - xf, xb - x); w = np.hypot(r_(u + R, 0), r_(v + R, 0)) + m_(r_(u, v) + R, 0) - R
     # relevos do teto: o X, a barra e os bolsos de parafuso, afundados
-    X = m_(faixa(x, y, (-57, -42), (-5, 42), 6.5, 6.5), faixa(x, y, (-57, 42), (-5, -42), 6.5, 6.5))
-    s = 4.4 * (1 - rampa(X, -1.6, .8)) + 3.0 * (1 - rampa(faixa(x, y, (32, -58), (32, 18), 5.4, 5.4), -1.6, 1.0))
+    X = faixa(x, np.abs(y), (-57, 42), (-33, 6), 7.8, 7.8); X = m_(X, faixa(x, np.abs(y), (-5, 42), (-29, 6), 7.8, 7.8))          # quatro braços largos, com o meio aberto
+    s = 5.6 * (1 - rampa(X, -1.4, .7)) + 3.0 * (1 - rampa(faixa(x, y, (32, -58), (32, 18), 5.4, 5.4), -1.6, 1.0))
     for q, a, b in (((60, -62), 1, -1), ((60, 20), 1, 0), ((26, 62), 0, 1)):           # bolsos dos pinos, abertos para a beira, com um furinho no meio
         r = np.hypot(r_(a * (q[0] - x), 0) + (1 - abs(a)) * np.abs(x - q[0]), r_(b * (q[1] - y), 0) + (1 - abs(b)) * np.abs(y - q[1])) if a or b else 0; s = r_(s, 8 * (1 - rampa(r, 10, 13))) + 1.6 * (1 - rampa(np.hypot(x - q[0], y - q[1]), 1.6, 3))
     teto = zz - (alto - s - sela(x) * .8); d = forte(w, teto, 9 - 5 * rampa(x, 55, 70))
@@ -239,22 +239,24 @@ def tampa_f(x, y, z):
     for cx, cy in CANTOS:
         d = r_(d, -(np.hypot(x - cx, y - cy) - 3.4))
     d = suave(d, r_(capsula(x, y, z, (60, -24, 35.2), (100, -28, 32), 27, 27), r_(r_(np.abs(x - 81.5) - 3.2, z - 56.6), 2.4 - zz)), 1)          # colar redondo na raiz do duto
-    return r_(r_(d, -capsula(x, y, z, (72, -25, 34), (90, -25.5, 33.6), 20.6, 20.6)), -r_(capsula(x, y, z, (89, -25.5, 33.4), (104, -29, 23.5), 23.9, 23.9), 82.8 - x))             # furo do duto
+    return r_(r_(d, -capsula(x, y, z, (72, -25, 34), (90, -25.5, 33.6), 20.6, 20.6)), -r_(m_(capsula(x, y, z, (87, -25.3, 33.6), (95, -28, 28.8), 23.9, 23.9), capsula(x, y, z, (95, -28, 28.8), (112, -38.5, 17.4), 23.9, 23.9)), 82.8 - x))             # furo do duto
 
 
 pronta(rede(tampa_f, (-108, -86, 2), (108, 86, 72), 1.1, 30000), "tampa")
 
 # ---------- duto de entrada: anéis e nervuras compridas formando quadros; boca alargada ----------
 GLB = lambda p: tuple(LUGAR.inverted() @ Vector(p))
-# O trecho comprido fica uns 25 % mais curto do que nas fotos: a unidade do ABS (abs.x, estimado) ocupa o lugar da curva, e o duto passa por trás dela, entre o cabeçote e a placa da bomba.
-CAM = curva([GLB(p) for p in [(-61, 93, 25), (-48, 92.8, 25.5), (-38, 88, 27), (-27.5, 81.5, 29.5), (-13, 72.5, 39), (4, 63.5, 56), (27, 61.5, 68), (50, 61, 70), (72, 61, 62), (84.5, 61.2, 45), (90, 61.5, 24), (90.5, 61.5, 0), (90.5, 61.5, -20), (90.5, 63.5, -36)]], 14)
+# Comprimento e passo dos anéis das fotos: onze anéis achados em seis fotos (00515524), com a câmera de cada uma resolvida junto, dão 347 mm no eixo, da parede da tampa à boca,
+# e uns 29 mm entre anéis. Nas fotos o duto sobe uns 27 graus em relação à tampa; na moto ele corre quase na horizontal (nota de treinamento da FI USD, p. 37, 48 e 50), porque lá a caixa
+# pende para a frente. Aqui a caixa e o corpo de borboleta estão na horizontal, e o duto já sai com a inclinação da moto. Ele passa por cima do cabeçote, embaixo da bomba e atrás da unidade do ABS.
+CAM = curva([GLB(p) for p in [(-61, 93, 25), (-48, 92.8, 25.5), (-38, 88, 28), (-22, 77, 38), (0, 66, 54), (25, 58, 67), (52, 55, 73.5), (78, 53.5, 74.5), (100, 51, 70.5), (118, 48, 61), (131, 45.5, 47), (140, 43, 29), (145, 42, 9), (147.5, 42, -13), (149.5, 42, -37), (151, 42, -63)]], 14)
 L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(CAM, axis=0), axis=1))]); FIM = L[-1]; ss = np.arange(0, FIM, 1.15); ss = np.append(ss, FIM); EIX = np.stack([np.interp(ss, L, CAM[:, k]) for k in range(3)], 1)
 k = np.exp(-.5 * (np.arange(-14, 15) / 6.) ** 2); k /= k.sum(); EIX = np.stack([np.convolve(np.pad(EIX[:, j], 14, mode="reflect", reflect_type="odd"), k, "valid") for j in range(3)], 1)
 Tg = np.gradient(EIX, axis=0); Tg /= np.linalg.norm(Tg, axis=1)[:, None]; NT = 96; th = np.arange(NT) * 2 * math.pi / NT
-aneis_ = np.linspace(29, FIM - 22, 10)
+aneis_ = np.linspace(35, FIM - 29, 11)
 def raio(s, t):
-    an = sum(np.clip(2.4 - abs(s - a), 0, 1) for a in aneis_); q = (t / (math.pi / 4)) % 1; q = min(q, 1 - q) * math.pi / 4 * 19; nv = np.clip(2.3 - q, 0, 1) * np.clip((s - 20) / 3, 0, 1) * np.clip((FIM - 1 - s) / 3, 0, 1)
-    sino = 6.5 * np.clip((s - (FIM - 24)) / 24, 0, 1) ** 2; return 19.0 + sino + 2.7 * max(an, nv) + (1.0 if s > FIM - 2.4 else 0)
+    an = sum(np.clip(2.6 - abs(s - a), 0, 1) for a in aneis_); q = (t / (math.pi / 4)) % 1; q = min(q, 1 - q) * math.pi / 4 * 19; nv = np.clip(2.3 - q, 0, 1) * np.clip((s - 20) / 3, 0, 1) * np.clip((FIM - 1 - s) / 3, 0, 1)
+    sino = 8 * np.clip((s - (FIM - 27)) / 27, 0, 1) ** 2; return 18.4 + sino + 3.3 * max(an, nv) + (1.0 if s > FIM - 2.4 else 0)
 
 
 vs, fs = [], []; n = len(ss)
@@ -262,7 +264,7 @@ for casca in (0, 1):
     for i, s in enumerate(ss):
         h = np.cross(Tg[i], (0, 0, 1)); h /= np.linalg.norm(h); v = np.cross(h, Tg[i])
         for t in th:
-            r = raio(s, t) if casca == 0 else 17.2 + 6.5 * np.clip((s - (FIM - 24)) / 24, 0, 1) ** 2
+            r = raio(s, t) if casca == 0 else 17.2 + 8 * np.clip((s - (FIM - 27)) / 27, 0, 1) ** 2
             vs.append(tuple(EIX[i] + r * (math.cos(t) * h + math.sin(t) * v)))
 J = lambda c, i, j: (c * n + i) * NT + j % NT
 for i in range(n - 1):
@@ -274,9 +276,9 @@ du = malha(vs, fs)
 if volume(du) < 0:
     du.data.flip_normals()
 aplicar(du, "TRIANGULATE"); aplicar(du, "DECIMATE", ratio=17000 / len(du.data.polygons)); pronta(du, "duto")
-for frac, nome in ((.66, "a"), (.74, "b")):                               # as duas orelhas furadas, por fora da curva
-    i = int(frac * n); h = np.cross(Tg[i], (0, 0, 1)); h /= np.linalg.norm(h); fora_ = h if h[0] * 1 > 0 or frac < .7 and h[1] < 0 else -h; c = EIX[i] + fora_ * 24
-    at = [(EIX[i] + fora_ * 18 + Tg[i] * s)[:2] for s in (-7, 7)]; o = prisma(casco([(*at[0], 1.5), (*at[1], 1.5), (c[0], c[1], 5.5)], 32), float(EIX[i][2]) - 2, float(EIX[i][2]) + 2); menos(o, cil(2.9, -400, 400, (c[0], c[1]), n=32)); pronta(o, f"duto_orelha_{nome}", .4)
+for casa, nome in ((7.5, "a"), (9, "b")):                                # as duas orelhas furadas, por fora da curva e abaixo do meio do duto: entre o oitavo e o nono anel e no décimo
+    i = int(np.argmin(np.abs(ss - np.interp(casa, range(11), aneis_)))); h = np.cross(Tg[i], (0, 0, 1)); h /= np.linalg.norm(h); fora_ = h if h @ (EIX[i] - np.array((227., 0., 0.))) > 0 else -h; c = EIX[i] + fora_ * 30
+    at = [(EIX[i] + fora_ * 14 + Tg[i] * s)[:2] for s in (-8, 8)]; o = prisma(casco([(*at[0], 1.5), (*at[1], 1.5), (c[0], c[1], 5.8)], 32), float(EIX[i][2]) - 12, float(EIX[i][2]) - 8); menos(o, cil(2.9, -400, 400, (c[0], c[1]), n=32)); pronta(o, f"duto_orelha_{nome}", .4)
 
 # ---------- parafusos M6 x 30 de cabeça abaulada (KBUA0630, prancha 19, item 2) ----------
 ps = []

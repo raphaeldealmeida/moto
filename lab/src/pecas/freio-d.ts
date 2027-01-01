@@ -259,7 +259,7 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     id: 'abs.sensor_d', cor: '#2a2a2a', explosao: soma(esc(Yl, -0.05), [0, 0, 0.05]), rotulo: soma(pSensor, [0, 0, 0.04]),
     formas: [
       { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.0045, comprimento: 0.02 },
-      { tipo: 'tubo', pontos: [saida, noDisco(0.11, 0.008, 0.042), noGarfo(0.1, 0.015, 0.03), noGarfo(0.28, 0.015, 0.03), noGarfo(0.35, 0.033, 0.003), noGarfo(0.42, 0.075, -0.01), noGarfo(0.52, 0.1, -0.02), [1.01, -0.068, 0.752], soma(r.abs, [0.06, -0.062, 0.036]), soma(r.abs, [0.05, 0.03, 0.034]), soma(r.abs, [0.02, 0.064, 0.022]), soma(r.abs, [-0.03, 0.062, 0.004]), ...naBoca(r.abs, 6).slice(1)], raio: 0.0025 },
+      { tipo: 'tubo', pontos: [saida, noDisco(0.11, 0.008, 0.042), noGarfo(0.1, 0.015, 0.03), noGarfo(0.28, 0.015, 0.03), noGarfo(0.35, 0.04, 0.006), noGarfo(0.42, 0.075, 0.018), noGarfo(0.52, 0.1, 0.002), [1.01, -0.068, 0.752], soma(r.abs, [0.06, -0.062, 0.036]), soma(r.abs, [0.05, 0.03, 0.034]), soma(r.abs, [0.02, 0.064, 0.022]), soma(r.abs, [-0.03, 0.062, 0.004]), ...naBoca(r.abs, 6).slice(1)], raio: 0.0025 },
     ],
   });
 
@@ -272,14 +272,14 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
   const saidaMestre: V3 = soma(M, [0, lado * 0.0, -0.025]), doMestre = ponta(r.abs, 'mestreD'), aPinca = ponta(r.abs, 'pincaD');
   g.push({
     id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: soma(comY(H, -0.05), [-0.06, 0, -0.08]),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), [1.005, -0.103, 0.805], [0.975, -0.104, 0.778], ...doMestre.caminho.reverse()] }, doMestre.olhal],
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), [1.005, -0.103, 0.805], [0.993, -0.104, 0.787], ...doMestre.caminho.reverse()] }, doMestre.olhal],
   });
   const fimBanjo: V3 = soma(banjo, esc(t, -0.0045));
   g.push({
     id: 'freio.d.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: comY(soma(A, soma(esc(u, 0.42), esc(atras, 0.05))), (lado * dg) / 2 + lado * 0.05),
     formas: [{
       tipo: 'tubo', raio: 0.0045, pontos: [
-        ...aPinca.caminho, [1.0, -0.13, 0.758], [1.03, -0.142, 0.75], [1.065, -0.146, 0.725], [1.11, -0.142, 0.68],
+        ...aPinca.caminho, [1.016, -0.134, 0.757], [1.03, -0.142, 0.75], [1.065, -0.146, 0.725], [1.11, -0.142, 0.68],
         comY(soma(A, soma(esc(u, 0.4), esc(atras, 0.045))), (lado * dg) / 2 + lado * 0.02),
         presilha,
         naPinca(r.raioEfetivo + 0.075, 0.05, 0.02), naPinca(r.raioEfetivo + 0.07, -0.02, 0.01), naPinca(r.raioEfetivo + 0.045, -0.06, 0.006), fimBanjo,

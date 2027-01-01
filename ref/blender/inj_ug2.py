@@ -16,8 +16,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bmesh
 from mathutils import Matrix, Vector
-from solidos import (PECAS, abertas, caixa, circ, cone, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, pronta, tubo)
+from solidos import (PECAS, abertas, caixa, circ, cone, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, pronta, tubo, volume)
 from solidos import casco as _casco
 
 casco = lambda cs, n=32: _casco(cs, n)                          # menos pontos: arquivo mais leve
@@ -238,29 +239,37 @@ def corpo():
 
 
 # ---------- Cabeçote, cilindro, sensores e central: formas simples ----------
-XA, XE, XC, YF = 124, 162, 143, -40                               # válvulas, cilindro e face do cabeçote
-ADM = [(57.9, 0, 16.5), (75, 0, 16.3), (93, -2, 15), (108, -9, 13.4), (119, -21, 11.8), (123.6, -32, 11), (124, -42, 11)]
-ESC = [(162, -42, 9.4), (162.4, -31, 9.4), (169, -18, 9.6), (180, -12.5, 10), (185, -12, 10)]
+# P99: desceu 34 mm, para mais perto do cabeçote detalhado da moto (face de baixo dele: 138 mm abaixo do eixo da borboleta); no lugar de antes ele ficava onde passa o duto de ar. Por isso a admissão desce.
+XA, XE, XC, YF = 124, 162, 143, -74                               # válvulas, cilindro e face do cabeçote
+ADM = [(57.9, 0, 16.5), (72, -1, 16.3), (88, -8, 15), (102, -21, 13.4), (114, -41, 11.8), (122.4, -62, 11), (124, -76, 11)]
+ESC = [(162, -76, 9.4), (162.4, -65, 9.4), (169, -52, 9.6), (180, -46.5, 10), (185, -46, 10)]
 DE_PE = lambda x, y=0: quadro((x, y, 0), (0, 1, 0), (0, 0, 1))      # Z local para cima
 
 
 def valvula(r):
-    return torno([(0, -40.2), (r, -40.2), (r, -39.4), (r - 1.6, -37.8), (4.6, -33.5), (2.24, -26), (2.24, 50), (0, 50)], 64)
+    return torno([(0, -74.2), (r, -74.2), (r, -73.4), (r - 1.6, -71.8), (4.6, -67.5), (2.24, -60), (2.24, 16), (0, 16)], 64)
+
+
+def virar(o):
+    """Faces todas para fora: o tubo de `duto` nasce com uma tampa virada, o que só serve para furar."""
+    b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(o.data); b.free()
+    if volume(o) < 0: o.data.flip_normals()
 
 
 def motor():
-    c = mais(prisma(ret(106, 75.8, 6, (131, -2)), -32, 32), cx(19.5, 58.02, 82)); fundido(c, 0.9, 4, 3600)
+    g = duto([(58.02, 0, 19.35), (68, 0, 19.35), (78, -0.3, 19.3), (89, -7.4, 18.6), (102, -21, 17), (110, -33, 16)]); virar(g)
+    c = mais(prisma(ret(106, 75.8, 6, (131, -36)), -32, 32), g); fundido(c, 0.9, 4, 3600)
     menos(c, caixa(40, 200, -60, YF, -60, 60), caixa(30, 58.05, -40, 40, -40, 40), duto(ADM), duto(ESC))
     for x, r in ((XA, 12.2), (XE, 10.6)):
-        menos(c, em(DE_PE(x), cil(2.34, -40, 60)), em(DE_PE(x), cone(r - 1.55, -37.75, r + 0.05, -39.35)), em(DE_PE(x), cil(r + 0.06, -41, -39.3)))
-    menos(c, em(DE_PE(144), cil(4.05, 14, 60))); pronta(c, "cabecote")
+        menos(c, em(DE_PE(x), cil(2.34, -74, 60)), em(DE_PE(x), cone(r - 1.55, -71.75, r + 0.05, -73.35)), em(DE_PE(x), cil(r + 0.06, -75, -73.3)))
+    menos(c, em(DE_PE(110), cil(4.05, -20, 60))); pronta(c, "cabecote")
     pronta(em(DE_PE(XA), valvula(12.2)), "valvula_admissao"); pronta(em(DE_PE(XE), valvula(10.6)), "valvula_escape")
-    pronta(em(DE_PE(XC), torno([(36, -114), (41, -114), (41, YF - 0.05), (36, YF - 0.05)], 96)), "cilindro")
-    p = em(DE_PE(XC), torno([(0, -41.5), (35.8, -41.5), (35.8, -44.5), (34.9, -44.6), (34.9, -45.8), (35.8, -45.9), (35.8, -48), (34.9, -48.1), (34.9, -49.3), (35.8, -49.4), (35.8, -64), (31, -64), (31, -51), (0, -47.5)], 96))
+    pronta(em(DE_PE(XC), torno([(36, -148), (41, -148), (41, YF - 0.05), (36, YF - 0.05)], 96)), "cilindro")
+    p = em(DE_PE(XC), torno([(0, -75.5), (35.8, -75.5), (35.8, -78.5), (34.9, -78.6), (34.9, -79.8), (35.8, -79.9), (35.8, -82), (34.9, -82.1), (34.9, -83.3), (35.8, -83.4), (35.8, -98), (31, -98), (31, -85), (0, -81.5)], 96))
     pronta(p, "pistao")
-    e = menos(cx(14, 184.1, 216, (-12, 0)), cx(11.5, 183, 217, (-12, 0)), em(DE_PE(203), cil(4.06, -12, 20))); mais(e, em(DE_PE(203), menos(cil(6.5, 0.3, 5), cil(4.06, -5, 9)))); pronta(e, "tubo_escape")
-    pronta(em(DE_PE(203), mais(cil(4, -6, 6), prisma(circ(7.2, n=6), 5.1, 10), cil(5, 9.5, 24), cil(2.6, 23, 32))), "sonda", 0.3)
-    pronta(em(DE_PE(144), mais(cil(4, 16, 36), prisma(circ(7, n=6), 36, 41), cil(5.4, 40.5, 50), prisma(ret(12, 9, 2), 49, 57))), "sensor_temperatura", 0.3)
+    e = menos(cx(14, 184.1, 216, (-46, 0)), cx(11.5, 183, 217, (-46, 0)), em(DE_PE(203), cil(4.06, -46, -14))); mais(e, em(DE_PE(203), menos(cil(6.5, -33.7, -29), cil(4.06, -39, -25)))); pronta(e, "tubo_escape")
+    pronta(em(DE_PE(203), mais(cil(4, -40, -28), prisma(circ(7.2, n=6), -28.9, -24), cil(5, -24.5, -10), cil(2.6, -11, -2))), "sonda", 0.3)
+    pronta(em(DE_PE(110), mais(cil(4, -15, 5.5), prisma(circ(7, n=6), 5, 10), cil(5.4, 9.5, 19), prisma(ret(12, 9, 2), 18, 26))), "sensor_temperatura", 0.3)
     # Rotor do magneto com 23 dentes e uma falha (manual, p. 60) e o sensor do virabrequim
     d = menos(cil(23, -6, 6, n=96), cil(15, -9, 9), cil(5, -9, 9)); mais(d, menos(cil(16, -1.5, 1.5), cil(4, -9, 9)))
     for k in range(23):

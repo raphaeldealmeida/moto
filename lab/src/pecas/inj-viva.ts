@@ -98,7 +98,7 @@ export function subida(fase: number, r: Regime): number { const d = volta(fase -
 /** Tempo de voo de uma gota, da ponta do injetor até a válvula de admissão (ms). Suposto. */
 export const VOO = 2.5;
 /** Duto de admissão por dentro: (x, y, raio), da entrada do corpo de borboleta até a sede da válvula (as mesmas medidas do script Blender). */
-export const DUTO: P3[] = [[-34, 0, 18], [-15, 0, 16.5], [57.9, 0, 16.5], [75, 0, 16.3], [93, -2, 15], [108, -9, 13.4], [119, -21, 11.8], [123.6, -32, 11], [124, -42, 11]];
+export const DUTO: P3[] = [[-34, 0, 18], [-15, 0, 16.5], [57.9, 0, 16.5], [72, -1, 16.3], [88, -8, 15], [102, -21, 13.4], [114, -41, 11.8], [122.4, -62, 11], [124, -76, 11]];
 /** Prende um ponto dentro do duto, com `folga` da parede. */
 export function noDuto([x, y, z]: P3, folga = 1.6): P3 {
   let m = Infinity, c: P3 = DUTO[0];
@@ -110,7 +110,7 @@ export function noDuto([x, y, z]: P3, folga = 1.6): P3 {
   return [c[0] + (x - c[0]) * k, c[1] + (y - c[1]) * k, z * k];
 }
 /** Cilindro por dentro: centro em x, raio e altura do teto; o alto do pistão no ponto mais alto. */
-export const CILINDRO = { x: 143, r: 36, teto: -40, pistao: -41.5 } as const;
+export const CILINDRO = { x: 143, r: 36, teto: -74, pistao: -75.5 } as const;
 const acaso = (i: number, k: number) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
 const mistura = (a: P3, b: P3, u: number): P3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
 /** Gota `i` de `n`: voa do injetor até perto da válvula, espera no duto se a válvula está fechada, passa pela borda da válvula
@@ -125,7 +125,7 @@ export function gota(i: number, n: number, fase: number, r: Regime): { onde: 'vo
   const topo = CILINDRO.pistao - descida(fase) + 1.2, teto = CILINDRO.teto - 1.2, q = Math.PI * (0.05 + 0.9 * acaso(i, 5)), h = acaso(i, 6), y = topo + (Math.max(topo, teto) - topo) * h;
   const nevoa: P3 = [CILINDRO.x + (CILINDRO.r - 2) * Math.cos(a) * k, y, -0.8 - (CILINDRO.r - 3) * Math.abs(Math.sin(a)) * k];
   if (agora >= entra + dura) return { onde: 'cilindro', em: nevoa };
-  const u = (agora - entra) / dura, borda: P3 = [124 + 10.4 * Math.cos(q), -39, -0.8 - 10.4 * Math.sin(q)], fora: P3 = [124 + 13.6 * Math.cos(q), Math.max(topo, -41.5), -0.8 - 13.6 * Math.sin(q)];
+  const u = (agora - entra) / dura, borda: P3 = [124 + 10.4 * Math.cos(q), CILINDRO.teto + 1, -0.8 - 10.4 * Math.sin(q)], fora: P3 = [124 + 13.6 * Math.cos(q), Math.max(topo, CILINDRO.pistao), -0.8 - 13.6 * Math.sin(q)];
   return { onde: 'entra', em: u < 0.4 ? noDuto(mistura(voa(1), borda, u / 0.4), 0.6) : u < 0.55 ? mistura(borda, fora, (u - 0.4) / 0.15) : mistura(fora, nevoa, (u - 0.55) / 0.45) };
 }
 function naLinha(L: P3[], u: number): P3 {
@@ -195,12 +195,12 @@ export const CAMINHOS: Record<string, P3[]> = {
   injetor: [noInjetor(62), noInjetor(50), noInjetor(38), noInjetor(31), noInjetor(23)],
   entrada: [[-66, 0, 0], [-46, 0, 0], [-26, 0, 0]],
   porCima: [[-25, 9, 0], [-12, 11.5, 0], [12, 11.5, 0], [25, 9, 0]], porBaixo: [[-25, -9, 0], [-12, -11.5, 0], [12, -11.5, 0], [25, -9, 0]],
-  duto: [[32, 0, 0], [50, 0, 0], [75, 0, 0], [93, -2, 0], [106, -8, 0], [117, -19, 0], [121, -28, 0]],
-  cilindro: [[112, -46, 0], [115, -58, 0], [124, -70, 0], [136, -78, 0]],
+  duto: [[32, 0, 0], [50, 0, 0], [72, -1, 0], [88, -8, 0], [101, -20, 0], [113, -39, 0], [120, -57, 0]],
+  cilindro: [[112, -80, 0], [115, -92, 0], [124, -104, 0], [136, -112, 0]],
   desvio: [[-26, 2, -6], [-20, 7, -9], [-8, 22, -22], [2, 28, -27], [11, 19, -26], [18, 13, -17], [26, 6, -8], [36, 2, -4]],
 };
 /** Jato: sai da ponta no rumo do eixo, abre em leque e é levado pelo ar até a válvula de admissão. */
-export const JATO: P3[] = [noInjetor(-1), noInjetor(-8), noInjetor(-15), [48, -3, 0], [70, -3, 0], [92, -5, 0], [107, -11, 0], [115, -22, 0]];
+export const JATO: P3[] = [noInjetor(-1), noInjetor(-8), noInjetor(-15), [48, -3, 0], [70, -3, 0], [87, -9, 0], [101, -21, 0], [113, -41, 0], [118, -52, 0]];
 
 const br = (v: number, casas = 1) => v.toLocaleString('pt-BR', { maximumFractionDigits: casas });
 const mm = (id: string) => `${br(fato(id).valor * 1000, 1)} mm`;

@@ -55,7 +55,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Cotas: núcleo de 260 × 180 × 22 mm (arrefecimento.radiador_largura, _altura, _espessura: suposições com faixa, sem cota publicada); posição e inclinação (arrefecimento.radiador_x, _z, _inclinacao) suposições tiradas do arranjo do fluxograma do manual de serviço (p. 4-4); bicos com o diâmetro das braçadeiras da prancha 15 (19 a 19,8 mm); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): 21 fileiras de aletas contadas na foto do JL601200; escala pela largura suposta de 260 mm; interior dos tanques suposto",
+    "nota": "Cotas: núcleo de 260 × 180 × 22 mm (arrefecimento.radiador_largura, _altura, _espessura: suposições com faixa, sem cota publicada); posição e inclinação (arrefecimento.radiador_x, _z, _inclinacao) estimadas pelo desenho da moto de lado da nota de treinamento da FI USD (p. 45, versão anterior) e pela casca: o topo pende para a frente (P99); bicos com o diâmetro das braçadeiras da prancha 15 (19 a 19,8 mm); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): 21 fileiras de aletas contadas na foto do JL601200; escala pela largura suposta de 260 mm; interior dos tanques suposto",
     "detalhado": {
      "arquivo": "pecas/detalhado/arref-radiador.glb",
      "partes": [
