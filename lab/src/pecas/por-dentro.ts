@@ -22,7 +22,7 @@ const MAIS: Record<string, Fonte> = {
   'u17.5': { arquivo: `${D}embreagem-plato.glb`, partes: ['plato'] }, 'u17.9': { arquivo: `${D}embreagem-cubo.glb`, partes: ['cubo'] }, 'p36.6': { arquivo: `${D}p36.6-borracha.glb`, partes: ['borracha_JL131232'] },
 };
 /** Coroa e pinhão da página do trem de força, que os faz em código (ui/embreagem/pecas.ts), com os vales onde os roletes da corrente assentam. O pinhão da página do câmbio
- *  tem 65 mm de ponta a ponta e não alcança a corrente, que pede 71 mm no meio dos roletes. */
+ *  era pequeno para a corrente 520 até a P82; agora tem o passo certo, e a troca por ele está na P107. */
 export const DO_TREM = 'trem-rodas';
 for (const p of ['pinhao', 'coroa']) MAIS[`trans.${p}`] = { arquivo: DO_TREM, partes: [p] };
 /** O que a malha não traz e a página do sistema desenha com a forma simples: o cabo do sensor e a mangueira do reservatório. */

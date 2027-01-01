@@ -37,6 +37,12 @@ describe('câmbio que trabalha (P48)', () => {
     }
     expect([...new Set(erros)]).toEqual([]);
   }, 240000);
+  it('P82: o pinhão tem os dentes e o passo da corrente 520: vale do rolete no raio primitivo menos o raio do vale (5,15 mm)', () => {
+    const z = valor('trans.z_pinhao'), rp = (valor('corrente.passo') * 1000) / 2 / Math.sin(Math.PI / z), t = bruto.get('pinhao')!, fundos = new Map<number, number>(); let ponta = 0;
+    for (let i = 0; i < t.length; i += 3) { const r = Math.hypot(t[i + 1], t[i + 2]), k = (Math.atan2(t[i + 2], t[i + 1]) / (2 * Math.PI)) * z, d = Math.round(k); ponta = Math.max(ponta, r); if (Math.abs(k - d) < 0.005 && t[i] > 148 && t[i] < 151.5 && r > 24) fundos.set((d + z) % z, r); }
+    expect(2 * rp).toBeCloseTo(71.3, 1); expect(fundos.size).toBe(z); for (const r of fundos.values()) expect(r + 5.15).toBeCloseTo(rp, 1);
+    expect(ponta - rp).toBeGreaterThan(3); expect(ponta - rp).toBeLessThan(5);      // a ponta do dente passa do rolete, sem chegar à placa de fora da corrente
+  });
   it('o teste acusa uma colisão forçada: garra girada para fora da janela, garfo fora do sulco, dente fora de passo', () => {
     const e = emMarcha(1).estado;
     expect(colisoes(e, 0, ['s1', 'garras_s6d'], {}, { garras_s6d: 0.4 }).join()).toContain('garras_s6d × s1');

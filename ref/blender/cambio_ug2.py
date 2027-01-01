@@ -223,7 +223,7 @@ def saida():
     # Colar com anel de borracha, pinhão de 14 dentes, placa e dois parafusos
     pronta(arruela(12.1, 15.5, 121.5, 139.5, O), "colar", 0.5)
     pronta(malha(*toro(0, 0, 142.3, 11.9, 1.2)), "anel_o")
-    pr = roda_corrente(14, 12.7, 147, 152.5); mais(pr, cx(23.2, 145.6, 153.2, O)); f = px([(r * math.cos(G(a)), r * math.sin(G(a))) for k in range(6) for r, a in ((12.15, 60 * k - 20), (12.15, 60 * k - 10), (12.15, 60 * k), (12.15, 60 * k + 10), (12.15, 60 * k + 20), (10.0, 60 * k + 23), (9.95, 60 * k + 30), (10.0, 60 * k + 37))], 140, 170)
+    pr = roda_corrente(14, 15.875, 147, 152.5, 5.15); mais(pr, cx(23.2, 145.6, 153.2, O)); f = px([(r * math.cos(G(a)), r * math.sin(G(a))) for k in range(6) for r, a in ((12.15, 60 * k - 20), (12.15, 60 * k - 10), (12.15, 60 * k), (12.15, 60 * k + 10), (12.15, 60 * k + 20), (10.0, 60 * k + 23), (9.95, 60 * k + 30), (10.0, 60 * k + 37))], 140, 170)
     menos(pr, f); menos(pr, *[cx(2.6, 140, 160, (19.0 * math.cos(G(a)), 19.0 * math.sin(G(a))), 24) for a in (30, 210)]); pronta(pr, "pinhao", 0.3)
     p = px(casco([(0, 0, 15.5), (19.0 * math.cos(G(30)), 19.0 * math.sin(G(30)), 5.2), (-19.0 * math.cos(G(30)), -19.0 * math.sin(G(30)), 5.2)]), 153.3, 155.3)
     menos(p, cx(12.3, 150, 160, O), *[cx(3.2, 150, 160, (19.0 * math.cos(G(a)), 19.0 * math.sin(G(a))), 24) for a in (30, 210)]); pronta(p, "placa_pinhao", 0.2)
@@ -237,8 +237,9 @@ def toro(y, z, x, R, r, n=56, k=12):
     return vs, [[i * k + j, i * k + (j + 1) % k, ((i + 1) % n) * k + (j + 1) % k, ((i + 1) % n) * k + j] for i in range(n) for j in range(k)]
 
 
-def roda_corrente(z, passo, a, b):
-    rp = passo / (2 * math.sin(math.pi / z)); rr = 4.2; P = []
+def roda_corrente(z, passo, a, b, rr):
+    """Roda da corrente de `z` dentes e passo `passo`. `rr`: raio do vale; o rolete da 520 (passo de 5/8 pol, fatos corrente.passo) tem 10,16 mm de diâmetro (ISO 606)."""
+    rp = passo / (2 * math.sin(math.pi / z)); P = []
     for i in range(z):
         c = 2 * math.pi * i / z                                           # vão do rolo em c, dente em c + passo/2
         for k in range(9):
