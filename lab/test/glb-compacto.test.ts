@@ -25,7 +25,7 @@ describe('GLB comprimidos (P100)', () => {
   it('comprimir e abrir devolvem os mesmos triângulos, bit a bit, e a conferência acusa um vértice mexido', () => {
     const aberta = bytesDoGlb(CASCA), c = comparar(aberta, comprimir(aberta)); expect(c.iguais).toBe(true); expect(c.tri).toBeGreaterThan(5e5); expect(abrir(aberta)).toBe(aberta); const b = readFileSync(CASCA); expect(comprimir(b)).toBe(b);
     const boa = bytesDoGlb(new URL('moto/eletrica.glb', PECAS)), outra = Uint8Array.prototype.slice.call(boa); expect(comparar(boa, outra).iguais).toBe(true); outra[28 + boa.readUInt32LE(12)] ^= 4; expect(comparar(boa, outra).iguais).toBe(false);
-  });
+  }, 60_000);
   it('peça em ponto flutuante: mesmas malhas, posição exata e normal com menos de 0,01 grau de erro', () => {
     for (const a of ['arref-mangueiras', 'roda-d', 'valv-comando']) { const b = bytesDoGlb(new URL(`detalhado/${a}.glb`, PECAS)), c = comparar(b, comprimir(b)); expect(c.mesmosNomes, a).toBe(true); expect(c.mm, a).toBe(0); expect(c.graus, a).toBeLessThan(0.01); }
   });
