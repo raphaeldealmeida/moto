@@ -18,7 +18,7 @@
   {
    "nome": "Líquido, quantidade total",
    "fato": "arrefecimento.volume_liquido",
-   "texto": "1.000 ml (750–780 ml no radiador e 220–230 ml no reservatório de expansão)"
+   "texto": "1.000 ml (750–780 ml no radiador e 220–230 ml no reservatório de expansão: manual BR, p. 61)"
   },
   {
    "nome": "Termostato começa a abrir",
@@ -68,9 +68,9 @@
  ],
  "quando": [
   {
-   "operacao": "Nível do líquido no reservatório e abraçadeiras: verificar",
+   "operacao": "Nível do líquido no reservatório: verificar",
    "intervalo": 5000000,
-   "texto": "em todas as revisões; completar só pelo reservatório",
+   "texto": "em todas as revisões; completar só pelo reservatório. As abraçadeiras o manual da UG2 manda ajustar da 2ª revisão em diante (item 14, p. 50)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
     "local": "tabela de manutenção do manual BR, item 27 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
@@ -80,7 +80,7 @@
   {
    "operacao": "Aletas do radiador: verificar; trocar o radiador se mais de 30 % estiver danificado",
    "intervalo": 5000000,
-   "texto": "a cada revisão",
+   "texto": "a cada revisão, da 2ª em diante",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
     "local": "Periodic Service Chart, item 27 (Radiator Fins)"
@@ -93,9 +93,9 @@
    "texto": "a cada 30.000 km ou 3 anos, o que vier primeiro",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Periodic Service Chart, item 26 (Coolant hose damage/clamps/leakage: replacement every 30000 km or 3 years)"
+    "local": "mangueiras: Periodic Service Chart, item 26 (Coolant hose damage/clamps/leakage: replacement every 30000 km or 3 years); líquido: manuais/manual-dominar-ns200.pdf, p. 69, item 28 (30.000 km ou 3 anos)"
    },
-   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+   "variante": "Pulsar NS200 FI ABS USD (mangueiras); Dominar NS200 BR 2026 (líquido)"
   },
   {
    "operacao": "Vedações da bomba d'água: trocar",
@@ -112,14 +112,14 @@
   {
    "titulo": "Completar o líquido de arrefecimento",
    "passos": [
-    "Moto na vertical, no cavalete, motor frio, com as duas rodas no chão.",
+    "Moto na vertical, em piso plano, com o motor frio.",
     "Olhar o visor do reservatório de expansão: o nível tem de ficar entre as marcas MIN e MAX.",
     "Se faltar, completar só pela tampa do reservatório (nunca pela tampa do radiador), com o líquido pronto para uso 50:50 (Mobil Permazone) e luvas nitrílicas.",
     "Nunca abrir a tampa do radiador com o motor quente: o sistema está sob pressão (a tampa alivia a 137 kPa)."
    ],
    "fonte": {
     "documento": "manuais/manual-dominar-ns200.pdf",
-    "local": "Refrigerante, p. 40–41 (resumo em manuais/NS200-manual-consolidado.md, Parte I, \"Refrigerante\")"
+    "local": "Especificações e reabastecimento do líquido, p. 61; mistura 50:50 no item 27 da tabela, p. 69; 137 kPa: manuais/bajaj_pulsar_200_nsServiceManual.pdf, p. 4-5 (PDF p. 99), da carburada"
    },
    "variante": "Dominar NS200 BR 2026"
   }
@@ -185,7 +185,7 @@
  "fisica": [
   {
    "experimento": "E017",
-   "texto": "O modelo do circuito diz quando o termostato abre e a ventoinha liga. Parado em marcha lenta a moto fica no limite de ligar a ventoinha (liga em 29 % dos cenários) e ela dá conta; a dissipação do radiador e da ventoinha é suposta (P27)."
+   "texto": "O modelo do circuito diz quando o termostato abre e a ventoinha liga. Parado em marcha lenta a 30 °C de ar, a moto fica no limite de ligar a ventoinha (liga em 28 % dos sorteios) e ela dá conta. A troca de calor do radiador vem de ensaio publicado de outro radiador: o resultado é só verificação."
   },
   {
    "experimento": "E018",

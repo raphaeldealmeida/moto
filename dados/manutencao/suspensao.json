@@ -36,7 +36,7 @@
    "texto": "0,5–0,6 kgf·m (4,9–5,9 N·m): é só a pré-carga dos rolamentos, bem mais fraca que as das mesas",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Tightening Torque - Frame (p. 91–92 impressas), linha \"Steering slotted nut\""
+    "local": "Frame & Suspension, Tightening Torque - Frame (p. 92 impressa; PDF p. 101), linha \"Steering slotted nut\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -51,7 +51,7 @@
    "texto": "1,4–1,6 kgf·m (14–16 N·m)",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Tightening Torque - Frame (p. 91–92 impressas), linha \"Fork (upper bracket side) bolt\""
+    "local": "Frame & Suspension, Tightening Torque - Frame (p. 93 impressa; PDF p. 102), linha \"Fork (upper bracket side) bolt\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -66,7 +66,7 @@
    "texto": "1,8–2,2 kgf·m (18–22 N·m)",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Tightening Torque - Frame (p. 91–92 impressas), linha \"Fork under bracket bolt\""
+    "local": "Frame & Suspension, Tightening Torque - Frame (p. 93 impressa; PDF p. 102), linha \"Fork under bracket bolt\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -81,7 +81,7 @@
    "texto": "2,5–3,5 kgf·m (25–34 N·m)",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Tightening Torque - Frame (p. 91–92 impressas), linha \"Fork top bolt\""
+    "local": "Frame & Suspension, Tightening Torque - Frame (p. 93 impressa; PDF p. 102), linha \"Fork top bolt\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -96,7 +96,7 @@
    "texto": "4,5–5,0 kgf·m (44–49 N·m)",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Tightening Torque - Frame (p. 91–92 impressas), linha \"Fork Center bolt\""
+    "local": "Frame & Suspension, Tightening Torque - Frame (p. 93 impressa; PDF p. 102), linha \"Fork Center bolt\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -111,7 +111,7 @@
    "texto": "3,2–3,8 kgf·m (31–37 N·m), os dois (RSA top bolt e RSA lower bolt)",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Tightening Torque - Frame (p. 91–92 impressas), linha \"RSA Top bolt\" e \"RSA Lower bolt\""
+    "local": "Frame & Suspension, Tightening Torque - Frame (p. 92 impressa; PDF p. 101), linha \"RSA Top bolt\" e \"RSA Lower bolt\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -123,10 +123,10 @@
     127
    ],
    "unidade": "N·m",
-   "texto": "11,0–13,0 kgf·m (108–127 N·m); a tabela de pré-entrega (PDI) do manual de serviço da FI dá 13–15 kgf·m, divergência não resolvida",
+   "texto": "11,0–13,0 kgf·m (108–127 N·m); a lista de pré-entrega do mesmo documento (PDF p. 21) e o manual de serviço da FI de 2014 (PDF p. 107) dão 13–15 kgf·m, divergência não resolvida",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Tightening Torque - Frame (p. 91–92 impressas), linha \"Swing arm shaft nut\""
+    "local": "Frame & Suspension, Tightening Torque - Frame (p. 92 impressa; PDF p. 101), linha \"Swing arm shaft nut\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -141,7 +141,7 @@
    "texto": "8,0–10,0 kgf·m (78–98 N·m)",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Tightening Torque - Frame (p. 91–92 impressas), linha \"Front axle nut\""
+    "local": "Frame & Suspension, Tightening Torque - Frame (p. 92 impressa; PDF p. 101), linha \"Front axle nut\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   }
@@ -193,31 +193,36 @@
    "titulo": "Trocar o óleo do garfo USD (desmontar o tubo)",
    "passos": [
     "Tirar a perna do garfo da moto e soltar o tubo externo da rosca da tampa superior.",
-    "Segurar a porca de trava na haste do pistão com uma chave de 18 mm e tirar a tampa superior; esvaziar o óleo.",
-    "Prender o tubo interno no bloco de fixação (ferramenta 37004505) na morsa, sem óleo no tubo, e aquecer com soprador térmico no modo rápido a 40 mm do tubo, por 2 a 3 minutos, para soltar a trava de rosca; desligar e guardar o soprador.",
+    "Segurar a porca de trava na haste do pistão com uma chave de 18 mm, tirar a tampa superior e a porca; esvaziar o óleo.",
+    "Tirar a capa, o guarda-pó e a trava do retentor, com chave de fenda e sem marcar o tubo interno. Puxar para separar os tubos e tirar o retentor e a arruela.",
+    "Prender o tubo interno no bloco de fixação (ferramenta 37004505) na morsa, sem óleo no tubo, e aquecer com soprador térmico no modo rápido a 40 mm do tubo, por 2 a 3 minutos (o calor solta a trava-rosca); desligar e guardar o soprador.",
     "Soltar a tampa de rosca do tubo interno com chave de 30 mm e tirar a haste do pistão com a tampa; tirar a mola principal e os espaçadores (a quantidade e a espessura dos espaçadores variam: anotar).",
-    "Na montagem: pingar 2 a 3 gotas de trava-rosca Loctite 243 só na rosca da tampa do tubo interno, apertar com a chave de 30 mm; colocar guarda-pó novo, retentor novo (molhado em óleo do garfo) e arruela (trocar se estiver torta) antes do tubo externo.",
-    "Encher com o óleo recomendado na quantidade certa (210 ml por perna), apertar a porca de trava com a chave de 18 mm segurando a tampa superior, e conferir o trabalho da perna apertando o tubo externo para baixo.",
+    "Lavar as peças de metal com querosene ou diesel (não as borrachas) e soprar com ar de baixa pressão.",
+    "Na montagem: pôr a mola, os espaçadores e o pistão no tubo interno; pingar 2 a 3 gotas de trava-rosca Loctite 243 só na rosca da tampa e apertar com a chave de 30 mm.",
+    "Passar no tubo interno a capa, o guarda-pó novo, a trava, o retentor novo (molhado em óleo do garfo) e a arruela (trocar se estiver torta); pôr o tubo externo.",
+    "Encaixar a arruela e o retentor no tubo externo com a ferramenta do retentor, até a ranhura da trava aparecer; pôr a trava (ela faz um estalo), o guarda-pó e a capa.",
+    "Pôr a porca de trava e a tampa superior na haste e apertar a porca com a chave de 18 mm, segurando a tampa.",
+    "Encher com o óleo recomendado na quantidade certa (210 ml por perna), rosquear a tampa no tubo externo e conferir o trabalho da perna apertando o tubo externo para baixo.",
     "Apertar mesas e parafusos com os torques acima."
    ],
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Frame & Suspension, Dismantling & Assembling of USD Fork (p. 99–103 impressas)"
+    "local": "Frame & Suspension, Dismantling & Assembling of USD Fork (p. 97–105 impressas; PDF p. 106–114); 210 ml: Service Limits - Frame (PDF p. 100)"
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
   {
    "titulo": "Conferir a folga e a lubrificação da coluna de direção",
    "passos": [
-    "Moto no cavalete central, roda dianteira livre. Girar o guidão de batente a batente: o movimento tem de ser suave, sem pontos duros nem folga.",
+    "Roda dianteira fora do chão (o manual da carburada usa um macaco). Girar o guidão de batente a batente: o movimento tem de ser suave, sem pontos duros nem folga.",
     "Segurar os tubos do garfo por baixo e empurrar e puxar para frente e para trás: qualquer batida na coluna é folga.",
     "Se houver folga ou ponto duro: desmontar, limpar e engraxar os rolamentos (graxa do quadro acima) e reapertar a porca castelo só até a pré-carga (0,5–0,6 kgf·m)."
    ],
    "fonte": {
     "documento": "manuais/manual-dominar-ns200.pdf",
-    "local": "verificações antes de rodar (\"Movimento suave da direção, sem restrições\"); torque da porca castelo em manuais/Training Notes pulsar ns200.pdf, Tightening Torque - Frame; passos de desmontagem não descritos no manual BR: texto resumido pelo projeto, conferir com o manual de serviço da FI"
+    "local": "verificações diárias, p. 36 (\"Movimento suave da direção, sem restrições\"); torque da porca castelo em manuais/Training Notes pulsar ns200.pdf, Tightening Torque - Frame; passos: manuais/bajaj_pulsar_200_nsServiceManual.pdf, p. 2-41 e 2-42 (PDF p. 61–62), da carburada"
    },
-   "variante": "Dominar NS200 BR 2026 (verificação); Pulsar NS200 FI ABS USD (torque)"
+   "variante": "Dominar NS200 BR 2026 (verificação); Pulsar NS200 FI ABS USD (torque); Pulsar 200 NS carburada (passos)"
   }
  ],
  "sintomas": [

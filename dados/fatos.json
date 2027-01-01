@@ -5011,7 +5011,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-        "local": "cap. 5, SOPs, \"Revisión de la Presión de la Bomba de Combustible\" (p. 67 impressa): \"2.5 a 2.9 bar, 36 a 42 PSI, 2.4 a 2.8 kg/cm2\". A nota de treinamento da FI USD (p. 50) se contradiz na própria tabela: \"3.5 Bar\" e \"2.5 Kg/cm2\" (2,45 bar); fica o manual, que concorda com a segunda linha (P47)"
+        "local": "cap. 5, SOPs, \"Revisión de la Presión de la Bomba de Combustible\" (p. 67–68 impressas; PDF p. 71–72): \"2.5 a 2.9 bar, 36 a 42 PSI, 2.4 a 2.8 kg/cm2\". A nota de treinamento da FI USD (p. 50) se contradiz na própria tabela: \"3.5 Bar\" e \"2.5 Kg/cm2\" (2,45 bar); fica o manual, que concorda com a segunda linha (P47)"
       },
       "variante": "Pulsar 200 NS FI ABS (2014, 1 canal)",
       "nota": "Pressão relativa. A nota de treinamento da FI USD 2023 (Training Notes, p. 49–50, \"Fuel Pump Pressure Inspection\") dá \"3.5 Bar\" e \"2.5 Kg/cm2\" na mesma tabela, incoerentes entre si; a faixa cobre as duas. Só aparece na página F5-INJ (P10.5); não entra em conta."
@@ -5030,7 +5030,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/Training Notes pulsar ns200.pdf",
-        "local": "cap. 3 Fuel System, SOP \"Fuel Pump Delivery Inspection\" (p. 48): bomba ligada por 10 s numa bateria externa, \"110 mililiters\". O manual de serviço de 2014 (p. 67) dá 180 ml; fica a nota, da geração da moto (P47)"
+        "local": "cap. 3 Fuel System, SOP \"Fuel Pump Delivery Inspection\" (p. 49 impressa; PDF p. 56): bomba ligada por 10 s numa bateria externa, \"110 mililiters\". O manual de serviço de 2014 (p. 67) dá 180 ml; fica a nota, da geração da moto (P47)"
       },
       "variante": "Pulsar NS200 FI ABS USD (2023, a geração da BR)",
       "nota": "O manual de serviço da FI 2014 (cap. 5, vazão da bomba) dá 180 ml em 10 s: a faixa vai de um ao outro. Mede a bomba sozinha, livre, não o que o motor consome. Só aparece na página F5-INJ (P10.5)."

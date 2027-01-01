@@ -24,7 +24,7 @@
    "texto": "1.200 ml na troca de óleo e filtro; 1.400 ml com o motor desmontado",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Technical Specifications / Recommended Quantity: \"Refill at servicing: 1200 ml; During engine overhaul: 1400 ml\""
+    "local": "Periodic Maintenance & Lubrication Chart, Recommended Quantity, p. 21 impressa (PDF p. 27): \"Refill at servicing: 1200 ml; During engine overhaul: 1400 ml\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -118,7 +118,7 @@
   {
    "operacao": "Tela do óleo (filtro de malha): limpar",
    "intervalo": 5000000,
-   "texto": "a cada troca de óleo (todas as revisões); a tabela da UG2 marca só a 1ª, 3ª, 5ª e 7ª",
+   "texto": "a cada troca de óleo (todas as revisões); a tabela da UG2 pula a 2ª, a 4ª e a 6ª, mas a nota dela também manda limpar a cada troca",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
     "local": "tabela de manutenção do manual BR, item 4 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
@@ -138,7 +138,7 @@
   {
    "operacao": "Luz de pressão de óleo: conferir depois da partida",
    "intervalo": 5000000,
-   "texto": "em todas as revisões; deve apagar logo após a partida (o manual da UG2: acima de 4.000 rpm nenhum ícone)",
+   "texto": "em todas as revisões. O manual BR diz que o ícone some depois de 4.500 rpm; o da UG2, que some ao ligar o motor e que acima de 4.000 rpm nenhum ícone aparece (item 24, p. 51)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
     "local": "tabela de manutenção do manual BR, item 35 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
@@ -150,19 +150,19 @@
   {
    "titulo": "Trocar o óleo, o filtro e limpar a tela",
    "passos": [
-    "Escolher o óleo: o manual BR manda 10W50 sintético (BGO 10W50, API SN JASO MA2) ou 20W50; o catálogo e as Training Notes citam 20W50 API SL JASO MA. Os documentos divergem: conferir a especificação na tampa do bocal ou com a concessionária.",
-    "Aquecer o motor um pouco, com a moto na vertical e em piso plano; esvaziar o cárter pelo bujão (tampa da tela, chave de 18 mm). Não reusar o óleo velho; descartar em local autorizado.",
-    "Soltar a tampa do filtro (2 parafusos M8 pelo lado direito, acima do escapamento), tirar o filtro de papel e trocar por um novo com o anel O novo.",
-    "Lavar a tela do óleo (malha) com solvente e secar; recolocar com o anel O e a tampa, apertando com 8–10 N·m.",
+    "Escolher o óleo: o manual BR manda 20W50 API SL JASO MA (p. 66, item 2); as Training Notes da FI USD, 20W50 API SL JASO MA2 sintético; o manual da UG2, 10W50 sintético ou 20W50 API SN JASO MA2. Para a moto brasileira vale o do manual BR.",
+    "Rodar 2 a 3 km para aquecer o motor e parar em piso plano, com a moto na vertical; esvaziar o cárter pelo bujão (tampa da tela, chave de 18 mm). Não reusar o óleo velho; descartar em local autorizado.",
+    "Soltar a tampa do filtro (2 parafusos, chave de 8 mm, do lado direito, acima do escapamento), tirar o filtro de papel e trocar por um novo com o anel O novo.",
+    "Lavar a tela do óleo (malha) com querosene ou diesel e soprar de dentro para fora, com ar a 2 bar; recolocar com o anel O e a tampa, apertando com 8–10 N·m.",
     "Apertar a tampa do filtro com 10–12 N·m.",
     "Encher com 1.200 ml do óleo recomendado, esperar alguns minutos e conferir o nível no visor entre as marcas superior e inferior; completar se faltar.",
     "Ligar, ver se a luz de pressão apaga e conferir vazamentos."
    ],
    "fonte": {
-    "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Key Periodic Service SOPs, Engine Oil Level Checking e Oil Filter Replacement SOP; quantidade em Recommended Quantity; torques em Tightening Torque - Engine; sequência resumida pelo projeto; especificação do óleo em manuais/NS200-manual-consolidado.md, Parte I, tabela de lubrificantes e item 2 da tabela de manutenção do manual BR"
+    "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+    "local": "Reemplazo del Aceite del Motor e del Filtro, p. 35–36 impressas (PDF p. 39–40): sequência; chave da tampa do filtro, quantidade e torques em manuais/Training Notes pulsar ns200.pdf, PDF p. 89, 27 e 72; posição acima do escapamento em manuais/service station manual pulsar ns200.pdf, PDF p. 51, da carburada; espera antes de ver o nível em manuais/bajaj_pulsar_200_nsServiceManual.pdf, PDF p. 172; óleo em manuais/manual-dominar-ns200.pdf, p. 66, Training Notes, PDF p. 23, e manual da UG2, p. 39 e 49; anel O novo no filtro é recomendação do projeto"
    },
-   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+   "variante": "Pulsar 200 NS FI ABS 2014 (sequência); Pulsar NS200 FI ABS USD 2023 (quantidade e torques)"
   }
  ],
  "sintomas": [
@@ -176,7 +176,7 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "Anexo F, diagnóstico \"Luz de óleo piscando\" (pressão abaixo de 1 bar com o líquido a 55–65 °C e acima de 3.500 rpm); causas de diagnóstico geral"
+    "local": "Anexo F, diagnóstico \"Luz de óleo piscando\" (carburada: pressão abaixo de 1 bar com o líquido a 55–65 °C e acima de 3.500 rpm); causas de diagnóstico geral"
    }
   },
   {

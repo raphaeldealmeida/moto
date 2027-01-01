@@ -63,11 +63,11 @@
    "passos": [
     "Chave e corta-corrente ligados, acelerador fechado.",
     "Câmbio em ponto morto ou embreagem puxada; com o cavalete lateral abaixado e marcha engatada, o motor não parte.",
-    "Acionar por até 5 s; esperar antes de tentar de novo (2 s entre as duas primeiras tentativas, 10 s depois da terceira)."
+    "Acionar por até 5 s; esperar antes de tentar de novo (2 s depois da 1ª e da 2ª tentativa e 10 s depois da 3ª, pela p. 10; a p. 43 pede 15 s entre tentativas)."
    ],
    "fonte": {
     "documento": "manuais/manual-dominar-ns200.pdf",
-    "local": "Controle da duração da partida e partida desativada com o cavalete lateral; resumo no consolidado, §5.5"
+    "local": "p. 10 (duração da partida e cavalete lateral) e p. 43; resumo no consolidado, §5.5"
    },
    "variante": "Dominar NS200 BR 2026"
   }
@@ -94,7 +94,7 @@
    ],
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Instruments & controls: botão de partida e lógica do cavalete lateral (p. 16); causas de diagnóstico geral para os interruptores"
+    "local": "botão de partida: Instruments & controls, p. 7 impressa (PDF p. 13); bobina do relé: PDF p. 134; cavalete lateral abaixado: manuais/manual-dominar-ns200.pdf, p. 10; causas de diagnóstico geral para os interruptores"
    }
   }
  ],
