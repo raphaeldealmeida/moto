@@ -27,7 +27,7 @@
    "texto": "admissão 0,05 mm e escape 0,08 mm, motor frio, pistão no fim da compressão (marcas da engrenagem do comando paralelas à face do cabeçote); girar uma volta e conferir de novo",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Key Periodic Service SOP's, 1. Tappet Setting; Service Limits - Engine, linha 2"
+    "local": "Key Periodic Service SOP's, 1. Tappet Setting; Service Limits - Engine, linha 2; motor frio: manuais/service station manual pulsar ns200.pdf, PDF p. 58, da carburada"
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -251,7 +251,7 @@
   {
    "operacao": "Compressão: medir (diagnóstico)",
    "intervalo": 0,
-   "texto": "quando houver perda de potência, fumaça ou consumo de óleo; não é item de revisão",
+   "texto": "não está na tabela de manutenção; medir quando houver perda de potência, fumaça ou consumo de óleo (diagnóstico geral, não é do manual)",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
     "local": "Key Periodic Service SOP's, 2. compression pressure checking"
@@ -270,7 +270,7 @@
    ],
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Key Periodic Service SOP's, 1. Tappet Setting"
+    "local": "Key Periodic Service SOP's, 1. Tappet Setting; motor frio: manuais/service station manual pulsar ns200.pdf, PDF p. 58, da carburada; tirar as tampas e medir com lâmina: complemento do projeto"
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },

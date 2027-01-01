@@ -88,12 +88,12 @@
    "variante": "Dominar NS200 BR 2026"
   },
   {
-   "operacao": "Retorno dos cavaletes e interruptor do cavalete lateral: verificar",
+   "operacao": "Retorno dos cavaletes: verificar",
    "intervalo": 0,
-   "texto": "verificação diária (o cavalete tem de recolher sozinho)",
+   "texto": "verificação diária (o cavalete tem de recolher sozinho); testar o interruptor do lateral junto é recomendação do projeto",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "verificações diárias do manual BR (retorno dos descansos)"
+    "local": "verificações diárias do manual BR, p. 36 (retorno dos cavaletes central e lateral)"
    },
    "variante": "Dominar NS200 BR 2026"
   }
@@ -103,14 +103,14 @@
    "titulo": "Conferir o retorno e o interruptor do cavalete lateral",
    "passos": [
     "Com a moto no cavalete central, abaixar o cavalete lateral e ver se a mola o recolhe com firmeza.",
-    "Com o cavalete lateral abaixado e uma marcha engatada, o motor não pode pegar nem continuar ligado: é o interruptor (prancha 31, item 10) cortando a ignição.",
+    "Com o cavalete lateral abaixado e uma marcha engatada, o motor não pode pegar nem continuar ligado: o interruptor (prancha 31, item 10) avisa a ECU, que impede a partida e desliga o motor.",
     "Se não corta: conferir o ímã do interruptor (item 14), o conector e o chicote."
    ],
    "fonte": {
     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-    "local": "prancha 31, itens 9, 10, 14 e 15 (peças e posição); comportamento de segurança da partida no manual BR (neutro ou embreagem puxada); passos resumidos pelo projeto"
+    "local": "prancha 31, itens 9, 10, 14 e 15 (peças e posição); comportamento: manuais/manual-dominar-ns200.pdf, p. 10 (a ECU impede a partida) e p. 16 (o motor é interrompido); o cavalete central é acessório nesse catálogo; passos resumidos pelo projeto"
    },
-   "variante": "Pulsar 200 NS/AS BS IV (carburada)"
+   "variante": "Pulsar 200 NS/AS BS IV, carburada (peças); Dominar NS200 BR 2026 (comportamento)"
   }
  ],
  "sintomas": [
@@ -118,11 +118,11 @@
    "sintoma": "Cavalete lateral não recolhe ou raspa na curva",
    "causas": [
     "mola do cavalete esticada ou quebrada",
-    "pino sem graxa"
+    "parafuso do pivô sem graxa"
    ],
    "fonte": {
     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-    "local": "prancha 31, itens 15 e 16; causas de diagnóstico geral"
+    "local": "prancha 31, itens 12 (parafuso do pivô) e 15 (mola); causas de diagnóstico geral"
    }
   },
   {

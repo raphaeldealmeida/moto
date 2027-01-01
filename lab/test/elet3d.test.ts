@@ -45,8 +45,8 @@ describe('alternador que gira (P46)', () => {
   it('depois do retificador a corrente nunca troca de sentido nem chega a zero', () => { for (let i = 0; i < 360; i++) { const r = retificada((i * TAU) / 360 / ALT.pares); expect(r).toBeGreaterThan(0.86); expect(r).toBeLessThan(1.0001); } });
   it('corrente, consumo e saldo são os da E012; em marcha lenta com tudo ligado a bateria cede, em rotação alta recebe', () => {
     const e = entradaEletrica();
-    for (const n of [1400, 3000, 9000]) for (const [f, v] of [[true, true], [true, false], [false, false]]) { const s = estadoElet(n, f, v); expect(s.alternador).toBe(EL.corrente(e, (n * Math.PI) / 30, e.Vreg)); expect(s.consumo).toBeCloseTo(EL.consumo(e, f, v), 12); expect(s.farol + s.ventoinha + s.central).toBeCloseTo(s.consumo, 12); expect(s.saldo).toBeCloseTo(s.alternador - s.consumo, 12); }
-    expect(LENTA_RPM).toBe(1400); expect(estadoElet(LENTA_RPM, true, true).saldo).toBeLessThan(0); expect(estadoElet(5000, true, true).saldo).toBeGreaterThan(0);
+    for (const n of [1500, 3000, 9000]) for (const [f, v] of [[true, true], [true, false], [false, false]]) { const s = estadoElet(n, f, v); expect(s.alternador).toBe(EL.corrente(e, (n * Math.PI) / 30, e.Vreg)); expect(s.consumo).toBeCloseTo(EL.consumo(e, f, v), 12); expect(s.farol + s.ventoinha + s.central).toBeCloseTo(s.consumo, 12); expect(s.saldo).toBeCloseTo(s.alternador - s.consumo, 12); }
+    expect(LENTA_RPM).toBe(1500); expect(estadoElet(LENTA_RPM, true, true).saldo).toBeLessThan(0); expect(estadoElet(5000, true, true).saldo).toBeGreaterThan(0);
   });
   it('23 ressaltos e uma falha passam na frente do sensor, e a ponta dele fica a 0,5 a 0,7 mm deles (nota de treinamento)', () => {
     const t = bruto.get('copo_rotor')!, cheio = new Set<number>(); let maior = 0; for (let i = 0; i < t.length; i += 3) if (t[i + 2] > -25.4 && t[i + 2] < -19.1) { const r = Math.hypot(t[i], t[i + 1]); maior = Math.max(maior, r); }

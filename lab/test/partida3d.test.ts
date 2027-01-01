@@ -53,7 +53,7 @@ describe('partida que trabalha (P54)', () => {
   it('prende enquanto o motor de partida leva o virabrequim e solta quando o motor passa à frente', () => {
     expect(momento(0).presa).toBe(false); expect(momento(1).presa).toBe(true); expect(momento(1).virabrequim).toBe(RPM_PARTIDA);
     expect(momento(2).presa).toBe(false); expect(momento(2).virabrequim).toBeGreaterThan(momento(2).engrenagem);
-    expect(momento(3).engrenagem).toBe(0); expect(momento(3).virabrequim).toBeCloseTo(rpmLenta(), 9); expect(rpmLenta()).toBeCloseTo(1400, 0);
+    expect(momento(3).engrenagem).toBe(0); expect(momento(3).virabrequim).toBeCloseTo(rpmLenta(), 9); expect(rpmLenta()).toBeCloseTo(1500, 0);
   });
   it('na intermediária o pinhão pequeno fica na frente da roda grande', () => {
     const t = bruto.get('intermediaria')!; let frente = 0, tras = 0;

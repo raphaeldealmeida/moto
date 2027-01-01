@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 302 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 303 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -269,7 +269,7 @@ Identificar parâmetros sem medir a moto é o ponto mais difícil do trabalho. O
 | Torque máximo | 18,6 N·m a 8.000 rpm | Manual BR (só o pico, sem a curva) |
 | Pneus | 100/80-17 e 130/70-17 | Manual BR |
 | Tanque | 12 L | Manual BR |
-| Redução primária | 3,273 (72/22) | Manual Kawasaki carburado, a confirmar |
+| Redução primária | 3,273 (72/22) | Manual de serviço da carburada, PDF p. 18, e a contagem dos dentes; a UG2 não a publica |
 | Marchas | 2,833 · 2,067 · 1,556 · 1,238 · 1,045 · 0,917 | Manual Kawasaki carburado, a confirmar |
 | Relação final | 2,786 (39/14) | Manual Kawasaki carburado, a confirmar |
 | Cáster e trail | 26° e 85 mm | Manual Kawasaki carburado; o garfo invertido pode mudar o trail |
@@ -583,18 +583,17 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99 · debaixo do tanque; P95 · tampas laterais | 01/01/2027 | |
-| 1 | Correções rápidas, um agente só: P60, P66, P65, P64, P67, P51 | em andamento | |
-| 2 | P91, lote 2 · malhas prontas em "Peças por dentro" | em andamento | as que mexem em `moto.ts` |
-| 3 | P82 · pinhão com o passo da 520, e P102 · sensor de temperatura. A P102 entrou aqui por ser pequena e caber no mesmo agente | espera vaga | P53 |
-| 4 | P100 · espaço no arquivo da casca. Trava a 6, a 7, a 8 e a 11 | espera a 2 | as que mexem na casca ou em `moto.ts` |
-| 5 | P101 · inclinar a admissão. Entrou aqui porque muda uma página em uso e não mexe na casca: roda junto com as de baixo | espera vaga | |
-| 6 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador | espera a P100 | as que mexem na casca |
-| 7 | P94 · capa do tanque | espera a P100 | as que mexem na casca |
-| 8 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a P100 | as que mexem na casca |
-| 9 | P53 · embreagem | espera vaga | P82 |
-| 10 | P79 · tensor | espera vaga | |
-| 11 | P76 · banco, aba, para-lama e máscara | espera a 8 | as que mexem na casca |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51 | 01/01/2027 | |
+| 1 | P91, lote 2 · malhas prontas em "Peças por dentro" | em andamento | as que mexem em `moto.ts` |
+| 2 | Acertos pequenos no 3D, um agente só: P82 (pinhão da 520), P102 (sensor de temperatura), P104 (pino das pastilhas) e P105 (passo da ventoinha). A P104 e a P105 entraram aqui por serem pequenas; a P104 corrige um código errado | em andamento | P53 |
+| 3 | P100 · espaço no arquivo da casca. Trava a 5, a 6, a 7 e a 10 | espera a 1 | as que mexem na casca ou em `moto.ts` |
+| 4 | P101 · inclinar a admissão, e P103 · filtro em linha. A P103 entrou aqui porque muda o mesmo caminho da gasolina, e a mangueira será refeita de qualquer jeito | espera vaga | |
+| 5 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador | espera a P100 | as que mexem na casca |
+| 6 | P94 · capa do tanque | espera a P100 | as que mexem na casca |
+| 7 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a P100 | as que mexem na casca |
+| 8 | P53 · embreagem | espera vaga | P82 |
+| 9 | P79 · tensor | espera vaga | |
+| 10 | P76 · banco, aba, para-lama e máscara | espera a 7 | as que mexem na casca |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
 
@@ -631,7 +630,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P07 · E018: achar a pressão em que o interruptor de óleo fecha. Feito em 20/12/2026: o interruptor fica em ~0,9 a 1,1 bar e o painel só pisca acima de 3500 rpm com o líquido entre 50 e 60 °C (manual da FI, PDF p. 140; Service Station Manual, p. 215); a E018 segue essa janela, e o alerta no quente deixou de acender. Validação fraca: 131 kPa a 60 °C e 3500 rpm contra 0,9 bar, faixa RSS de 90,6 a 163,8 kPa (passa por 0,6 kPa). Texto original: Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável. Pista achada na P10.3: o Service Station Manual (Anexo F do manual consolidado, diagnóstico) diz que a luz pisca com pressão abaixo de 1 bar só com o líquido a 55–65 °C e o motor acima de 3500 rpm, ou seja, a luz não é um limite fixo de pressão em marcha lenta.
 - [ ] P08 · E016: achar os diâmetros do cilindro mestre e da pinça traseira e a alavanca do pedal (anúncio de peça ou catálogo).
 - [ ] P32 e P34 · códigos e lojas: P32 parcial (21/12/2026): 17 códigos da UG2 com loja na Rota Peças (`lote15_rota.py`); o resto é a P34 (parcial: Mercado Livre BR rodado, 3 fichas a mais em `lote16_ml.py`; faltam ML CO/MX, Crosland, 99rpm, BikeAparts, MySpareMarket).
-- [ ] P51 · conferir as fontes das páginas de manutenção contra os PDFs, por juiz sem contexto (a P09 achou numeração da UG2 citada como do manual BR).
+- [x] P51 · Fontes das 17 páginas de manutenção conferidas contra os PDFs: 56 divergências corrigidas em 251 itens, nenhuma de torque (01/01/2027).
 - [x] P10 · 3D explodido nos sistemas que ainda não tinham peças em 3D, em L1, com explosão: freio traseiro (P10.1), arrefecimento (P10.2), lubrificação (P10.3), elétrica (P10.4) e injeção (P10.5), feitos em 20/12/2026. O que ficou sem fonte em cada um está na P22 a P26.
 - [ ] P11 · F7, outras perguntas das levas (escolhidas para depois em 20/12/2026), cada uma como seção “Outras perguntas” dentro do experimento existente:
   - [x] P11.1 · E004/E014, motor: feito em 20/12/2026 (só verificação), seção nova da E004: no corte, velocidade média do pistão de 17,2 m/s (acima dos 8 a 15 m/s de série, Heywood) e força de inércia de 10,2 kN (8,0 a 12,7), ~42 % da dos gases; massas e pressão de pico supostas (P28). Pergunta original: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio, só verificação)
@@ -683,14 +682,14 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P57 · Alternador por dentro (25/12/2026): painel do passo e gráfico ao lado da cena, e tela cheia com o assunto no centro e painel que recolhe. O dono decide se leva o arranjo às outras páginas.
 - [x] P58 · Uma página só para a elétrica (25/12/2026): `#F5-ELET`, com três modos (Entender, Mexer, Desmontar), no lugar das três páginas, que saíram por escolha do dono. Laudo em `docs/lotes/conferencia-p58.md`. Em aberto: o Mexer é mais lento que a página antiga sem placa de vídeo.
 - [x] P59 · Farol de LED da UG2 (25/12/2026): potência não publicada; a E012 segue com a H4 de 55 W e compara com LED suposto de 15 a 36 W. Em marcha lenta com tudo ainda descarrega, mas a ventoinha passa a pesar mais que o farol. Só verificação.
-- [ ] P60 · Marcha lenta da UG2 é 1500 ± 100 rpm e o fato usa 1400, da FI anterior: muda a E012 e o que mais usar o fato (achado na P59, 25/12/2026).
+- [x] P60 · Marcha lenta da UG2 em 1500 ± 100 rpm; a E012 com farol de LED suposto passa a empate. Só verificação (01/01/2027).
 - [x] P61 · A bateria no lugar dela (25/12/2026): sob o banco do piloto, inclinada, à frente do cânister; regulador, relé, ECU, fusíveis e cânister também reposicionados pelas figuras da nota de treinamento da FI e, na segunda volta, pelas fotos do dono: tudo atrás da carenagem, com teste. Só verificação: lugar lido em figura, sem medida na moto.
 - [x] P62 · Molde das páginas de Peças (25/12/2026): `lab/src/ui/sistema/`, guia em `docs/molde-pecas.md`, laudo em `docs/lotes/conferencia-p62.md`. O dono escolheu a página nova do freio traseiro, que é a `#F5-FREIOT` (a antiga está no git, `7f24ded`). As outras páginas ainda não migraram.
 - [x] P63 · Todas as páginas de Peças no molde (26/12/2026): freio dianteiro, suspensão traseira, trem de força, câmbio, válvulas, arrefecimento, lubrificação e injeção; as antigas ficam em `<rota>/legada`. Cada uma foi julgada às cegas (laudos `docs/lotes/conferencia-p63.1.md` a `p63.8.md`); no arrefecimento o entendimento falhou por uma resposta. Só verificação.
-- [ ] P64 · Destino do óleo desviado pela válvula de alívio: grafo, catálogo e caderno dizem cárter; a página supõe a entrada da bomba.
-- [ ] P65 · Injeção: filtro de gasolina em linha sem lugar conhecido; código da bomba no grafo difere do catálogo da UG2.
-- [ ] P66 · Redução primária: fato 3,272, dentes 72/22 = 3,273.
-- [ ] P67 · Arrefecimento: deixar visível que a ventoinha liga com a moto parada.
+- [x] P64 · Óleo da válvula de alívio: nenhum manual diz o destino; um texto só em todo lugar, com a dúvida escrita (01/01/2027).
+- [x] P65 · Bomba de gasolina com o código da UG2 (AA201375); filtro em linha com um texto só, desenho na P103 (01/01/2027).
+- [x] P66 · Redução primária em 72/22; saídas mudam até 0,03 % (01/01/2027).
+- [x] P67 · Ventoinha com a moto parada: três de três juízes entendem. Só verificação (01/01/2027).
 - [x] P68 · Casca da moto como a UG2 (27/12/2026): modelo novo em `#MOTO`, com as quatro cores da Bajaj e a comparação com 14 fotos, e translúcido nas páginas de Peças. Passou na 2ª rodada de juízes, no limite. Só verificação; laudo `docs/lotes/conferencia-p68.md`.
 - [x] P69 · Casca UG2, pedidos do dono (27/12/2026): farol numa peça só, tampa do tanque, setas, tampas laterais, escape, esticador, amortecedor, peças do raio X e tela cheia em `#MOTO`. A nota de forma ficou em 3,50 e a regra pedia mais: não cumprido. Só verificação; laudo `docs/lotes/conferencia-p69.md`.
 - [x] P70 · Casca UG2, mecânica (28/12/2026): viga do quadro, motor, radiador, quilha, silencioso com torre, corrente, espelhos e tampa do tanque refeitos, com 74 fotos de anúncio nas fichas. Nota de forma 3,50 e dois de sete itens reprovados: não cumprido. Só verificação; laudo `docs/lotes/conferencia-p70.md`.
@@ -715,6 +714,9 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P100 · Arquivo da moto inteira no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças.
 - [ ] P101 · Injeção: inclinar juntos corpo de borboleta, injetor, tubo e caixa de ar, e devolver ao duto a forma da peça solta.
 - [ ] P102 · Arrefecimento: sensor de temperatura na face de trás do cabeçote, como na prancha 2 da UG2.
+- [ ] P103 · Injeção: filtro de gasolina em linha no 3D; antes, decidir se a NS200 o tem (o manual BR só o lista para a 250 e a 400).
+- [ ] P104 · Freio traseiro: pino das pastilhas com o código do pino do cilindro mestre.
+- [ ] P105 · Arrefecimento: marcar a temperatura de ligar e diferenciar vento e ventoinha.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [ ] P82 · Câmbio: refazer o pinhão da corrente com o passo da 520 (15,875 mm); hoje está com 12,7 mm.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

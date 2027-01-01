@@ -149,9 +149,9 @@
    "variante": "Dominar NS200 BR 2026"
   },
   {
-   "operacao": "Fluido de freio e reparo do mestre e das pinças: trocar",
+   "operacao": "Fluido de freio: trocar",
    "intervalo": 30000000,
-   "texto": "a cada 30.000 km",
+   "texto": "a cada 30.000 km; as vedações do mestre e das pinças também, pelo manual da UG2 (item 34, p. 52): o manual BR só fala do fluido",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
     "local": "tabela de manutenção do manual BR, item 15 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
@@ -175,15 +175,15 @@
    "passos": [
     "Moto no cavalete, roda dianteira livre.",
     "Soltar os parafusos da pinça e tirá-la do disco, sem puxar a mangueira.",
-    "Tirar as pastilhas e a mola das pastilhas (item 9 da prancha 35); empurrar os pistões de volta (o nível do reservatório sobe).",
-    "Montar o par novo e a mola, com a pinça sobre o disco; apertar os parafusos com 22–27 N·m (valor das Training Notes).",
-    "Puxar a manete várias vezes até firmar antes de rodar; conferir o nível; testar o freio em baixa velocidade. Com ABS, não desmontar a mangueira da unidade ABS sem ferramenta de sangria."
+    "Tirar as travas e o pino das pastilhas, as pastilhas e a mola (item 9 da prancha 35); empurrar os pistões de volta (o nível do reservatório sobe).",
+    "Montar a mola, o par novo, o pino e as travas; pôr a pinça sobre o disco e apertar os parafusos com 22–27 N·m.",
+    "Puxar a manete várias vezes até firmar antes de rodar; conferir o nível; testar o freio em baixa velocidade."
    ],
    "fonte": {
-    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-    "local": "prancha 35 (ordem das peças); torque em manuais/Training Notes pulsar ns200.pdf, Tightening Torque - Frame; passos resumidos pelo projeto, sem o texto do manual de serviço da FI"
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Dismantling & Assembling of Front Disc Brake, p. 109 e 112 impressas (PDF p. 118 e 121); torque em Tightening Torque - Frame (PDF p. 101); pino e pistões também em manuais/bajaj_pulsar_200_nsServiceManual.pdf, p. 12-14 (PDF p. 258), da carburada; peças na prancha 35 do catálogo. Trocar sem soltar a mangueira é resumo do projeto: o texto das Training Notes é o da troca das vedações, com a mangueira solta"
    },
-   "variante": "Pulsar 200 NS/AS BS IV (carburada), pinça de 2 pistões"
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023); o documento avisa que as fotos são de outra moto"
   }
  ],
  "sintomas": [
@@ -200,7 +200,7 @@
    }
   },
   {
-   "sintoma": "Luz do ABS acesa",
+   "sintoma": "Luz do ABS acesa em movimento, ou piscando",
    "causas": [
     "sensor de velocidade sujo ou com folga errada",
     "roda fônica danificada",
@@ -208,7 +208,7 @@
    ],
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "ABS: a luz do ABS permanece acesa com falha do sistema; causas de diagnóstico geral (o manual de serviço da FI traz a tabela completa de códigos)"
+    "local": "ABS, p. 106 e 108 impressas (PDF p. 115 e 117): a luz pisca ou fica acesa com falha do sistema; causas de diagnóstico geral (nenhum dos manuais traz a lista de códigos do ABS)"
    }
   },
   {

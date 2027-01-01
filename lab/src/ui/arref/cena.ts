@@ -23,7 +23,7 @@ import { separar } from './separar';
 export interface QuadroA extends Agora {
   dt: number; quente: boolean; olhar: VerA; /** qual peça está cortada. */ corte: '' | 'termostato' | 'bomba'; abre: number; mover: Record<string, P3>; selecionada: string; lista: Lista | ''; /** mangueiras transparentes. */ liquido: boolean;
   /** ângulo do motor (rad), da roda, e se o tempo corre. */ giro: number; giroRoda: number; anda: boolean; volta: keyof typeof VOLTAS | null; frente: number; aceso: number; /** o ar passa pelo radiador. */ ar: boolean;
-  /** para onde vai o que passa pela tampa: 1, para o reservatório; −1, de volta; 0, parado. */ sobra: number; /** a estrada sob as rodas, nos passos em que importa se a moto anda. */ estrada: boolean; sentido: boolean; /** a mola segura; a cera empurra. */ segura: boolean; empurra: boolean; perto: boolean; /** num passo: sem o que a pergunta não usa. */ passeio: boolean;
+  /** para onde vai o que passa pela tampa: 1, para o reservatório; −1, de volta; 0, parado. */ sobra: number; /** o sinal de trânsito, no passo em que a moto para. */ sinal: '' | 'verde' | 'vermelho'; /** quanto falta até ele, em radianos da roda. */ falta: number; /** a estrada sob as rodas, nos passos em que importa se a moto anda. */ estrada: boolean; sentido: boolean; /** a mola segura; a cera empurra. */ segura: boolean; empurra: boolean; perto: boolean; /** num passo: sem o que a pergunta não usa. */ passeio: boolean;
 }
 interface Viva { nome: string; id: string; m: THREE.Mesh; me: DeVidro; arquivo: Arquivo | 'motor' | 'solta'; op: number; giz: number }
 const REALCE = new THREE.Color(0x4a2c10), APAGA = new THREE.Color(0), Zc = new THREE.Vector3(0, 0, 1), RAD = Math.PI / 180;
@@ -46,6 +46,18 @@ function estrada(pai: THREE.Object3D) {
       float fim = smoothstep(-0.75, -0.35, p.y) * (1.0 - smoothstep(1.75, 2.1, p.y)) * smoothstep(-0.3, -0.24, p.x) * (1.0 - smoothstep(0.27, 0.3, p.x)); gl_FragColor = vec4(mix(piso, traco, t), op * fim * mix(0.62, 1.0, t)); }` });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 3).rotateX(-Math.PI / 2), mat); m.position.set(0, -0.001, -0.68); m.renderOrder = -1; m.visible = false; pai.add(m);
   return { por(op: number, anda: number) { m.visible = op > 0.02; mat.uniforms.op.value = op; mat.uniforms.anda.value = anda; } };
+}
+/** O sinal de trânsito onde a moto para, e a faixa de parada no chão. Só do desenho, e menor que um de verdade, para caber no quadro. */
+function semaforo(pai: THREE.Object3D) {
+  const g = new THREE.Group(), mats: THREE.MeshStandardMaterial[] = [], mt = (cor: number, brilha = false) => { const m = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.6, transparent: true, emissive: brilha ? cor : 0, emissiveIntensity: 0 }); mats.push(m); return m; };
+  const poe = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; }, caixa = mt(0x23272e), luzes = [0xe0251b, 0xf2b01e, 0x1fa34a].map((c) => mt(c, true));
+  poe(new THREE.CylinderGeometry(0.013, 0.013, 0.52, 20), mt(0x6b737e), 0, 0.26, 0); poe(new THREE.BoxGeometry(0.1, 0.27, 0.06), caixa, 0, 0.64, 0);
+  luzes.forEach((m, i) => { poe(new THREE.CylinderGeometry(0.034, 0.034, 0.008, 32).rotateX(Math.PI / 2), m, 0, 0.722 - i * 0.082, 0.033); poe(new THREE.CylinderGeometry(0.038, 0.038, 0.045, 32, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2), caixa, 0, 0.722 - i * 0.082, 0.05); }); caixa.side = THREE.DoubleSide;
+  const faixa = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.07).rotateX(-Math.PI / 2), mt(0xf4f6f8)); pai.add(g, faixa); g.visible = faixa.visible = false; let op = 0, cor: '' | 'verde' | 'vermelho' = '';
+  return { por(lugar: THREE.Vector3, chao: THREE.Vector3, olho: THREE.Vector3, sinal: '' | 'verde' | 'vermelho', passo: (v: number, a: number, s: number) => number, falta: number) {
+    op = passo(op, sinal ? 1 : 0, 0.8); cor = sinal || cor; g.visible = faixa.visible = op > 0.02; if (!g.visible) return; g.position.copy(lugar); g.position.z -= falta; g.rotation.y = Math.atan2(olho.x - lugar.x, olho.z - lugar.z); faixa.position.copy(chao); faixa.position.z -= falta;
+    for (const m of mats) { m.opacity = op; m.transparent = op < 0.99; } luzes.forEach((m, i) => { const on = (cor === 'vermelho' && i === 0) || (cor === 'verde' && i === 2); m.emissiveIntensity = on ? 1.1 : 0; m.color.set([0xe0251b, 0xf2b01e, 0x1fa34a][i]).multiplyScalar(on ? 1 : 0.16); });
+  } };
 }
 
 export function cenaArref(est: Estudio) {
@@ -70,7 +82,7 @@ export function cenaArref(est: Estudio) {
   const porMola = (T: number) => { if (Math.abs(T - tMola) < 0.02) return; tMola = T; posMola(T, buf).forEach((x, i) => { (atMola.array as Float32Array)[i] = x / 1000; }); atMola.needsUpdate = true; geoMola.computeVertexNormals(); }; porMola(30); peca('mola', geoMola);
   geometriaArref().find((g) => g.id === 'arref.sensor_temperatura')!.formas.forEach((f, i) => guardar('sensor', malha(f, new THREE.MeshBasicMaterial()), deVidro(i ? '#3b4049' : '#c9a56a', i ? 'plastico' : 'latao', 1), 'solta', cena, i ? 'sensor_2' : 'sensor'));
   const RODA = referencias().eixoRoda, roda = new THREE.Group(), rodaMats: THREE.MeshStandardMaterial[] = []; cena.add(roda); geometriaFreioD().find((g) => g.id === 'roda.d')!.formas.forEach((f, i) => { const { mat } = material(i ? '#8b929c' : '#565d68', i ? 'fundido' : 'plastico'); mat.side = THREE.FrontSide; rodaMats.push(mat); const m = malha(f, mat); m.userData.peca = 'roda.d'; roda.add(m); }); { const f = geometriaFreioD().find((g) => g.id === 'roda.d')!.formas[0]; if (f.tipo === 'toro') { const risca = malha(f, new THREE.MeshBasicMaterial({ color: COR.tinta })); risca.geometry = new THREE.TorusGeometry(f.raio, f.secao * 1.02, 18, 4, 0.09).rotateZ(1.75); roda.add(risca); } } let opRoda = 0;
-  const chao = estrada(cena), RAIO_RODA = RODA[2]; let marcaPa: THREE.Mesh | null = null;
+  const sinal = semaforo(cena), LUGAR_SINAL = noMundo([RODA[0] * 1000 + 585, 175, 0]), FAIXA = noMundo([RODA[0] * 1000 + 400, 0, 1]), chao = estrada(cena), RAIO_RODA = RODA[2]; let marcaPa: THREE.Mesh | null = null;
 
   // ---------- Líquido ----------
   const curva = (pts: P3[]) => new THREE.CatmullRomCurve3(pts.map(noMundo)), aquece = (u: number) => Math.min(1, Math.max(0, (u - 0.2) / 0.55));   // quem esquenta o líquido é o motor: de 20 % a 75 % da volta na camisa (suposto)
@@ -134,7 +146,7 @@ export function cenaArref(est: Estudio) {
     }
     if (sombraTampa) { const op = 0.14 * suave(kBomba) * +(ex < 0.01); sombraTampa.visible = op > 0.01; (sombraTampa.material as THREE.Material).opacity = op; }
     opRoda = passo(opRoda, q.andando === null ? 0 : 1, 0.8); roda.visible = opRoda > 0.02; if (roda.visible) { for (const m of rodaMats) opaco(m, 0.62 * opRoda); girarEmYMoto(roda, RODA, q.giroRoda, zero, um); }
-    chao.por(q.estrada ? opRoda : 0, -q.giroRoda * RAIO_RODA); if (marcaPa) { marcaPa.visible = opRoda > 0.02; (marcaPa.material as THREE.Material).opacity = opRoda; }
+    chao.por(q.estrada ? opRoda : 0, -q.giroRoda * RAIO_RODA); sinal.por(LUGAR_SINAL, FAIXA, camera.position, q.sinal, passo, q.falta * RAIO_RODA); if (marcaPa) { marcaPa.visible = opRoda > 0.02; (marcaPa.material as THREE.Material).opacity = opRoda; }
     liquido(dt, passo, a, vivaR, vivaD); pintarCera(T, q.olhar === 'termostato' && kTermo > 0.95, passo); camera.getWorldDirection(olho); setas(dt, a);
   }
   const vivaPrimeira = (() => { const feita = new Map<string, string>(); return (v: Viva) => { const k = feita.get(v.id); if (k === undefined) feita.set(v.id, v.nome); return feita.get(v.id) === v.nome; }; })();
