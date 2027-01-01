@@ -12815,7 +12815,74 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711410/00531712-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "f4c9254d01ce4bede4d79ce3cbf233d40ca5e169c04f2073db03032bd030ce26"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711411/00531712-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "b980092b77466369e2de2d3b1e8592a10ac59771a3c2bdbe5d6ff57c558f7093"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711412/00531712-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "0ea157061e6c23a1f2510e52782508a15bb29c81bda9b040c709e1581c627d63"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711413/00531712-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "4d3a563f804f375fe6f328aab43f54098647d5665950f3e37467af0b1d076de1"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711414/00531712-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "b3b15391747043c729243b3196dc6bef9add758e1560c8320228be9d5ff29996"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711415/00531712-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 6 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "8bb62bcc0e4204039ab16306da821c9db372d52099586270f6b78c3851d9298c"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

@@ -254,15 +254,6 @@ def tampa_tanque(P, SAIDA):
     r0, r1 = u([(322, 536), (502, 536)]), u([(518, 632), (306, 632)]); at = lambda q, h: c + R(0, -q[0], 0) + e * q[1] + d * h; P("grafite", (np.array([at(r0[0], .0015), at(r0[1], .0015), at(r1[0], .0058), at(r1[1], .0058)]), [[0, 1, 2, 3]]))          # rampa do dedo
 
 
-# ---------- abas do tanque, tampas laterais, protetor da corrente ----------
-def corpo(P, SAIDA):
-    # protetor da corrente: chapa cheia com a janela em cunha e dois parafusos
-    S = lambda x, z: ((x, .1005 + .012 * max(0, x - .2), z), R(0, 1, 0)); chapa = [(.400, .474), (.180, .468), (.0, .457), (-.155, .447), (-.050, .4375), (.030, .396), (.055, .384), (.130, .399), (.165, .411), (.300, .430), (.352, .436)]
-    P("fosco", painel(arredonda(chapa, .006), S, 0, .003, .0018, .010, [arredonda([(.168, .432), (.125, .4415), (.012, .4405), (.046, .417), (.085, .414)], .003)], tampa=True), loft([[(.400, y, .474), (.0, y, .457), (-.155, y, .447), (-.155, y, .444), (.0, y, .454), (.400, y, .471)] for y in (.060, .099)]))
-    for x, z in ((.136, .4085), (.050, .3945)):
-        P("borracha", tubo([(x, .099, z), (x, .1025, z)], .0095, 20)); P("prata", tubo([(x, .102, z), (x, .1055, z)], .0050, 6))
-
-
 # ---------- esticador da corrente e coroa ----------
 circ_ = lambda cz, r: [(r * math.cos(a), cz + r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
 

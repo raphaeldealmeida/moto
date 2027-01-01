@@ -80,7 +80,8 @@ INTEIROS = {
 }
 
 
-SAIU = {"Plane.065", "Cylinder.012", "Plane.006", "Plane.063", "Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023", "Cylinder.009", "Cylinder.011"}   # os dois últimos: aros, trocados pelos da P86 (rodas())
+SAIU = {"Plane.065", "Cylinder.012", "Plane.006", "Plane.063", "Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023", "Cylinder.009", "Cylinder.011",   # os dois últimos: aros, trocados pelos da P86 (rodas())
+        "Cube.010", "Cube.013"}   # P91, lote 3: para-lamas de trás, refeitos em casca_ug2_traseira.py
 
 
 def fica(nome, lo, hi, n):
@@ -90,7 +91,7 @@ def fica(nome, lo, hi, n):
         return False                                                    # P70: viga, motor, radiador, quilha, curva do escape e corrente foram refeitos (casca_ug2_mecanica.py)
     if nome == "Cylinder.025":
         return False
-    if nome in ("Cylinder.018", "Cylinder.021", "Cylinder.009", "Cylinder.011", "Cylinder.126", "Plane.065", "Cylinder.012", "Cube.010") or nome.startswith("Cylinder.17") or nome == "Cylinder.181":
+    if nome in ("Cylinder.018", "Cylinder.021", "Cylinder.009", "Cylinder.011", "Cylinder.126", "Plane.065", "Cylinder.012") or nome.startswith("Cylinder.17") or nome == "Cylinder.181":
         return True
     if nome == "Cylinder.084" and hi[1] - lo[1] > 0.06 and abs(hi[1] + lo[1]) > 0.4 and cx < 0.4:
         return False                                                    # pedaleiras do garupa: na foto estão recolhidas; refeitas
@@ -197,8 +198,6 @@ def casca():
                 continue                                                # alças do garupa: refeitas na P71 (casca_ug2_corpo.py)
             if acab == "fosco" and V[:, 2].min() > .60 and V[:, 2].max() < .97 and ((V[:, 0].max() > 1.15 and V[:, 0].min() > .90) or (V[:, 0].min() > .50 and V[:, 0].max() < .66 and V[:, 2].min() > .84)):
                 continue                                                # chapa atrás da aba e almofada do tanque: refeitas na P71
-            if nome in ("Cube.010", "Cube.013") and len(F) > 200:
-                V, F = alisa(V, F)                                      # para-lamas de trás: eram facetados, nas fotos são lisos
             with lugar.corpo(lugar.corpo_antigo(nome, V.min(0), V.max(0))):
                 por(acab, V, F)
 
@@ -207,22 +206,6 @@ def bacalhau(V):
     """P95: o olhal da frente do suporte da pedaleira entrava 5 mm na tampa lateral; recua 10 mm e desce 2 (nas fotos giro-05 e giro-11 ele está de 16 a 20 mm para trás). O resto do suporte não anda."""
     V = V.copy(); w = np.clip((V[:, 2] - .49) / .06, 0, 1) * np.clip((V[:, 0] - .385) / .045, 0, 1); w = w * w * (3 - 2 * w)
     V[:, 0] -= .010 * w; V[:, 2] -= .002 * w; return V
-
-
-def alisa(V, F):
-    """Junta os triângulos em quadriláteros e subdivide com curva (Catmull-Clark), guardando as quinas vivas."""
-    bm = bmesh.new(); vs = [bm.verts.new(v) for v in V]
-    for f in F:
-        try:
-            bm.faces.new([vs[i] for i in f])
-        except ValueError:
-            pass
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bmesh.ops.join_triangles(bm, faces=bm.faces[:], angle_face_threshold=math.radians(35), angle_shape_threshold=math.radians(50))
-    c = bm.edges.layers.float.new("crease_edge")
-    for e in bm.edges:
-        e[c] = 1.0 if len(e.link_faces) != 2 else min(1.0, max(0.0, (e.calc_face_angle(0) - math.radians(45)) / math.radians(25)))
-    me = bpy.data.meshes.new("a"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("a", me); bpy.context.collection.objects.link(o); m = o.modifiers.new("s", "SUBSURF"); m.levels = 1; bpy.context.view_layer.update()
-    r = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; r.calc_loop_triangles(); out = np.array([v.co[:] for v in r.vertices]), [list(t.vertices) for t in r.loop_triangles]; bpy.data.objects.remove(o); return out
 
 
 # ---------- 2. As peças do projeto no lugar ----------
