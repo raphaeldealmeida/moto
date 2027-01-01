@@ -1,12 +1,12 @@
 // A cena da injeção: as peças dos GLB no lugar delas na moto, o ar, a gasolina, os fios de sinal, o punho com o cabo e o virabrequim por baixo do pistão.
 // O que se move vem de ../../pecas/inj-viva.ts e de ./conta.ts; aqui só se desenha. Metros na cena: X para a direita da moto, Y para cima, Z para trás.
-// As peças dos GLB ficam num grupo no referencial deles (X para a frente, Y para cima, Z para a direita), com o eixo da borboleta no lugar dele na moto.
+// As peças dos GLB ficam num grupo no referencial deles (X para a frente, Y para cima, Z para a direita), com o eixo da borboleta no lugar dele na moto e a inclinação da admissão (P101).
 import * as THREE from 'three';
 import { GLTFLoader } from '../leitor-glb';
-import { CAMINHOS, caminhoCabo, CURSO, gota, INDICE_MOLA_INJ, JATO, noDuto, noInjetor, NOMES_INJ, PARTES_INJ, PONTA, posMolaInj, VALVULAS, type Movimento, type P3, type Regime } from '../../pecas/inj-viva';
+import { CAMINHOS, caminhoCabo, CAPA_CABO, CILINDRO, CURSO, gota, INDICE_MOLA_INJ, JATO, noDuto, noInjetor, NOMES_INJ, PARTES_INJ, PONTA, posMolaInj, VALVULAS, type Movimento, type P3, type Regime } from '../../pecas/inj-viva';
 import { geometriaInjecao, refInjecao } from '../../pecas/injecao';
 import { dentroDaCaixa, DUTO_AR, FICHAS_CAIXA, PARTES_CAIXA } from '../../pecas/inj-caixa';
-import { ESCALA_MODULO, INCLINA, lisa, MANGUEIRA, nivelDe, NO_MODULO, noModulo, ORIGEM_TANQUE } from '../../pecas/inj-tanque';
+import { ADMISSAO, aoGlb, DO_FILTRO, ESCALA_MODULO, INCLINA_GLB, lisa, MANGUEIRA, MANGUEIRA_FILTRO, nivelDe, NO_MODULO, noModulo, ORIGEM_TANQUE, PELO_FILTRO } from '../../pecas/inj-tanque';
 import { esmaecer } from '../deslize';
 import { comCorte, clarao, material, type Estudio, type MaterialDeEstudio } from '../estudio';
 import { brilho, luz } from '../fio-aceso';
@@ -17,7 +17,7 @@ import { comBordas, soProfundidade } from '../vidro';
 import { avancoDoAr } from './conta';
 import type { VerI } from './definicao';
 import { NOMES, type Lista, type NomeI } from './nomes';
-import { aparencia, BIELA, COR, dirGlb, doGlb, EIXO_VIRA, FORA, idDe, MANIVELA, ORIGEM, PINO } from './pecas';
+import { aparencia, BIELA, COR, dirGlb, doGlb, EIXO_VIRA, FORA, idDe, MANIVELA, ORIGEM, paraGlb, PINO } from './pecas';
 import { COMECO, posta, separar } from './separar';
 
 /** A face cortada: grafite, para se separar das superfícies das peças. */
@@ -44,8 +44,10 @@ const GOTAS = 260, AR = 44, AR_LONGO = 180;
 
 export function cenaInjecao(est: Estudio) {
   const { cena, camera } = est, vivas = new Map<string, Viva>(), gG = new THREE.Group();
-  gG.position.set(ORIGEM[0] / 1000, ORIGEM[1] / 1000, ORIGEM[2] / 1000); gG.rotation.y = Math.PI / 2; cena.add(gG); cena.updateMatrixWorld(true);
+  gG.position.set(ORIGEM[0] / 1000, ORIGEM[1] / 1000, ORIGEM[2] / 1000); gG.rotation.set(0, Math.PI / 2, -ADMISSAO, 'YXZ'); cena.add(gG); cena.updateMatrixWorld(true);
   const V = ([x, y, z]: P3) => new THREE.Vector3(x / 1000, y / 1000, z / 1000);
+  /** Onde está, na cena, um ponto dado no referencial dos GLB. */
+  const mundo = (p: P3) => V(doGlb(p));
   const guardar = (nome: string, m: THREE.Mesh, mat: THREE.MeshStandardMaterial, onde: Viva['onde'], pai: THREE.Object3D, id = idDe(nome), chave = nome) => {
     m.material = mat; m.frustumCulled = false; m.castShadow = m.receiveShadow = !nome.startsWith('gas'); pai.add(m); const v: Viva = { nome, id, m, mat, op: 0, onde }; m.userData.viva = v; m.name = chave; vivas.set(chave, v); return v;
   };
@@ -56,9 +58,9 @@ export function cenaInjecao(est: Estudio) {
     guardar(nome, new THREE.Mesh(geo), me.mat, 'glb', pai);
   };
   /** O módulo da bomba tem o referencial dele: encaixado na sede, no fundo do tanque. */
-  const gModulo = new THREE.Group(); gModulo.position.copy(V(noModulo([0, 0, 0]))); gModulo.rotation.z = -INCLINA; gModulo.scale.setScalar(ESCALA_MODULO); gG.add(gModulo);
+  const gModulo = new THREE.Group(); gModulo.position.copy(V(noModulo([0, 0, 0]))); gModulo.rotation.z = -INCLINA_GLB; gModulo.scale.setScalar(ESCALA_MODULO); gG.add(gModulo);
   /** O tanque detalhado: X para a frente, Y para a esquerda, Z para cima, com a origem na boca. */
-  const gTanque = new THREE.Group(); gTanque.position.copy(V(ORIGEM_TANQUE)); gTanque.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(Math.cos(INCLINA), -Math.sin(INCLINA), 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(Math.sin(INCLINA), Math.cos(INCLINA), 0))); gG.add(gTanque);
+  const gTanque = new THREE.Group(); gTanque.position.copy(V(ORIGEM_TANQUE)); gTanque.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(Math.cos(INCLINA_GLB), -Math.sin(INCLINA_GLB), 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(Math.sin(INCLINA_GLB), Math.cos(INCLINA_GLB), 0))); gG.add(gTanque);
   const TANQUE: Viva[] = [];
   /** O que fica à vista por trás da parede some nela: transparente, a peça mostra só a camada da frente, com as bordas fechadas. */
   const deVidro = (nome: string, geo: THREE.BufferGeometry, cor: string, acab: 'escuro' | 'plastico' | 'aco', id: string, pai: THREE.Object3D, chave: string, onde: Viva['onde'] = 'glb') => {
@@ -82,7 +84,7 @@ export function cenaInjecao(est: Estudio) {
   for (const a of ['injetor', 'corpo', 'bomba', 'motor'] as const) carregar(`inj-${a}`, (o, geo) => { if (PARTES_INJ[o.name] && !FORA.has(o.name) && !DA_ANTERIOR.has(o.name)) peca(o.name, geo, NO_MODULO.has(o.name) ? gModulo : gG); });
   carregar('inj-tanque', (o, geo) => {
     if (o.name === 'gasolina') poeGas(geo);
-    else if (/^sensor_/.test(o.name)) { const { cor, acab } = aparencia(o.name); guardar(o.name, new THREE.Mesh(geo), material(cor, acab).mat, 'glb', gG); }
+    else if (/^sensor_|^mangueira_filtro/.test(o.name) || DO_FILTRO.test(o.name)) { const { cor, acab } = aparencia(o.name); guardar(o.name, new THREE.Mesh(geo), material(cor, acab).mat, 'glb', gG); }
     else peca(o.name, geo);
   });
   carregar('tanque-interno', (o, geo) => { TANQUE.push(deVidro('tanque', geo, COR_TANQUE[o.name] ?? '#5b6f8a', o.name === 'boca' ? 'aco' : 'escuro', idDe('tanque'), gTanque, `tanque_${o.name}`)); });
@@ -140,10 +142,10 @@ export function cenaInjecao(est: Estudio) {
   const ar = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.0012, 0.0032, 3, 8), new THREE.MeshBasicMaterial({ color: COR.ar, transparent: true }), AR_LONGO); ar.frustumCulled = false; ar.renderOrder = 6; gG.add(ar);
   const caminhoAr = (lado: number, abre: number): P3[] => {
     const y = Math.min(13.5, 8.5 + 7.5 * Math.cos((abre * Math.PI) / 180)) * lado;
-    return ([[-84, 0.55 * y], [-38, 0.7 * y], [-17, y], [17, y], [36, 0.7 * y], [72, 0.35 * y], [93, -2 + 0.25 * y], [108, -9 + 0.2 * y], [119, -21], [122, -36]] as [number, number][]).map(([x, h], i): P3 => (i ? noDuto([x, h, -3], 2) : [x, h, -3]))
-      .concat([[124 + 9 * lado, -45, -3], [136 + 10 * lado, -58, -3], [143 + 16 * lado, -61, -3]]);
+    return ([[-84, 0.55 * y], [-38, 0.7 * y], [-17, y], [17, y], [36, 0.7 * y], [52, 4 + 0.45 * y], [76, 6 + 0.35 * y], [93, 4 + 0.25 * y], [105, -2 + 0.15 * y], [112, -11], [115, -21]] as [number, number][]).map(([x, h], i): P3 => (i ? noDuto([x, h, -3], 2) : [x, h, -3]))
+      .concat([[116 + 9 * lado, -31, -3], [128 + 10 * lado, -44, -3], [135 + 16 * lado, -47, -3]]);
   };
-  const desvio: P3[] = [[-84, 4, -5], [-44, 4, -5], ...CAMINHOS.desvio, [52, 0, -4], [72, -1, -4], [88, -8, -4], [102, -21, -4], [114, -41, -4], [121, -60, -4], [128, -82, -3], [140, -94, -3]];
+  const desvio: P3[] = [[-84, 4, -5], [-44, 4, -5], ...CAMINHOS.desvio, [52, 4, -4], [64, 6, -4], [80, 6, -4], [94, 4, -4], [105, -2, -4], [112, -12, -4], [115, -22, -4], [120, -35, -3], [132, -47, -3]];
   /** Com a caixa do filtro à vista, o ar vem de longe: pelo duto da tampa, através do papel, até o corpo de borboleta. */
   const ANTES = [1, -1].map((lado) => [...DUTO_AR.map(([x, y, z]): P3 => [x, y + 5 * lado, z]), ...dentroDaCaixa(lado)]);
   const daqui = (pts: P3[], lado: number): P3[] => [...lisa(ANTES[lado]), ...pts.slice(1)];
@@ -151,7 +153,7 @@ export function cenaInjecao(est: Estudio) {
   function pintarAr(q: QuadroI, ver: boolean) {
     ar.visible = ver; if (!ver) return;
     const fechada = q.mov.borboleta < 10, passa = fechada ? 0 : Math.min(1, 0.35 + q.regime.enchimento * 0.75), entra = q.mov.admissao / VALVULAS.curso;
-    const ciclos = avancoDoAr(q.fase), topo = -41.5 - q.mov.pistao + 2;
+    const ciclos = avancoDoAr(q.fase), topo = CILINDRO.pistao - q.mov.pistao + 2;
     if (q.ar === 'continuo' && q.gira) correnteza += q.dt * (0.05 + 0.5 * (q.mov.borboleta / 80) ** 1.1);
     const off = q.ar === 'ciclo' ? ciclos * 0.9 : correnteza, longe = vivas.get('tampa') ? vivas.get('tampa')!.op > 0.1 : false, curtos = [caminhoAr(1, q.mov.borboleta), caminhoAr(-1, q.mov.borboleta)], caminhos = longe ? curtos.map(daqui) : curtos, medidas = caminhos.map(medir), voltas = longe ? [0, 1].map((l) => daqui(desvio, l)) : [desvio, desvio], dL = voltas.map(medir);
     const quantos = longe ? AR_LONGO : AR, encurta = longe ? medir(curtos[0])[curtos[0].length - 1] / medidas[0][medidas[0].length - 1] : 1, maior = longe ? 1.5 : 1; ar.count = quantos; ar.renderOrder = longe ? 3 : 6;   // antes das paredes de vidro da caixa
@@ -163,8 +165,8 @@ export function cenaInjecao(est: Estudio) {
       if (fechada && !peloDesvio && p && p[0] < -4 && !longe) p = n % 3 ? null : p;
       if (fechada && !peloDesvio && longe && p && p[0] > -8 && s > total * 0.7) p = null;
       const fechadaV = q.ar === 'ciclo' ? entra < 0.12 : false;
-      if (p && p[0] > 100 && p[1] < -18 && fechadaV) p = null;   // o ar para antes da cabeça da válvula fechada
-      if (p && p[1] < -37 && p[0] > 100 && (q.ar !== 'ciclo' || p[1] < topo)) p = null;
+      if (p && p[0] > 96 && p[1] < -20 && fechadaV) p = null;   // o ar para antes da cabeça da válvula fechada
+      if (p && p[1] < CILINDRO.teto && p[0] > 90 && (q.ar !== 'ciclo' || p[1] < topo)) p = null;
       if (!p || (!fechada && acaso(i, 9) > passa + 0.25)) { M.compose(ZERO, Q.identity(), ZERO); ar.setMatrixAt(i, M); continue; }
       const d = P.set(t[0] - p[0], t[1] - p[1], t[2] - p[2]); if (d.lengthSq() < 1e-6) d.set(1, 0, 0); Q.setFromUnitVectors(Yc, d.normalize()); const e = maior * Math.min(1, (longe ? 30 : 6) * Math.min(u, 1 - u) + 0.3);
       M.compose(P.set(p[0] / 1000, p[1] / 1000, p[2] / 1000), Q, ESC.set(e, e, e)); ar.setMatrixAt(i, M);
@@ -174,7 +176,7 @@ export function cenaInjecao(est: Estudio) {
 
   // ---------- A gasolina nas linhas: contas que correm, e a sobra que cai no tanque ----------
   const bola = (cor: number, r: number, n: number) => { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(r / 1000, 10, 8), new THREE.MeshBasicMaterial({ color: cor, transparent: true, depthTest: false }), n); im.frustumCulled = false; im.renderOrder = 8; gG.add(im); return im; };
-  const IDA: P3[] = [...[...CAMINHOS.tela, ...CAMINHOS.bomba, ...CAMINHOS.desce].map(noModulo), ...lisa(MANGUEIRA), ...CAMINHOS.injetor], idaL = medir(IDA), IDA_FIM = idaL[idaL.length - 1], contasIda = bola(0x7a4600, 1.9, 64);
+  const IDA: P3[] = [...[...CAMINHOS.tela, ...CAMINHOS.bomba, ...CAMINHOS.desce].map(noModulo), ...lisa(MANGUEIRA_FILTRO), ...lisa(PELO_FILTRO), ...lisa(MANGUEIRA), ...CAMINHOS.injetor], idaL = medir(IDA), IDA_FIM = idaL[idaL.length - 1], contasIda = bola(0x7a4600, 1.9, 64);
   const contorno = bola(COR.gas, 2.7, 26), contas = bola(0x7a4600, 1.2, 26);
   const VOLTA: P3[] = ([[26, 216, 0], ...CAMINHOS.regula.slice(1), ...CAMINHOS.volta, [80, 210, 0], [83, 192, 0]] as P3[]).map(noModulo);
   let andou = 0;
@@ -193,10 +195,10 @@ export function cenaInjecao(est: Estudio) {
 
   // ---------- Regulador ----------
   // ---------- Fios de sinal: dos sensores à central, e da central ao injetor ----------
-  const C: P3 = [-348, 116, -60];
+  const C: P3 = paraGlb([-60, 768, -369]);   // a central, no lugar dela na moto
   const SINAIS: P3[][] = [
     [[0, -34, 44], [-30, -30, 66], [-110, 40, 20], [-230, 90, -40], C], [[-14, 42, 30], [-70, 80, 10], [-220, 110, -40], C],
-    [[45, -21, 30], [20, -34, 46], [-60, -14, 52], [-200, 70, 0], C], [[182, -214, -24], [100, -196, -50], [-60, -90, -56], [-230, 40, -60], C], [[203, -10, 0], [196, 96, -24], [40, 128, -40], [-180, 142, -55], C],
+    [[37, -14.7, 32], [14, -32, 46], [-60, -14, 52], [-200, 70, 0], C], [[174, -167, -24], [92, -160, -50], [-60, -90, -56], [-230, 40, -60], C], [[195, 37, 0], [184, 118, -24], [60, 122, -40], [-120, 140, -55], C],
   ];
   const ORDEM: P3[] = [C, [-220, 80, -34], [-90, 70, -12], [-28, 68, -4], noInjetor(33, 21)];
   const mapaLuz = luz('176,86,232');
@@ -221,19 +223,19 @@ export function cenaInjecao(est: Estudio) {
   solto('manopla', cx(19, 112), '#59606c', 'plastico', gPunho); solto('ponta', cx(21, 8), '#aab1bb', 'aco', gPunho).m.position.x = 0.06;
   for (const [k, cor] of [[0, '#e0218a'], [1, '#e8ecf2'], [2, '#e8ecf2']] as const) { const g = new THREE.BoxGeometry(0.108, 0.007, 0.003).translate(0, 0, 0.0197); g.rotateX((-k * 2 * Math.PI) / 3 - 0.9); solto(`risco${k}`, g, cor, 'plastico', gPunho); }
   const caboMat = material('#7c8591', 'plastico'), cabo = new THREE.Mesh(new THREE.BufferGeometry(), caboMat.mat), vCabo = guardar('cabo', cabo, caboMat.mat, 'solta', cena, 'injecao.cabo_acelerador', 'punho_cabo');
-  const ANTES_POLIA: P3[] = ([[322, 862, -1086], [290, 836, -1088], [190, 822, -1040], [70, 790, -930], [-18, 726, -830], [-49, 684, -780]] as P3[]);
+  const ANTES_POLIA: P3[] = ([[322, 862, -1086], [290, 836, -1088], [190, 830, -1085], [60, 812, -1080], [-30, 797, -1075], [-70, 775, -1020], [-80, 745, -930], [-80, 730, -840], [-80, 690, -800]] as P3[]);
   let caboDe = NaN, caboPts: P3[] = [];
   function porCabo(graus: number) {
-    if (Math.abs(graus - caboDe) < 0.3) return; caboDe = graus; caboPts = [...ANTES_POLIA, ...caminhoCabo(graus).map(doGlb)];
+    if (Math.abs(graus - caboDe) < 0.3) return; caboDe = graus; caboPts = [...ANTES_POLIA, ...[...CAPA_CABO.slice().reverse(), ...caminhoCabo(graus)].map(doGlb)];
     cabo.geometry.dispose(); cabo.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(caboPts.map(V)), 160, 0.0028, 8);
   }
 
   // ---------- Faísca na queima, e a bobina que liga ----------
-  const faisca = clarao('#ffb020', 0.02); faisca.position.copy(V([143, -75, -2])); gG.add(faisca);
+  const faisca = clarao('#ffb020', 0.02); faisca.position.copy(V([135, -28, -2])); gG.add(faisca);
 
   // ---------- Luz e sombra: a sombra se ajusta ao que se olha, e um apoio escuro, embaixo, dá o chão nos cortes ----------
   const sol = cena.children.find((o): o is THREE.DirectionalLight => o instanceof THREE.DirectionalLight && o.castShadow)!; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 4; sol.shadow.bias = -0.0003; sol.intensity = 2.5;
-  const ALVO: Partial<Record<VerI, [P3, number]>> = { tubo: [[40, 0, 0], 0.11], injetor: [noInjetor(18, 6), 0.045], bomba: [[75, 190, 0], 0.26], ciclo: [[74, -80, 0], 0.18], corpo: [[0, 10, 0], 0.1] };
+  const ALVO: Partial<Record<VerI, [P3, number]>> = { tubo: [[40, 0, 0], 0.11], injetor: [noInjetor(18, 6), 0.045], bomba: [[75, 190, 0], 0.26], ciclo: [[70, -50, 0], 0.18], corpo: [[0, 10, 0], 0.1] };
   let solEm = '';
   function porSol(o: VerI) {
     if (o === solEm) return; solEm = o; const [c, r] = ALVO[o] ?? [[0, 40, 0] as P3, 0.4]; sol.target.position.copy(mundo(c)); sol.position.copy(sol.target.position).add(new THREE.Vector3(0.42, 0.55, 0.36)); sol.target.updateMatrixWorld();
@@ -241,8 +243,8 @@ export function cenaInjecao(est: Estudio) {
   }
   const tela = document.createElement('canvas'); tela.width = tela.height = 128; const cx2 = tela.getContext('2d')!, grad = cx2.createRadialGradient(64, 64, 0, 64, 64, 64); grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(0.55, 'rgba(0,0,0,.55)'); grad.addColorStop(1, 'rgba(0,0,0,0)'); cx2.fillStyle = grad; cx2.fillRect(0, 0, 128, 128);
   const mapaSombra = new THREE.CanvasTexture(tela);
-  const apoios = ([['tubo', [88, -122, -4], 230, 90], ['ciclo', [80, -214, -4], 180, 90]] as [VerI, P3, number, number][]).map(([ver, em, l, f]) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(l / 1000, f / 1000), new THREE.MeshBasicMaterial({ map: mapaSombra, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.copy(V(em)); m.renderOrder = 1; gG.add(m); return { ver, m };
+  const apoios = ([['tubo', [60, -112, -4], 230, 90], ['ciclo', [72, -200, -4], 180, 90]] as [VerI, P3, number, number][]).map(([ver, em, l, f]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(l / 1000, f / 1000), new THREE.MeshBasicMaterial({ map: mapaSombra, transparent: true, depthWrite: false })); const pai = new THREE.Group(); pai.rotation.y = Math.PI / 2; pai.position.copy(mundo(em)); pai.add(m); m.rotation.x = -Math.PI / 2; m.renderOrder = 1; cena.add(pai); return { ver, m };   // no chão da cena, e não no da admissão
   });
 
   // ---------- Quanto de cada peça se vê ----------
@@ -251,27 +253,30 @@ export function cenaInjecao(est: Estudio) {
   const quantoSepara = (nome: string) => { const f = q.foco, c = f === 'bomba' || f === 'injetor' ? COMECO[f] : 0; return c && ex > 0 && PARTES_INJ[nome]?.arquivo === f ? c + (1 - c) * ex : ex; };
   const mexido = () => Object.keys(q.mover).length > 0;
   const AR_IDS = new Set([...FICHAS_CAIXA, 'injecao.corpo_borboleta', 'injecao.borboleta', 'injecao.coletor', 'injecao.motor_passo', 'motor.cilindro', 'motor.pistao']);
-  const GAS_IDS = new Set(['injecao.bomba', 'injecao.tela_bomba', 'injecao.mangueira_combustivel', 'injecao.injetor', 'injecao.boia', 'u41.1']);
+  const GAS_IDS = new Set(['injecao.bomba', 'injecao.tela_bomba', 'injecao.mangueira_combustivel', 'injecao.filtro_gasolina', 'injecao.injetor', 'injecao.boia', 'u41.1']);
   const EVAP_IDS = new Set(['injecao.canister', 'injecao.valvula_purga', 'u41.1', 'injecao.corpo_borboleta']);
   const SENSORES = /^(tps|tmap|sensor_temperatura|sensor_virabrequim|sonda|rotor|ecu)$/;
   function opacidade(v: Viva): number {
-    const { nome, id, onde } = v, o = q.olhar, p = PARTES_INJ[nome], arq = p?.arquivo ?? (/^sensor_(base|braco)$/.test(nome) ? 'bomba' : undefined), separado = ex > 0.004 || q.abre > 0, gas = !!p?.gas, doPunho = v.m.parent === gPunho || /^(guidao|caixa|cabo)$/.test(nome), motorSimples = arq === 'motor' && !/^(sonda|sensor|rotor)/.test(nome);
+    const { nome, id, onde } = v, o = q.olhar, p = PARTES_INJ[nome], arq = p?.arquivo ?? (/^sensor_(base|braco)$|^mangueira_filtro$/.test(nome) || DO_FILTRO.test(nome) ? 'bomba' : undefined), separado = ex > 0.004 || q.abre > 0, gas = !!p?.gas, doPunho = v.m.parent === gPunho || /^(guidao|caixa|cabo)$/.test(nome), motorSimples = arq === 'motor' && !/^(sonda|sensor|rotor)/.test(nome);
     const daCaixa = PARTES_CAIXA[nome];
+    // O corpo do filtro é de plástico claro, que deixa ver o papel; a gasolina de dentro dele só aparece com tudo no lugar.
+    if (nome === 'gas_filtro') return !separado && !mexido() && q.lista !== 'desmonta' && ['tudo', 'gasolina', 'bomba'].includes(o) ? 0.24 : 0;
+    if (nome === 'filtro_corpo' && (separado ? q.foco === 'tudo' || q.foco === 'bomba' : mexido() || q.lista === 'desmonta' || ['tudo', 'gasolina', 'bomba'].includes(o))) return 0.34;
     if (separado && daCaixa) return +(q.foco === 'tudo' || q.foco === 'caixa'); if (separado && q.foco === 'caixa') return 0;
     if (separado) return onde !== 'glb' || gas ? 0 : q.foco === 'injetor' ? +(arq === 'injetor') : q.foco === 'bomba' ? +(arq === 'bomba' && nome !== 'tanque' && !/^sensor_/.test(nome)) : 1;
     if (daCaixa) { const sai = q.mover['injecao.caixa_filtro_ar']; if (mexido() || q.lista === 'desmonta') return sai ? 1 : daCaixa.vidro ? 0.2 : 0.35; return o === 'tudo' || o === 'ar' ? (!daCaixa.vidro ? (o === 'ar' ? 1 : 0.8) : nome === 'tubo_ligacao' ? 0.35 : 0.16) : 0; }
     if (mexido() || q.lista === 'desmonta') return onde === 'vira' || gas || doPunho && nome !== 'cabo' ? 0 : nome === 'tanque' ? 0.25 : motorSimples ? 0.3 : 1;
     if (kCorte > 0.3 && /^tanque_(suportes|reforcos_lado)$/.test(v.m.name)) return 0;   // por dentro, no corte, só apareceriam as pontas soldadas deles
     switch (o) {
-      case 'tudo': return doPunho ? 1 : nome === 'tanque' ? 0.2 : nome === 'cabecote' || nome === 'cilindro' ? 0.4 : nome === 'mangueira' ? 0.55 : onde === 'vira' ? 0 : 1;
+      case 'tudo': return doPunho ? 1 : nome === 'tanque' ? 0.2 : nome === 'cabecote' || nome === 'cilindro' ? 0.4 : /^mangueira/.test(nome) ? 0.55 : onde === 'vira' ? 0 : 1;
       case 'ar': return AR_IDS.has(id) && onde !== 'vira' ? (nome === 'cabecote' || nome === 'cilindro' || nome === 'corpo_borboleta' || onde === 'solta' ? 0.35 : 1) : 0.06 * +(onde === 'glb');
-      case 'gasolina': return GAS_IDS.has(id) ? (nome === 'tanque' ? 0.2 : nome === 'mangueira' ? 0.4 : 1) : 0.06 * +(onde === 'glb' && !gas);
+      case 'gasolina': return GAS_IDS.has(id) ? (nome === 'tanque' ? 0.2 : /^mangueira/.test(nome) ? 0.4 : 1) : 0.06 * +(onde === 'glb' && !gas);
       case 'evap': return EVAP_IDS.has(id) && !doPunho && !gas ? (nome === 'tanque' ? 0.4 : 1) : 0;
       case 'comando': return SENSORES.test(nome) || nome === 'ecu' ? 1 : arq === 'injetor' ? 1 : arq === 'bomba' || doPunho || onde === 'solta' ? 0 : motorSimples || onde === 'vira' ? (/valvula/.test(nome) ? 0.6 : 0.26) : /luva|abracadeira/.test(nome) ? 0.2 : nome === 'corpo_borboleta' ? 0.5 : 1;
-      case 'corpo': return arq === 'injetor' ? +(nome !== 'presilha') : nome === 'mangueira' || nome === 'gas_mangueira' || nome === 'engate' ? 1 : doPunho ? 1 : arq === 'corpo' ? (nome === 'corpo_borboleta' ? 0.75 : /luva|abracadeira/.test(nome) ? 0.12 : /passo/.test(nome) ? 0.35 : /tmap|tps/.test(nome) ? 0.3 : 1) : 0;
+      case 'corpo': return arq === 'injetor' ? +(nome !== 'presilha') : /^(mangueira|gas_mangueira|engate|filtro_)/.test(nome) ? 1 : doPunho ? 1 : arq === 'corpo' ? (nome === 'corpo_borboleta' ? 0.75 : /luva|abracadeira/.test(nome) ? 0.12 : /passo/.test(nome) ? 0.35 : /tmap|tps/.test(nome) ? 0.3 : 1) : 0;
       case 'tubo': return arq === 'injetor' ? 1 : motorSimples ? +!/tubo_escape/.test(nome) : arq === 'corpo' ? +/^(corpo_borboleta|disco|eixo|luva|abracadeira|motor_passo|pino_passo|porca_eixo)/.test(nome) : 0;
       case 'injetor': return +(arq === 'injetor' && nome !== 'presilha');
-      case 'bomba': return arq === 'bomba' ? (nome === 'mangueira' ? 0.45 : 1) : arq === 'injetor' ? 1 : 0;
+      case 'bomba': return arq === 'bomba' ? (/^mangueira/.test(nome) ? 0.45 : 1) : arq === 'injetor' ? 1 : 0;
       case 'ciclo': return arq === 'injetor' ? 1 : onde === 'vira' || motorSimples || nome === 'rotor' || nome === 'sensor_virabrequim' ? 1 : arq === 'corpo' ? +/^(corpo_borboleta|disco|eixo|luva|abracadeira|porca_eixo)/.test(nome) : 0;
     }
   }
@@ -347,7 +352,7 @@ export function cenaInjecao(est: Estudio) {
     // O ar entra: uma seta na boca do corpo.
     seta(F.ar, s && (o === 'tubo' || o === 'corpo') && livreOu(o), dt, quente, o === 'tubo' ? [[-64, -14, 2], [-38, -10, 2]] : [[-86, 0, 0], [-46, 0, 0]], COR.ar, o === 'tubo' ? 1.4 : 1.2 + 2.4 * (q.mov.borboleta / 80), 0x0a2c55);
     const sobe = Math.sin(a) < -0.25 ? 1 : Math.sin(a) > 0.25 ? -1 : 0;
-    seta(F.pistao, s && o === 'ciclo' && livre && q.gira && sobe !== 0, dt, quente, sobe > 0 ? [[192, -122, 0], [192, -86, 0]] : [[192, -86, 0], [192, -122, 0]], COR.sentido, 1.6);
+    seta(F.pistao, s && o === 'ciclo' && livre && q.gira && sobe !== 0, dt, quente, sobe > 0 ? [[184, -75, 0], [184, -39, 0]] : [[184, -39, 0], [184, -75, 0]], COR.sentido, 1.6);
   }
   const livreOu = (o: VerI) => o !== 'tubo' || kCorte > 0.95;
 
@@ -369,14 +374,12 @@ export function cenaInjecao(est: Estudio) {
       let em = n.em;
       if (!n.p.startsWith('@')) {
         const v = vivas.get(n.p === 'tanque' ? 'tanque_casco_cima' : n.p); if (!v || v.op < 0.1) continue; const k = ex > 0 ? separar(n.p, quantoSepara(n.p)) : [0, 0, 0]; em = [em[0] + k[0], em[1] + k[1] - (n.p === 'pistao' ? q.mov.pistao : 0), em[2] + k[2]]; if (NO_MODULO.has(n.p)) em = noModulo(em);
-        const md = q.mover[v.id] ?? (PARTES_CAIXA[n.p] ? q.mover['injecao.caixa_filtro_ar'] : undefined); if (md) { const g = [-md[2], md[1], md[0]]; em = [em[0] + g[0], em[1] + g[1], em[2] + g[2]]; }
+        const md = q.mover[v.id] ?? (PARTES_CAIXA[n.p] ? q.mover['injecao.caixa_filtro_ar'] : undefined); if (md) { const g = aoGlb([-md[2], md[1], md[0]]); em = [em[0] + g[0], em[1] + g[1], em[2] + g[2]]; }
       } else if (ex > 0.004 || (SEM_GLB.has(n.p) && ![...vivas.values()].some((v) => v.id === SOLTOS[n.p] && v.op > 0.1))) continue;
       out.push(...projeta(d, gG.localToWorld(V(em))));
     }
     return out;
   }
-  /** Onde está, na cena, um ponto dado no referencial dos GLB. */
-  const mundo = (p: P3) => V(doGlb(p));
   /** Antes de desenhar a lente do injetor, e depois: as contas da mangueira e o apoio de sombra ficam de fora. */
   const antesDaLente: boolean[] = [], some = () => [contasIda, ...apoios.map((a) => a.m)];
   const naLente = (sim: boolean) => some().forEach((m, i) => { if (sim) { antesDaLente[i] = m.visible; m.visible = false; } else m.visible = antesDaLente[i]; });

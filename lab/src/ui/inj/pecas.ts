@@ -2,6 +2,7 @@
 import { PARTES_INJ, ROTOR, type P3 } from '../../pecas/inj-viva';
 import { PARTES_CAIXA } from '../../pecas/inj-caixa';
 import { refInjecao } from '../../pecas/injecao';
+import { aoGlb, daGlb } from '../../pecas/inj-tanque';
 import { valor } from '../../parametros';
 import type { Acabamento } from '../estudio';
 
@@ -12,14 +13,14 @@ export const HEX = (c: number) => `#${c.toString(16).padStart(6, '0')}`;
 
 /** A origem dos GLB (o eixo da borboleta) na cena (mm): X para a direita da moto, Y para cima, Z para trás. */
 export const ORIGEM: P3 = (() => { const [x, y, z] = refInjecao().corpo.map((v) => v * 1000); return [-y, z, -x]; })();
-/** Do referencial dos GLB (X para a frente, Y para cima, Z para a direita) para a cena: ponto e direção, em mm. */
-export const doGlb = ([x, y, z]: P3): P3 => [ORIGEM[0] + z, ORIGEM[1] + y, ORIGEM[2] - x];
-export const dirGlb = ([x, y, z]: P3): P3 => [z, y, -x];
-export const paraGlb = ([x, y, z]: P3): P3 => [ORIGEM[2] - z, y - ORIGEM[1], x - ORIGEM[0]];
+/** Do referencial dos GLB (X para a frente, Y para cima, Z para a direita) para a cena: ponto e direção, em mm. O referencial deles é o da admissão, que pende a frente para baixo (P101). */
+export const doGlb = (p: P3): P3 => { const [x, y, z] = daGlb(p); return [ORIGEM[0] + z, ORIGEM[1] + y, ORIGEM[2] - x]; };
+export const dirGlb = (p: P3): P3 => { const [x, y, z] = daGlb(p); return [z, y, -x]; };
+export const paraGlb = ([x, y, z]: P3): P3 => aoGlb([ORIGEM[2] - z, y - ORIGEM[1], x - ORIGEM[0]]);
 
 // ---------- O virabrequim por baixo do pistão (formas simples, desenhadas aqui) ----------
 /** O pino do pistão, com ele no alto (mm, GLB). */
-export const PINO: P3 = [143, -89, 0];
+export const PINO: P3 = [135, -42, 0];
 export const MANIVELA = (valor('motor.curso') * 1000) / 2, BIELA = valor('motor.biela') * 1000;
 export const EIXO_VIRA: P3 = [PINO[0], PINO[1] - MANIVELA - BIELA, 0];
 /** O rotor e o sensor de rotação vão para a ponta do virabrequim, do lado esquerdo (na versão anterior ficavam fora do lugar, para caber). */
@@ -41,7 +42,8 @@ export function idDe(nome: string): string {
   if (/passo/.test(nome)) return 'injecao.motor_passo';
   if (nome === 'bomba_tela' || nome === 'gas_succao') return 'injecao.tela_bomba';
   if (nome === 'boia' || /^sensor_(base|braco)$/.test(nome)) return 'injecao.boia';
-  if (nome === 'mangueira' || nome === 'engate' || nome === 'gas_mangueira') return 'injecao.mangueira_combustivel';
+  if (nome === 'mangueira' || nome === 'engate' || nome === 'gas_mangueira' || nome === 'mangueira_filtro' || nome === 'engates_filtro') return 'injecao.mangueira_combustivel';
+  if (/^filtro_|^gas_filtro/.test(nome)) return 'injecao.filtro_gasolina';
   if (nome === 'tanque') return 'u41.1';
   if (/^bomba|^regulador|^fio_|^placa_bomba|^parafusos_bomba|^gas_bomba|^gas_coluna/.test(nome)) return 'injecao.bomba';
   if (nome === 'sensor_temperatura') return 'arref.sensor_temperatura';
@@ -56,7 +58,8 @@ export function aparencia(nome: string): { cor: string; acab: Acabamento; risco:
   const x = (cor: string, acab: Acabamento, risco: 1 | -1 = 1) => ({ cor, acab, risco }) as const, p = PARTES_INJ[nome], da = PARTES_CAIXA[nome];
   if (da) return x(da.cor, da.acab);
   if (nome === 'sensor_base') return x('#aab1bb', 'aco'); if (nome === 'sensor_braco') return x('#8a5a3c', 'plastico'); if (nome === 'gasolina') return x(HEX(COR.solta), 'plastico');
-  if (p.borracha) return x('#2b2f36', 'plastico');
+  if (nome === 'filtro_corpo') return x('#e9e6da', 'plastico'); if (nome === 'filtro_papel') return x('#c9a36a', 'plastico'); if (nome === 'engates_filtro') return x('#8a3b2a', 'plastico'); if (nome === 'gas_filtro') return x('#f2a200', 'plastico');
+  if (nome === 'mangueira_filtro' || p.borracha) return x('#2b2f36', 'plastico');
   if (/mola/.test(nome)) return x(HEX(COR.forca), 'escuro');
   if (/^parafuso|^porca|^presilha|^abracadeira/.test(nome)) return x('#b4bbc5', 'aco');
   switch (nome) {

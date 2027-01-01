@@ -272,7 +272,7 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
   const saidaMestre: V3 = soma(M, [0, lado * 0.0, -0.025]), doMestre = ponta(r.abs, 'mestreD'), aPinca = ponta(r.abs, 'pincaD');
   g.push({
     id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: soma(comY(H, -0.05), [-0.06, 0, -0.08]),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), [1.005, -0.103, 0.805], [0.993, -0.104, 0.787], ...doMestre.caminho.reverse()] }, doMestre.olhal],
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), [1.01, -0.104, 0.812], [0.997, -0.104, 0.789], ...doMestre.caminho.reverse()] }, doMestre.olhal],
   });
   const fimBanjo: V3 = soma(banjo, esc(t, -0.0045));
   g.push({

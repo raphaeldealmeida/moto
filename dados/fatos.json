@@ -1761,7 +1761,7 @@
     {
       "id": "abs.x",
       "nome": "Posição da unidade ABS à frente do contato traseiro",
-      "valor": 0.94,
+      "valor": 0.96,
       "unidade": "m",
       "faixa": [
         0.88,
@@ -1775,7 +1775,7 @@
         "local": "p. 126, figuras 3 e 4 (ABS hose routine SOP; versão anterior, painel de antes do TFT): os dois desenhos, lidos pela unidade, pelo garfo e pela viga do quadro, dão uns 0,94 m (0,90 a 0,97). Na p. 37, com o tanque fora, a unidade fica atrás da coluna de direção, acima do radiador e à frente da boca do duto de ar; a mesma ordem aparece numa moto de verdade (youtube.com/watch?v=FiQcm-Ry5bM)"
       },
       "variante": "FI USD (Anexo C)",
-      "nota": "Era 0,89 m até a P99 (01/01/2027), porque o radiador do 3D, com o topo pendendo para trás, ocupava o lugar do suporte."
+      "nota": "Era 0,89 m até a P99 (01/01/2027), porque o radiador do 3D, com o topo pendendo para trás, ocupava o lugar do suporte. A P101 passou de 0,94 para 0,96 m, dentro da faixa lida nas figuras, para o duto de ar inclinado caber com o comprimento da foto."
     },
     {
       "id": "abs.altura",
@@ -5094,9 +5094,28 @@
       "nota": "Era 0,72 m, suposto, antes de existir o tanque detalhado (P98). A faixa soma o erro de escala do tanque (uns 4 %) e o do lugar dele. Só desenha."
     },
     {
+      "id": "injecao.admissao_inclinacao",
+      "nome": "Inclinação da admissão (caixa de ar, corpo de borboleta e injetor), a frente para baixo",
+      "valor": 0.453786,
+      "unidade": "rad",
+      "faixa": [
+        0.4537,
+        0.5934
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "versão anterior, painel de antes do TFT: p. 39 (boca do corpo de borboleta vista de cima, elipse de 93 × 192 pixels: 29°), p. 37 e 47 (o duto corre quase na horizontal, e nas fotos da tampa ele sobe 27° em relação a ela) e p. 45 (moto de lado, com a escala dos eixos das rodas: fundo da caixa 33°, parede de trás da tampa 32 a 34°)"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "Medido: uns 30°, de 26 a 34°. O desenho usa 26°, a ponta de baixo da faixa: com mais do que isso, a boca do corpo de borboleta não encontra a do cabeçote, porque o motor do 3D está uns 36 mm alto e com o cilindro uns 11° mais inclinado do que nessa figura. Só desenha (P101); não entra em conta nenhuma."
+    },
+    {
       "id": "injecao.caixa_filtro_x",
       "nome": "Caixa do filtro de ar: posição do centro à frente do eixo traseiro",
-      "valor": 0.58,
+      "valor": 0.573,
       "unidade": "m",
       "faixa": [
         0.48,
@@ -5110,7 +5129,7 @@
         "local": "cap. 5, \"Ubicación de las Partes\" (p. 46 impressa): vista de cima com o injetor, o TPS e o TMAP entre o tanque e o banco. O lugar é o que encosta o tubo de ligação na boca do corpo de borboleta, com a profundidade da caixa tirada do elemento (injecao.elemento_filtro_comprimento)"
       },
       "variante": "Pulsar 200 NS FI ABS",
-      "nota": "Só desenha (P10.5). Na P97 a caixa detalhada, encaixada no corpo de borboleta, caiu a 5 mm do valor de antes (0,575)."
+      "nota": "Só desenha (P10.5). Na P97 a caixa detalhada, encaixada no corpo de borboleta, caiu a 5 mm do valor de antes (0,575). Na P101 ela pende para a frente com a admissão, e o centro passou de 0,58 para 0,573."
     },
     {
       "id": "injecao.elemento_filtro_comprimento",

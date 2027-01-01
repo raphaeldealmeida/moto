@@ -38,14 +38,25 @@ RELATORIO = os.path.expanduser("~/tmp/in-{}.json")
 V = lambda *p: Vector(p)
 
 
+def virado(o):
+    """`virar`, devolvendo a peça."""
+    virar(o); return o
+
+
 def quadro(o, z, x):
     """Matriz que leva o Z local para `z` e o X local para `x` (perpendiculares), com origem em `o`."""
     z, x = Vector(z).normalized(), Vector(x).normalized(); y = z.cross(x)
     return Matrix(((x[0], y[0], z[0], o[0]), (x[1], y[1], z[1], o[1]), (x[2], y[2], z[2], o[2]), (0, 0, 0, 1)))
 
 
+LB = quadro((50.35, 4.3, 0), (0.99462, 0.1036, 0), (-0.1036, 0.99462, 0))                # boca da admissão no cabeçote detalhado: Z local para dentro dele (valv_ug2.py, com a admissão a 26 graus)
+
+
 def em(M, ob):
     ob.data.transform(M); return ob
+
+
+TORCE = Matrix.Rotation(0.021, 4, "Z")                         # gira um corpo redondo em volta dele mesmo: sem vértices no mesmo plano dos do duto, a booleana não falha
 
 
 def torno(perfil, n=56):
@@ -66,6 +77,12 @@ def suave(pts, n=10):
         for i in range(n):
             t = i / n; out.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t ** 3) for p, q, r, s in zip(a, b, c, d)))
     return out + [tuple(pts[-1])]
+
+
+def sanfona(pts, n=72):
+    """Tubo maciço por [(x, y, raio), ...], com todas as seções em pé (no plano YZ): serve para desviar pouco em pouco comprimento, sem uma seção entrar na outra."""
+    vs = [(x, y + r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n)) for x, y, r in pts for k in range(n)]; fs = [list(range(n)), list(range(len(vs) - n, len(vs)))]
+    return virado(malha(vs, fs + [[i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k] for i in range(len(pts) - 1) for k in range(n)]))
 
 
 def duto(pts, n=40, passos=8, da=0):
@@ -205,7 +222,7 @@ def corpo():
     pronta(tubo([(13.5, 2.5, -42.6), (11.6, 1, -42)] + P[1:] + [(12.5, -1.5, -23.6)], 0.5, 6), "mola_borboleta")
     pronta(mais(em(quadro((-14.2, -17, -30), (-1, 0, 0), (0, 1, 0)), parafuso(1.9, 16, 3.4))), "parafuso_batente")
     sup = caixa(27.45, 29.45, 9, 24, -55, -16.6); menos(sup, cx(2.6, 20, 40, (15.9, -49.5)), cx(2.2, 20, 40, (15, -20.5)), caixa(20, 40, 21, 30, -60, -40)); pronta(sup, "suporte_cabo", 0.4)
-    capa = menos(tubo(suave([(27, 15.9, -49.5), (40, 15.9, -49.5), (62, 19, -50), (84, 32, -52), (100, 52, -54)]), 2.5, 20), tubo(suave([(20, 15.9, -49.5), (40, 15.9, -49.5), (62, 19, -50), (84, 32, -52), (100, 52, -54), (103, 57, -54.5)]), 1.0, 16))
+    capa = menos(tubo(suave([(27, 15.9, -49.5), (38, 15.9, -49.5), (50, 19, -55), (57, 28, -65), (58, 42, -72), (54, 60, -76)]), 2.5, 20), tubo(suave([(20, 15.9, -49.5), (38, 15.9, -49.5), (50, 19, -55), (57, 28, -65), (58, 42, -72), (54, 60, -76), (52, 66, -77)]), 1.0, 16))
     mais(capa, menos(cx(4.2, 30, 36, (15.9, -49.5), 6), cx(2.3, 29, 37, (15.9, -49.5)))); pronta(capa, "capa_cabo")
 
     # Motor de passo da marcha lenta
@@ -229,29 +246,32 @@ def corpo():
     pronta(em(TMAP, m), "tmap", 0.25); pronta(em(TMAP, anel_o(2.95, 0.6, -10.3, 40, 10)), "anel_tmap")
     pronta(em(TMAP @ Matrix.Translation((0, 14, 4.03)), parafuso(1.9, 12)), "parafuso_tmap")
 
-    # Luva de borracha e abraçadeiras
+    # Luva de borracha e abraçadeiras. A ponta da frente veste a boca do cabeçote detalhado, que fica 4,3 mm acima do eixo e 6 graus torta em relação a ele: a borracha vence a diferença (P101)
     L = quadro((0, 0, 0), (1, 0, 0), (0, 1, 0))
-    pronta(em(L, torno([(19.56, 31), (24, 31), (24.2, 33), (23.3, 33.4), (23.3, 41.6), (24.2, 42), (23.2, 47), (22.2, 50), (23.2, 54), (24.2, 58), (23.3, 58.4), (23.3, 67.6), (24.2, 68), (24, 71), (19.56, 71), (19.56, 58.3), (16.6, 58), (16.6, 44.6), (19.56, 44.2)], 96)), "luva")
-    for i, x in enumerate((37.5, 63)):
-        a = mais(em(L, torno([(23.35, x - 3.6), (24.3, x - 3.6), (24.3, x + 3.6), (23.35, x + 3.6)], 96)), caixa(x - 3.4, x + 3.4, -28.5, -24, -5, 5), cil(1.8, -11, 9, (x, -26.6), n=20), cil(3.3, 9, 12.5, (x, -26.6), n=6))
-        menos(a, cx(23.34, 20, 90, n=96), caixa(x - 9, x + 9, -40, -24.4, -0.8, 0.8)); pronta(a, f"abracadeira_{i + 1}", 0.2)
+    lu = em(L, torno([(0, 31), (24, 31), (24.2, 33), (23.3, 33.4), (23.3, 41.6), (24.2, 42), (23.2, 45), (0, 45)], 96))
+    mais(lu, em(Matrix.Rotation(0.013, 4, "X"), sanfona([(43, 0, 23.15), (45, 0.25, 22.9), (47, 1.75, 22.6), (49, 3.6, 22.8), (51.5, 4.42, 23.1)])), em(LB @ TORCE, torno([(0, 0), (23.2, 0), (24.2, 2.2), (23.3, 2.6), (23.3, 10), (24.2, 10.4), (24, 12.3), (0, 12.3)], 96)))
+    menos(lu, em(L, cil(19.56, 20, 44.2, n=96)), em(Matrix.Rotation(0.017, 4, "X"), sanfona([(43, 0, 16.6), (44.5, 0.1, 16.6), (46.5, 1.4, 16.6), (48.5, 3.2, 16.6), (50, 4.2, 16.6), (51.5, 4.42, 16.6)])), em(LB @ TORCE, cil(19.56, 0.1, 30, n=96))); pronta(lu, "luva")
+    for i, Q in enumerate((L @ Matrix.Translation((0, 0, 37.5)), LB @ Matrix.Translation((0, 0, 6.3)))):        # Z local ao longo do tubo, X local para cima
+        a = mais(em(Q, torno([(23.35, -3.6), (24.3, -3.6), (24.3, 3.6), (23.35, 3.6)], 96)), em(Q, caixa(-28.5, -24, -5, 5, -3.4, 3.4)), em(Q, cil(1.8, -11, 9, (0, -26.6), "y", 20)), em(Q, cil(3.3, 9, 12.5, (0, -26.6), "y", 6)))
+        menos(a, em(Q, cil(23.34, -20, 20, n=96)), em(Q, caixa(-40, -24.4, -0.8, 0.8, -9, 9))); pronta(a, f"abracadeira_{i + 1}", 0.2)
     exportar(f"{SAIDA}/inj-corpo.glb", RELATORIO.format("corpo"), ["escala: furo de 33 mm", "desvio de ar por dentro", "posição exata dos sensores"])
 
 
 # ---------- Cabeçote, cilindro, sensores e central: formas simples ----------
-# P99: desceu 34 mm, para mais perto do cabeçote detalhado da moto (face de baixo dele: 138 mm abaixo do eixo da borboleta); no lugar de antes ele ficava onde passa o duto de ar. Por isso a admissão desce.
-XA, XE, XC, YF = 124, 162, 143, -74                               # válvulas, cilindro e face do cabeçote
-ADM = [(57.9, 0, 16.5), (72, -1, 16.3), (88, -8, 15), (102, -21, 13.4), (114, -41, 11.8), (122.4, -62, 11), (124, -76, 11)]
-ESC = [(162, -76, 9.4), (162.4, -65, 9.4), (169, -52, 9.6), (180, -46.5, 10), (185, -46, 10)]
+# P101: no lugar do cabeçote detalhado, visto do corpo de borboleta já inclinado: a boca da admissão é a dele, a face de baixo fica a menos de 15 mm da dele, e sobra só a inclinação do cilindro
+# (aqui em pé, lá 6 graus para trás neste referencial). Antes estava 47 mm mais baixo.
+XA, XE, XC, YF = 116, 154, 135, -27                               # válvulas, cilindro e face do cabeçote
+ADM = [(50.35, 4.3, 16.5), (64, 5.7, 16.3), (80, 6.5, 15.2), (94, 4.5, 13.8), (105, -2, 12.4), (111.5, -12, 11.3), (115, -23, 11), (116, -29.5, 11)]
+ESC = [(154, -29, 9.4), (154.4, -18, 9.4), (161, -5, 9.6), (172, 0.5, 10), (177, 1, 10)]
 DE_PE = lambda x, y=0: quadro((x, y, 0), (0, 1, 0), (0, 0, 1))      # Z local para cima
 
-# P102: o sensor de temperatura entra pela face de trás, ao lado direito da boca da admissão (prancha 2 da UG2, item 7; manual de serviço, p. 4-18 e 5-22): 21 mm abaixo e 30 mm
+# P102: o sensor de temperatura entra pela face de trás, ao lado direito da boca da admissão (prancha 2 da UG2, item 7; manual de serviço, p. 4-18 e 5-22): 21 mm abaixo e 32 mm
 # à direita do eixo dela (suposto; mais perto, ele bateria na abraçadeira da luva). As mesmas duas medidas estão em lab/src/pecas/arrefecimento.ts (DA_BOCA). Z local para fora, X local para cima.
-SENSOR = quadro((78, -21, 30), (-1, 0, 0), (0, 1, 0))
+SENSOR = quadro((70, -14.7, 32), (-1, 0, 0), (0, 1, 0))
 
 
 def valvula(r):
-    return torno([(0, -74.2), (r, -74.2), (r, -73.4), (r - 1.6, -71.8), (4.6, -67.5), (2.24, -60), (2.24, 16), (0, 16)], 64)
+    return torno([(0, YF - .2), (r, YF - .2), (r, YF + .6), (r - 1.6, YF + 2.2), (4.6, YF + 6.5), (2.24, YF + 14), (2.24, YF + 90), (0, YF + 90)], 64)
 
 
 def virar(o):
@@ -261,18 +281,18 @@ def virar(o):
 
 
 def motor():
-    g = duto([(58.02, 0, 19.35), (68, 0, 19.35), (78, -0.3, 19.3), (89, -7.4, 18.6), (102, -21, 17), (110, -33, 16)]); virar(g)
-    c = mais(prisma(ret(106, 75.8, 6, (131, -36)), -32, 32), g, em(SENSOR, cil(12, -20, 0))); fundido(c, 0.9, 4, 3600)
-    menos(c, caixa(40, 200, -60, YF, -60, 60), caixa(30, 58.05, -40, 40, -40, 40), duto(ADM), duto(ESC))
+    g = duto([(50.4, 4.3, 19.35), (60, 5.3, 19.35), (70, 6.3, 19.3), (84, 6.5, 18), (98, 3, 17)]); virar(g)
+    c = mais(prisma(ret(106, 75.8, 6, (123, 11)), -32, 32), g, em(SENSOR, cil(12, -20, 0))); fundido(c, 0.9, 4, 3600)
+    menos(c, caixa(40, 200, -90, YF, -60, 60), em(LB, caixa(-60, 60, -60, 60, -40, 0.4)), virado(duto([(44, 3.65, 16.5)] + ADM)), virado(duto(ESC)))
     for x, r in ((XA, 12.2), (XE, 10.6)):
-        menos(c, em(DE_PE(x), cil(2.34, -74, 60)), em(DE_PE(x), cone(r - 1.55, -71.75, r + 0.05, -73.35)), em(DE_PE(x), cil(r + 0.06, -75, -73.3)))
+        menos(c, em(DE_PE(x) @ TORCE, cil(2.34, YF - 3, 90)), em(DE_PE(x) @ TORCE, cone(r + 0.05, YF + .65, r - 1.55, YF + 2.25)), em(DE_PE(x), cil(r + 0.06, YF - 1, YF + .7)))
     menos(c, em(SENSOR, mais(cil(4.05, -16, 9), cil(6.05, -9.5, 9)))); pronta(c, "cabecote")
     pronta(em(DE_PE(XA), valvula(12.2)), "valvula_admissao"); pronta(em(DE_PE(XE), valvula(10.6)), "valvula_escape")
-    pronta(em(DE_PE(XC), torno([(36, -148), (41, -148), (41, YF - 0.05), (36, YF - 0.05)], 96)), "cilindro")
-    p = em(DE_PE(XC), torno([(0, -75.5), (35.8, -75.5), (35.8, -78.5), (34.9, -78.6), (34.9, -79.8), (35.8, -79.9), (35.8, -82), (34.9, -82.1), (34.9, -83.3), (35.8, -83.4), (35.8, -98), (31, -98), (31, -85), (0, -81.5)], 96))
+    pronta(em(DE_PE(XC), torno([(36, YF - 74), (41, YF - 74), (41, YF - 0.05), (36, YF - 0.05)], 96)), "cilindro")
+    p = em(DE_PE(XC), torno([(0, YF - 1.5), (35.8, YF - 1.5), (35.8, YF - 4.5), (34.9, YF - 4.6), (34.9, YF - 5.8), (35.8, YF - 5.9), (35.8, YF - 8), (34.9, YF - 8.1), (34.9, YF - 9.3), (35.8, YF - 9.4), (35.8, YF - 24), (31, YF - 24), (31, YF - 11), (0, YF - 7.5)], 96))
     pronta(p, "pistao")
-    e = menos(cx(14, 184.1, 216, (-46, 0)), cx(11.5, 183, 217, (-46, 0)), em(DE_PE(203), cil(4.06, -46, -14))); mais(e, em(DE_PE(203), menos(cil(6.5, -33.7, -29), cil(4.06, -39, -25)))); pronta(e, "tubo_escape")
-    pronta(em(DE_PE(203), mais(cil(4, -40, -28), prisma(circ(7.2, n=6), -28.9, -24), cil(5, -24.5, -10), cil(2.6, -11, -2))), "sonda", 0.3)
+    e = menos(cx(14, 176.1, 208, (1, 0)), cx(11.5, 175, 209, (1, 0)), em(DE_PE(195), cil(4.06, 1, 33))); mais(e, em(DE_PE(195), menos(cil(6.5, 13.3, 18), cil(4.06, 8, 22)))); pronta(e, "tubo_escape")
+    pronta(em(DE_PE(195), mais(cil(4, 7, 19), prisma(circ(7.2, n=6), 18.1, 23), cil(5, 22.5, 37), cil(2.6, 36, 45))), "sonda", 0.3)
     # Sensor de temperatura (JG351400), deitado. Sextavado de 18 mm: é a chave do manual de serviço, p. 4-18. O resto segue a proporção da foto do anúncio (suposto).
     st = mais(cil(4, -15, 1), cil(6, -9, 1), prisma(circ(9 / math.cos(math.pi / 6), n=6), 0.02, 6), cil(7, 5.5, 14.5), prisma(ret(15, 19, 3.2), 13.5, 33)); menos(st, prisma(ret(12, 16, 2.2), 18, 40)); mais(st, *[caixa(-0.5, 0.5, y - 1.1, y + 1.1, 17.5, 29) for y in (-3.6, 3.6)])
     pronta(em(SENSOR, st), "sensor_temperatura", 0.3)

@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 311 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 312 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,16 +583,17 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A | 01/01/2027 | |
-| 1 | P101 · inclinar a admissão, e P103 · filtro em linha | em andamento, no CLI | P111, P112 |
-| 2 | P94 · capa do tanque | em andamento, no CLI | as que mexem na casca |
-| 3 | P111 · linha da corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só. Depois da P101, porque o lugar do motor pode mudar | espera a 1 | P101 |
-| 4 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 2 | as que mexem na casca |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103 | 01/01/2027 | |
+| 1 | P94 · capa do tanque | em andamento, no CLI | as que mexem na casca |
+| 2 | P116 · lugar do motor. Passou à frente da P111 porque a corrente, o pivô e a balança dependem dele, e da folga debaixo do tanque depende a tampa do filtro | em andamento, no CLI | P111, P114, P113 |
+| 3 | P111 · linha da corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só | espera a 2 | P116 |
+| 4 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 1 | as que mexem na casca |
 | 5 | P76 · banco, aba, para-lama e máscara | espera a 4 | as que mexem na casca |
-| 6 | P115 · aba do painel, tampa central e moldura da rabeta. Depois da P76, porque o que ela trata ocupa mais da moto à vista | espera a 5 | as que mexem na casca |
-| 7 | P114 · copos das molas da embreagem. Pode mudar como a peça funciona no desenho, e não só o acabamento | espera vaga | |
-| 8 | P113 · tensor, acabamento. A peça já passou da meta; antes da P108, porque regrava um arquivo de `detalhado/` | espera vaga | |
-| 9 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
+| 6 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 5 | as que mexem na casca |
+| 7 | P114 · copos das molas da embreagem. Pode mudar como a peça funciona no desenho, e não só o acabamento | espera a 2 | |
+| 8 | P113 · tensor, acabamento. A peça já passou da meta | espera a 2 | |
+| 9 | P117 · filtro em linha, código. Precisa de navegador e pode não achar nada; muda pouco o desenho | espera vaga, por aqui | |
+| 10 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
 
@@ -711,9 +712,9 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P98 · Injeção: tanque detalhado da UG2 em todas as vistas, com bomba, sensor e gasolina no lugar (01/01/2027). Só verificação.
 - [x] P99 · Debaixo do tanque: unidade do ABS, radiador e duto de ar acertados juntos pela nota de treinamento; nada mais se atravessa (01/01/2027). Tampa com o duto em 3,3, abaixo da meta (P101). Só verificação.
 - [x] P100 · Arquivo da moto inteira comprimido sem perda, de 9,49 para 3,39 MB (01/01/2027). Só verificação.
-- [ ] P101 · Injeção: inclinar juntos corpo de borboleta, injetor, tubo e caixa de ar, e devolver ao duto a forma da peça solta.
+- [x] P101 · Admissão inclinada 26°, duto sem o S; tampa com o duto em 2,97, abaixo da meta (01/01/2027). Só verificação.
 - [x] P102 · Sensor de temperatura na face de trás do cabeçote, nas três telas (01/01/2027). Só verificação.
-- [ ] P103 · Injeção: filtro de gasolina em linha no 3D; antes, decidir se a NS200 o tem (o manual BR só o lista para a 250 e a 400).
+- [x] P103 · Filtro de gasolina em linha desenhado onde a prancha 41 mostra; código da UG2 em dúvida (01/01/2027). Só verificação.
 - [x] P104 · Pino das pastilhas traseiras no lugar e sem o código errado (01/01/2027). Só verificação.
 - [x] P105 · Passo da ventoinha com a temperatura de ligar marcada; três de três juízes (01/01/2027). Só verificação.
 - [x] P106 · "Peças por dentro": óleo, termostato, escape, velas e bobinas no lugar que os manuais mostram; 104 pares que se tocam, todos com motivo (01/01/2027). Só verificação.
@@ -726,6 +727,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P113 · Tensor: acabamento do anel de trava, das garras e do fundo.
 - [ ] P114 · Embreagem: copos das molas no cubo e altura das torres.
 - [ ] P115 · Tampa central, moldura da rabeta e aba do painel: subir à meta dos juízes.
+- [ ] P116 · Lugar do motor no 3D: altura, cilindro e triângulo do câmbio.
+- [ ] P117 · Filtro em linha: código e cotas pelos anúncios que só abrem no navegador.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [x] P82 · Pinhão da página do câmbio com o passo da corrente 520 (01/01/2027). Só verificação.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

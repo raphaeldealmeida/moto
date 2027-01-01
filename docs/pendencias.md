@@ -119,9 +119,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | feito (01/01/2027) |
 | P99 | Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar, que disputam o mesmo espaço | 3D | feito (01/01/2027); tampa com duto em 3,3, ver P101 |
 | P100 | Arquivo da moto inteira (`ns200-ug2.glb`) no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças | site | feito (01/01/2027) |
-| P101 | Injeção: inclinar juntos o corpo de borboleta, o injetor, o tubo e a caixa de ar, como nos desenhos da nota, e devolver ao duto a forma da peça solta | 3D | aberta |
+| P101 | Injeção: inclinar juntos o corpo de borboleta, o injetor, o tubo e a caixa de ar, como nos desenhos da nota, e devolver ao duto a forma da peça solta | 3D | feito (01/01/2027) |
 | P102 | Arrefecimento: o sensor de temperatura fica na face de trás do cabeçote (prancha 2 da UG2), e o modelo simples o põe na frente | 3D | feito (01/01/2027) |
-| P103 | Injeção: desenhar o filtro de gasolina em linha, com os tubos da bomba até ele, e confirmar código e lugar na UG2 | 3D | aberta |
+| P103 | Injeção: desenhar o filtro de gasolina em linha, com os tubos da bomba até ele, e confirmar código e lugar na UG2 | 3D | feito (01/01/2027) |
 | P104 | Freio traseiro: o pino das pastilhas em 3D cita os itens 14 e 16 da prancha 37, que são o pino do garfo do cilindro mestre | 3D | feito (01/01/2027) |
 | P105 | Arrefecimento, passo da ventoinha: marcar no termômetro a temperatura de ligar e diferenciar as setas do vento das da ventoinha | página | feito (01/01/2027) |
 | P106 | Moto inteira, "Peças por dentro": peças que ainda se atravessam (tela e galerias de óleo com o câmbio; escape com o termostato; velas com o comando; bobinas com o corpo de borboleta) | 3D | feito (01/01/2027) |
@@ -134,6 +134,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
 | P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | aberta |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
+| P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | aberta |
+| P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1211,6 +1213,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P101: inclinar a admissão e devolver a forma do duto
 
+**Feito (01/01/2027):** admissão inclinada 26° (medido em quatro figuras da versão anterior: 30°, de 26 a 34°), duto num plano só com 317 mm, sem o S, e os dois pares fora da lista. Cabeçote simples e sensor da página da injeção a menos de 15 mm do lugar. **Não chegou à meta:** a tampa com o duto ficou em 2,97 (a anterior, 2,27), com o motivo na ficha: o motor do 3D está uns 36 mm alto e não sobra altura debaixo do tanque (P116), e o cotovelo ficou fechado demais. Só verificação; laudo em `docs/lotes/conferencia-p101.md`.
+
 **Origem (01/01/2027):** na P99 o duto voltou ao comprimento da foto, mas faz um S na saída da caixa, e a tampa ficou em 3,3. No 3D, corpo de borboleta, injetor, tubo e caixa estão na horizontal; a p. 39 da nota de treinamento e as fotos da tampa (o duto sobe uns 27°) indicam uns 30° com a frente para baixo.
 **Junto:** na página da injeção, o cabeçote simples e a boca da admissão ficam 60 a 70 mm longe do lugar do cabeçote detalhado, e o sensor de temperatura difere por isso (P102); acertar aqui.
 **Junto (P106):** a caixa de ar entra no amortecedor e o coletor na junta da tampa (dois pares da lista em `lab/test/apoio/pares-por-dentro.ts`). O triângulo virabrequim, entrada e saída do câmbio parece girado uns 50° em relação à foto da p. 89 do manual de serviço da FI ABS: conferir junto com o lugar do motor.
@@ -1230,6 +1234,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Não fazer:** mudar a conta do arrefecimento (E017).
 
 ## P103: filtro de gasolina em linha
+
+**Feito (01/01/2027):** filtro em linha e duas mangueiras desenhados onde a prancha 41 da UG2 mostra, com ficha, vista própria e manutenção. **A dúvida continua, escrita na ficha:** o plano da UG2 manda trocar a cada 15.000 km, a prancha o desenha sem número, e o manual BR só o lista para a Dominar 250 e a 400. O DT171814 é da versão anterior, a confirmar (P117). Tamanho, lugar exato e caminho das mangueiras são supostos. Só verificação; laudo em `docs/lotes/conferencia-p103.md`.
 
 **Origem (01/01/2027):** P65. O plano de manutenção da UG2 manda trocar o filtro a cada 15.000 km, e a prancha 41 desenha sob o tanque um cilindro com engates, sem número na lista. O 3D vai direto da bomba ao injetor.
 **Ler:** P65 e P98; prancha 41 da UG2 (PDF p. 85 e 86); o texto do filtro no grafo e na ficha; `lab/src/pecas/inj-viva.ts` e `ref/blender/inj_tanque.py`. Pista da versão anterior: filtro DT171814.
@@ -1338,3 +1344,17 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer, nesta ordem:** aba do painel (pernas em placas planas de canto vivo, pescoço largo, lábio da boca, degraus da borda); tampa central (vincos vivos na chapa do meio, bolso do parafuso da ponta fechado, raiz da lingueta); moldura (dentes dos engates, canal em V com fundo e parede).
 **Pronto:** média ≥ 3,5 em cada uma ou o motivo na ficha; moto inteira regravada com a silhueta igual ou melhor; testes passam.
 **Não fazer:** extrudar contorno de foto; logos.
+
+## P116: lugar do motor
+
+**Origem (01/01/2027):** P101 e P106. A figura de lado dá o virabrequim a 776 mm e 360 mm de altura, contra 772,6 e 396,3 no 3D, e o cilindro a 9°, contra 20°. O triângulo virabrequim, entrada e saída do câmbio está girado de 30 a 50° (foto da p. 89 do manual de serviço da FI ABS).
+**Ler:** `docs/lotes/conferencia-p101.md` e `ref/blender/medir_admissao.py`; `docs/lotes/pares-p106.md`; P111; notas de treinamento e manual de serviço (motor de lado); fotos do giro, com a carcaça que já está na casca da moto.
+**Fazer:** medir de novo em três figuras ou fotos ou mais, com a faixa, e comparar com a carcaça da casca; listar tudo o que depende do lugar (câmbio, óleo, embreagem, partida, válvulas, injeção, arrefecimento, elétrica, corrente, escape); mover o conjunto de uma vez, por uma origem só; refazer malhas, cortes, câmeras e textos. Depois, subir o teto da tampa do filtro, levar o duto a uns 27° com a curva entre as duas formas julgadas, e julgar de novo a tampa.
+**Pronto:** lugar com fonte e faixa; nenhuma página com peça solta do lugar; lista dos pares que se atravessam igual ou menor; a distância do pinhão à coroa continua a da corrente de 108 elos; testes passam.
+**Não fazer:** mudar conta de experimento; mover só uma parte; chamar de medida.
+
+## P117: código e cotas do filtro em linha
+
+**Origem (01/01/2027):** P103. Os anúncios do Mercado Livre México e do eBay recusaram o acesso sem navegador; os endereços estão em `docs/fontes-sites.md`.
+**Fazer:** abrir os anúncios no navegador de verdade, sem contornar CAPTCHA; registrar código, versão e cotas; acertar a ficha e o tamanho do desenho.
+**Pronto:** código da UG2 confirmado, ou a dúvida mantida com o que se achou.

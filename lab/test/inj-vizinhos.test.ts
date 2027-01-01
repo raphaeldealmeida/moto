@@ -8,14 +8,16 @@ import { percurso, solidoFio } from '../src/pecas/elet-viva';
 import { geometriaFreioD, referencias } from '../src/pecas/freio-d';
 import { geometriaFreioT } from '../src/pecas/freio-t';
 import { DUTO_AR, PARTES_CAIXA } from '../src/pecas/inj-caixa';
-import { refInjecao } from '../src/pecas/injecao';
+import { daInjecao, refInjecao } from '../src/pecas/injecao';
+import { refTrem } from '../src/pecas/trem-forca';
+import { EIXO_VIRA } from '../src/ui/inj/pecas';
 import { todasGeometrias } from '../src/pecas/todas';
 import { malha } from '../src/ui/tres';
 import { montada } from './apoio/malhas';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
-const O: P = [0, 0, 0], LASCAS = 5, corpo = refInjecao().corpo.map((x) => x * 1000);
-const daInj = (arq: string, pega: (n: string) => boolean) => [...pecasDoGlb(`../public/pecas/detalhado/${arq}.glb`)].filter(([n]) => pega(n)).map(([n, t]) => { const r = new Float64Array(t.length); for (let i = 0; i < t.length; i += 3) r.set([t[i] + corpo[0], -t[i + 2] + corpo[1], t[i + 1] + corpo[2]], i); return [n, solido(r, 0.15, 3)] as const; });
+const O: P = [0, 0, 0], LASCAS = 5;
+const daInj = (arq: string, pega: (n: string) => boolean) => [...pecasDoGlb(`../public/pecas/detalhado/${arq}.glb`)].filter(([n]) => pega(n)).map(([n, t]) => { const r = new Float64Array(t.length); for (let i = 0; i < t.length; i += 3) r.set(daInjecao(refInjecao().corpo, [t[i], t[i + 1], t[i + 2]]).map((v) => v * 1000), i); return [n, solido(r, 0.15, 3)] as const; });
 const MINHAS = [...daInj('inj-caixa', () => true), ...daInj('inj-tanque', (n) => !/^(gas|agua)/.test(n)), ...daInj('inj-bomba', (n) => n === 'mangueira')];
 function daCena(o: THREE.Object3D): [string, Solido][] {
   const r: [string, Solido][] = [], v = new THREE.Vector3(); o.updateMatrixWorld(true);
@@ -54,8 +56,8 @@ describe('caixa do filtro, tanque e mangueira de gasolina entre os vizinhos (P97
     expect(aoLongo(s, r.f)).toBeLessThan(-60); expect(s[1]).toBeCloseTo(-1000 * DA_BOCA.direita, 6); expect(corpoS.min[0]).toBeLessThan(hex.min[0]);      // atrás, à direita, com o conector para trás
     const [, motor] = (await montada('pecas/detalhado/valv-motor.glb', ['cabecote']).then(daCena))[0];
     expect(penetra(hex, O, motor, O) + penetra(motor, O, hex, O)).toBeLessThanOrEqual(LASCAS); expect(penetra(hex, [6 * r.f[0], 0, 6 * r.f[2]], motor, O)).toBeGreaterThan(LASCAS);   // encosta no cabeçote detalhado: 6 mm para a frente, entra
-    const g = pecasDoGlb('../public/pecas/detalhado/inj-motor.glb'), c = solido(g.get('cabecote')!, 0.15, 3), t = solido(g.get('sensor_temperatura')!, 0.15, 3), face = c.min[0] < 60 ? 78 : c.min[0];
-    expect(t.min[0]).toBeLessThan(face - 25); expect(t.max[0]).toBeGreaterThan(face); expect((t.min[2] + t.max[2]) / 2).toBeCloseTo(1000 * DA_BOCA.direita, 0); expect((t.min[1] + t.max[1]) / 2).toBeCloseTo(-1000 * DA_BOCA.abaixo, 0); expect(penetra(t, O, c, O) + penetra(c, O, t, O)).toBe(0);
+    const g = pecasDoGlb('../public/pecas/detalhado/inj-motor.glb'), c = solido(g.get('cabecote')!, 0.15, 3), t = solido(g.get('sensor_temperatura')!, 0.15, 3), face = 70, boca = 6.3;      // a face de trás do cabeçote simples, e a altura do eixo da boca da admissão nela
+    expect(t.min[0]).toBeLessThan(face - 25); expect(t.max[0]).toBeGreaterThan(face); expect((t.min[2] + t.max[2]) / 2).toBeCloseTo(1000 * DA_BOCA.direita, 0); expect((t.min[1] + t.max[1]) / 2).toBeCloseTo(boca - 1000 * DA_BOCA.abaixo, 0); expect(penetra(t, O, c, O) + penetra(c, O, t, O)).toBe(0);
   }, 60000);
   it('P102: o fio do sensor, do conector à central, não entra em nenhuma vizinha', async () => {
     const { pos, ix } = solidoFio({ cor: '', r: 2.5, p: fioDoSensor(refArref()).map((p) => p.map((x) => x * 1000) as P) }), fio = solido(Float64Array.from(ix.flatMap((i) => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]])), 0.15, 3);
@@ -64,8 +66,24 @@ describe('caixa do filtro, tanque e mangueira de gasolina entre os vizinhos (P97
   }, 60000);
   it('o duto tem o comprimento da foto, 347 mm do lado de fora da tampa, com 10 % de folga (P99)', () => {
     const fora = DUTO_AR.filter(([x]) => x > -55); let L = 0; for (let i = 1; i < fora.length; i++) L += Math.hypot(...fora[i].map((v, k) => v - fora[i - 1][k])); expect(Math.abs(L - 347)).toBeLessThan(34.7);
-    const duto = MINHAS.find(([n]) => n === 'duto')![1], ponta = DUTO_AR[0]; expect(duto.max[0]).toBeGreaterThan(corpo[0] + Math.max(...DUTO_AR.map((p) => p[0])) + 20); expect(Math.abs(duto.max[1] + ponta[2])).toBeLessThan(2);   // a malha segue o caminho
+    const duto = MINHAS.find(([n]) => n === 'duto')![1], ponta = DUTO_AR[0]; expect(duto.max[0]).toBeGreaterThan(1000 * Math.max(...DUTO_AR.map((p) => daInjecao(refInjecao().corpo, p)[0])) + 15); expect(Math.abs(duto.max[1] + ponta[2])).toBeLessThan(2);   // a malha segue o caminho
   });
-  it('o teste acusa uma colisão forçada: a placa da bomba 25 mm para baixo entra no duto', () => { const a = MINHAS.find(([n]) => n === 'placa_bomba')![1], b = MINHAS.find(([n]) => n === 'duto')![1]; expect(penetra(a, [0, 0, -25], b, O) + penetra(b, O, a, [0, 0, -25])).toBeGreaterThan(LASCAS); });
+  it('P101: a admissão pende para a frente o que o fato diz, a saída do corpo encontra a boca do cabeçote detalhado, e o duto corre num plano só', async () => {
+    const r = refInjecao(), graus = (Math.atan2(r.d[2], -r.d[0]) * 180) / Math.PI; expect(graus).toBeGreaterThanOrEqual(25.99); expect(graus).toBeLessThanOrEqual(34);
+    const [, cab] = (await montada('pecas/detalhado/valv-motor.glb', ['cabecote']).then(daCena))[0], K = refTrem(), ao = (p: readonly number[], e: readonly number[]) => p.reduce((a, x, i) => a + x * e[i], 0), v = r.corpo.map((x, i) => (x - K.virabrequim[i]) * 1000);
+    // No cabeçote, a boca é o que fica mais atrás: 80 mm atrás do eixo do cilindro e a 180 mm do virabrequim ao longo dele.
+    const boca = r.e.map((x, i) => 180 * x - 80 * r.f[i]), dif = boca.map((x, i) => x - v[i]), para = r.d.map((x) => -x), vao = ao(dif, para) - 44, lado = Math.abs(ao(dif, r.cima)); expect(vao).toBeGreaterThan(0); expect(vao).toBeLessThan(10); expect(lado).toBeLessThan(6);
+    let atras = Infinity; for (let i = 0; i < cab.t.length; i += 3) atras = Math.min(atras, ao([cab.t[i] - K.virabrequim[0] * 1000, cab.t[i + 1], cab.t[i + 2] - K.virabrequim[2] * 1000], r.f)); expect(atras).toBeCloseTo(-80, 0);
+    const fora = DUTO_AR.filter(([x]) => x > -45), sobe = (fora[0][1] - fora.at(-1)![1]) / (fora[0][0] - fora.at(-1)![0]); for (let i = 1; i < fora.length; i++) expect(Math.abs(fora[i - 1][1] - fora[i][1] - sobe * (fora[i - 1][0] - fora[i][0]))).toBeLessThan(0.3);
+    expect((Math.atan(sobe) * 180) / Math.PI).toBeGreaterThanOrEqual(14); expect((Math.atan(sobe) * 180) / Math.PI).toBeLessThanOrEqual(22);
+  }, 60000);
+  it('P101: o cabeçote simples e o sensor da página da injeção ficam a menos de 15 mm do lugar do detalhado', () => {
+    const r = refInjecao(), K = refTrem(), mm = (p: readonly number[]) => p.map((x) => x * 1000), dist = (a: readonly number[], b: readonly number[]) => Math.hypot(...a.map((x, i) => x - b[i])), no = (u: number) => mm(r.corpo.map((_, i) => K.virabrequim[i] + r.e[i] * u));
+    const g = pecasDoGlb('../public/pecas/detalhado/inj-motor.glb'), cil = solido(g.get('cilindro')!, 0, 3), sen = solido(g.get('sensor_temperatura')!, 0, 3), na = (p: P) => mm(daInjecao(r.corpo, p));
+    expect(dist(na([(cil.min[0] + cil.max[0]) / 2, cil.max[1], 0]), no(K.manivela + K.biela + 0.035))).toBeLessThan(15);      // face do cilindro
+    expect(dist(na([EIXO_VIRA[0], EIXO_VIRA[1], 0]), mm(K.virabrequim))).toBeLessThan(15);
+    expect(dist(na([70, (sen.min[1] + sen.max[1]) / 2, (sen.min[2] + sen.max[2]) / 2]), mm(refArref().sensor))).toBeLessThan(15);
+  });
+  it('o teste acusa uma colisão forçada: a placa da bomba 45 mm para baixo entra no duto', () => { const a = MINHAS.find(([n]) => n === 'placa_bomba')![1], b = MINHAS.find(([n]) => n === 'duto')![1]; expect(penetra(a, [0, 0, -45], b, O) + penetra(b, O, a, [0, 0, -45])).toBeGreaterThan(LASCAS); });
   it('o teste acusa uma colisão forçada: a caixa 30 mm para trás entra no amortecedor', async () => { const V = await peca('p28.1'); let q = 0; for (const [, s] of MINHAS) for (const [, t] of V) q += penetra(s, [-30, 0, 0], t, O); expect(q).toBeGreaterThan(LASCAS); }, 60000);
 });
