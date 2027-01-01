@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 300 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 301 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -584,13 +584,14 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
 | 1 | P99 · debaixo do tanque | em andamento | |
-| 2 | P95 · tampas laterais | em andamento | as que mexem na casca |
-| 3 | Correções rápidas, um agente só: P60, P66, P65, P64, P67, P51 | espera vaga | |
-| 4 | P91, lote 2 · malhas prontas em "Peças por dentro" | espera a P99 | as que mexem em `moto.ts` |
+| feita | P95 · tampas laterais | 01/01/2027 | |
+| 2 | Correções rápidas, um agente só: P60, P66, P65, P64, P67, P51 | em andamento | |
+| 3 | P91, lote 2 · malhas prontas em "Peças por dentro" | espera a P99 | as que mexem em `moto.ts` |
+| 4 | P100 · espaço no arquivo da casca. Entrou aqui porque o arquivo está cheio e trava a 6, a 7, a 8 e a 11 | espera vaga | as que mexem na casca ou em `moto.ts` |
 | 5 | P82 · pinhão com o passo da 520 | espera vaga | P53 |
-| 6 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador | espera vaga | as que mexem na casca |
-| 7 | P94 · capa do tanque | espera a P95 | as que mexem na casca |
-| 8 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a P95 | as que mexem na casca |
+| 6 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador | espera a P100 | as que mexem na casca |
+| 7 | P94 · capa do tanque | espera a P100 | as que mexem na casca |
+| 8 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a P100 | as que mexem na casca |
 | 9 | P53 · embreagem | espera vaga | P82 |
 | 10 | P79 · tensor | espera vaga | |
 | 11 | P76 · banco, aba, para-lama e máscara | espera a 8 | as que mexem na casca |
@@ -706,11 +707,12 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P91 · Moto inteira em 3D só com peças da UG2: trocar os cerca de 4 % que ainda são da moto antiga (para-lama traseiro, tampas laterais, que são a P95, pedaleiras) e usar em "Peças por dentro" as 113 malhas detalhadas que já existem. Em sete lotes; o das rodas foi feito na P90; a capa do tanque, o tanque e a tampa da embreagem entraram em 31/12/2026.
 - [ ] P92 · Catálogo: 3D detalhado para as peças que já têm foto: suportes do motor feitos (56JL0601 e 56JL0701, com as chapas do radiador) e as peças da embreagem da UG2 também (com os 30 dentes dos discos de aço corrigidos); a tampa da embreagem, o tanque interno, as tampas laterais e a capa do tanque também (as duas últimas abaixo da meta dos juízes); faltam 5 fichas a modelar, a começar pela tampa central do tanque, 23 cuja forma já existe na moto inteira e 9 simples com uma foto só.
 - [ ] P94 · Capa do tanque, terceira rodada: vincos do topo, peça preta de trás e os pontos em que o tanque encosta nela.
-- [ ] P95 · Moto inteira em 3D: trocar as tampas laterais antigas pelas novas e testar o encaixe (era parte do lote 4 da P91).
+- [x] P95 · Moto inteira em 3D: tampas laterais da UG2 no lugar das antigas, com a viga e a borda do banco acertadas pelas fotos (01/01/2027). Silhueta igual; encontro com as vizinhas 3 e 3 dos juízes. Só verificação.
 - [x] P96 · Moto inteira em 3D: ao separar as peças, a tampa da embreagem sai por fora de todas, com o mesmo espaço que há entre as outras, e a câmera acompanha a peça em destaque (31/12/2026). Só verificação.
 - [x] P97 · Caixa do filtro de ar (DT581064) em 3D detalhado na injeção, na moto inteira e nas fichas, com vista explodida (01/01/2027). Forma 3,6; a tampa com duto ficou em 3,0, com o duto encurtado (P99). Só verificação.
 - [x] P98 · Injeção: tanque detalhado da UG2 em todas as vistas, com bomba, sensor e gasolina no lugar (01/01/2027). Só verificação.
 - [ ] P99 · Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar; a bomba entra até 7 mm nos parafusos das mangueiras, e o duto está curto.
+- [ ] P100 · Arquivo da moto inteira no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [ ] P82 · Câmbio: refazer o pinhão da corrente com o passo da 520 (15,875 mm); hoje está com 12,7 mm.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

@@ -278,9 +278,9 @@ def traseira(P, dois):
     P("refletor", loft([b(-.334, -.042, .042, .764, .792), b(-.330, -.042, .042, .764, .792)], .001))
     for s in (1, -1):
         P("fosco", tubo([(-.268, .050 * s, .776), (-.262, .062 * s, .742)], .007, 10), tubo([(-.262, .058 * s, .735), (-.262, .070 * s, .735)], .030, 32)); P("refletor", tubo([(-.262, .070 * s, .735), (-.262, .0735 * s, .735)], [.027, .025], 32))
-    # caixa escura sob a frente da rabeta
+    # caixa escura sob a frente da rabeta; a P95 a levou até x 0,448, atrás das tampas laterais, onde a casca antiga tapava a luz
     sec = lambda x, w, z0, z1: [(x, y, z) for y, z in ((-w, z1), (-w, z0 + .030), (-w * .86, z0 + .008), (-w * .62, z0), (w * .62, z0), (w * .86, z0 + .008), (w, z0 + .030), (w, z1))]
-    P("fosco", loft([sec(.150, .070, .712, .745), sec(.200, .086, .690, .745), sec(.262, .090, .668, .735), sec(.318, .090, .650, .725), sec(.352, .084, .650, .715)], .004))
+    P("fosco", loft([sec(.150, .070, .712, .745), sec(.200, .086, .690, .745), sec(.262, .090, .668, .735), sec(.318, .090, .650, .725), sec(.352, .088, .652, .725), sec(.395, .090, .664, .738), sec(.448, .088, .668, .738)], .004))
     pisca(P, dois, R(-.248, .062, .806), R(-.004, .120, .004), -1)
     # pedaleiras do garupa, deitadas para trás ao longo do subquadro (giro-05), com frisos na borracha e a dobradiça embaixo
     eixo = R(-.050, 0, .080); eixo /= np.linalg.norm(eixo); o = R(.236, .208, .492); l = R(eixo[2], 0, -eixo[0]); q = lambda h, a, b: [o + eixo * h + l * a * i + R(0, b * j, 0) for i, j in ((-1, -.6), (-.6, -1), (.6, -1), (1, -.6), (1, .6), (.6, 1), (-.6, 1), (-1, .6))]

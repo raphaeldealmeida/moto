@@ -113,11 +113,12 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026) |
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
 | P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
-| P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | aberta |
+| P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | feito (01/01/2027) |
 | P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | feito (31/12/2026) |
 | P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | feito (01/01/2027); duto curto, ver P99 |
 | P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | feito (01/01/2027) |
 | P99 | Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar, que disputam o mesmo espaço | 3D | aberta |
+| P100 | Arquivo da moto inteira (`ns200-ug2.glb`) no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças | site | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -952,7 +953,7 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 **Ler:** `lab/src/ui/moto.ts`; `ref/blender/casca_ug2.py` (`INTEIROS`, `fica`, `mecanica`) e os `casca_ug2_*.py`; as P68, P76, P86, P89 e P90; skills `referencias` e `mecanismo-vivo`; `docs/lotes/regua-juizes.md`.
 **Situação (levantada em 31/12/2026):** a tela tem duas metades, e cada uma tem o seu problema.
 
-**A. "Só a moto".** Depois do lote 1 (P90), 189 pedaços com 22,7 mil faces, de 450,6 mil (uns 5 % das faces), ainda vêm do modelo da artista, da Pulsar antiga, esticados para caber nas fotos. Em vermelho em `docs/lotes/p91-mapa-antigas.webp`, refeito por `ref/blender/mapa_antigas.py`:
+**A. "Só a moto".** Depois da P95 (01/01/2027) são 169 pedaços e 21,3 mil faces. Depois do lote 1 (P90), 189 pedaços com 22,7 mil faces, de 450,6 mil (uns 5 % das faces), ainda vêm do modelo da artista, da Pulsar antiga, esticados para caber nas fotos. Em vermelho em `docs/lotes/p91-mapa-antigas.webp`, refeito por `ref/blender/mapa_antigas.py`:
 
 | O que ainda é antigo | Onde achar a da UG2 |
 |---|---|
@@ -1067,6 +1068,9 @@ As duas entraram na moto inteira em 31/12/2026 (abaixo).
 
 ## P95: tampas laterais novas na moto inteira
 
+**Feito (01/01/2027):** tampas 52JL1940 e 52JL2019 na moto inteira, aliviadas e sem esticar, no lugar das antigas (`tampas_laterais` em `casca_ug2.py`). A beirada da viga e a borda do banco foram relidas nas fotos e cederam lugar; entrou a chapa do subquadro onde o suporte da pedaleira se prende (profundidade suposta). `mapa_antigas.py`: de 189 para 169 pedaços, nenhum das tampas. Silhueta média igual (0,9097 e 0,9098); casca com 9,49 MB, no limite (P100). Juízes às cegas: forma 4 e 4, encontro com as vizinhas 3 e 3, contra 2 e 2 da antiga; o bico do banco foi corrigido depois, sem novo julgamento. Só verificação.
+**Fica para a P91:** a chapa preta entre a capa do tanque e a tampa, que ainda é a antiga (lote 4), e os olhais do suporte da pedaleira, que as fotos pedem 13 a 16 mm mais para trás (lote 5).
+
 **Pedido do dono (31/12/2026):** deixar registrado para fazer depois. As tampas novas só aparecem nas fichas `u54.9` e `u54.10`; a moto inteira ainda usa as antigas, do modelo da artista. Saiu do lote 4 da P91.
 **Ler:** `ref/blender/casca_ug2.py` (`capa-tanque` e `tampa_embreagem` mostram como pôr uma peça detalhada; `Cube.017` e `recolhe` são as tampas antigas); `corpo` em `casca_ug2_detalhe.py` (a tela e o que fica em volta); `ref/blender/tampas_laterais_ug2.py`.
 **Situação:** o lugar já foi achado pela tela nas fotos: furo da orelha de cima em x 0,544, y ±0,105 e z 0,763 m. A peça vai de x 0,271 a 0,798 e de z 0,566 a 0,823; a atual para em x 0,655 e z 0,694. A aba de cima e a chapa da frente vão ocupar o lugar de outras chapas da casca, e a colisão não foi testada. A escala pode errar uns 5 %.
@@ -1155,3 +1159,12 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 **Pronto:** nenhuma exceção em `inj-vizinhos.test.ts`; duto com o comprimento da foto (±10 %) e tampa com média ≥ 3,5, ou o motivo na ficha; cada lugar mudado com a fonte; testes passam.
 **Não fazer:** encolher peça para caber; mudar a conta do ABS (E007) ou do consumo (E019); chamar de medida.
+
+## P100: abrir espaço no arquivo da moto inteira
+
+**Origem (01/01/2027):** com as tampas da P95, `lab/public/pecas/terceiros/ns200-ug2.glb` tem 9.493.192 bytes, e o limite é 9,5 MB. Nenhuma peça nova cabe (P92, P94, P91 e P76) sem piorar outra.
+**Situação:** o arquivo só usa `KHR_mesh_quantization`; as malhas não têm compressão (`EXT_meshopt_compression` ou Draco). Os arquivos de `lab/public/pecas/detalhado/` podem estar no mesmo caso.
+**Ler:** o fim de `ref/blender/casca_ug2.py` (como o GLB é gravado); `lab/src/ui/moto.ts` e quem mais carrega o arquivo; os testes que leem GLB (`lab/test/glb.ts`, `casca-ug2.test.ts`, `moto-pedacos.test.ts`, `facetas.test.ts`); `tests/moto-cheia.mjs`.
+**Fazer:** medir as opções sem perda visível (compressão meshopt, com o decodificador que já vem no Three.js; faces escondidas; duplicatas), contando o tamanho que chega ao navegador com gzip e o tempo até a moto aparecer em computador e celular; aplicar a melhor no fim do script, para valer em toda regravação; ensinar os testes a ler o formato. Dizer se vale para os arquivos de `detalhado/`, e aplicar se for o mesmo caminho.
+**Pronto:** arquivo da casca com folga de 2 MB ou mais no limite atual; mesmas peças, nomes e triângulos, e posição com erro máximo escrito; imagens iguais às de antes nas fotos do giro; tempo até a moto aparecer igual ou menor; testes e `moto-cheia.mjs` passam.
+**Não fazer:** aumentar o limite no lugar de resolver; tirar triângulo à vista; decodificador de outro site.
