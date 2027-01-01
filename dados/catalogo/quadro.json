@@ -156,6 +156,17 @@
      "vendedor": "99rpm.com",
      "data": "2027-01-01",
      "sha256": "b0a88d0040dfc3a48ef34e70eda96fb6b6a67670a31aacd41de63fddfd8f0243"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL111106-quadro-riot-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.riotengine.in/riotengineV1/wp-content/uploads/2012/08/bajaj-pulsar-200-NS-design-01-perimeter-frame.jpg",
+     "documento": "https://www.riotengine.in/2012/08/02/bajaj-pulsar-200-ns/",
+     "local": "figura do fabricante publicada no teste \"Bajaj Pulsar 200 NS\" (02/08/2012), e não foto: quadro nu da primeira 200 NS (carburada), por trás e de cima; a mesma vista está no manual de serviço da FI ABS, PDF p. 24. Não é o quadro da UG2: serve à forma; a diferença entre as versões não foi vista",
+     "loja": "Riot Engine",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "cebfbfc1e26d1248ed36f63bbcc1fea640c8248c9885efc5e1c57a68f15b606a"
     }
    ],
    "compra": [],
@@ -11207,6 +11218,39 @@
      "vendedor": "99rpm.com",
      "data": "2027-01-01",
      "sha256": "e31d79f54a42610e5303665ddc0a82901da25054b8f0bb919feafb7d77addc59"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL111106-quadro-riot-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.riotengine.in/riotengineV1/wp-content/uploads/2012/08/bajaj-pulsar-200-NS-design-01-perimeter-frame.jpg",
+     "documento": "https://www.riotengine.in/2012/08/02/bajaj-pulsar-200-ns/",
+     "local": "figura do fabricante publicada no teste \"Bajaj Pulsar 200 NS\" (02/08/2012), e não foto: quadro nu da primeira 200 NS (carburada), por trás e de cima; a mesma vista está no manual de serviço da FI ABS, PDF p. 24. Não é o quadro da UG2: serve à forma; a diferença entre as versões não foi vista",
+     "loja": "Riot Engine",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "cebfbfc1e26d1248ed36f63bbcc1fea640c8248c9885efc5e1c57a68f15b606a"
+    },
+    {
+     "arquivo": "catalogo/fotos/ug2-24.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 24 (Engine Mountings) do catálogo da UG2: o quadro desenhado inteiro, pela frente e por baixo",
+     "loja": null,
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "365af39dd7526a1ca185b369337cb961bfaf63d01f389a46b3680395a64ff72c"
+    },
+    {
+     "arquivo": "catalogo/fotos/ug2-25.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 25 (Frame and Frame Fittings) do catálogo da UG2: o quadro desenhado inteiro, por trás e por cima",
+     "loja": null,
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "eb3ec699d57c1624dfc27e8e8bfb12a2c28cd0c7055e4ac64be24918aa4cb797"
     }
    ],
    "compra": [],

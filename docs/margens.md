@@ -875,6 +875,21 @@ O diâmetro, o número de esferas e as medidas das pistas continuam supostos se 
 
 **Resultado (01/01/2027):** os oito passam; nenhuma tela foi aberta. O guidão de dentro é a barra da casca (menos de 1 mm nos seis pontos), e o cilindro mestre fica a menos de 10 mm do da casca. Pista: 4, 4 e 4, na primeira rodada; a de antes, 2,5, 2,5 e 2,5. Porca com rosca: 4, 4 e 4; a de antes, 3, 3 e 2,5. Nenhuma medida de rolamento, batente, trava, cáster ou trail da UG2 foi achada. Laudo em `docs/lotes/conferencia-p132.md`.
 
+## P128: quadro em 3D, sozinho (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: figuras e fotos entram na montagem. Rigidez, tensão e deformação não são calculadas. Fontes, inventário e pontos de fixação em `docs/lotes/referencias-p128.md`.
+
+Passa se:
+1. **forma:** três juízes sem contexto dão média de 3,5 ou mais, de 1 a 5, à forma do quadro contra as figuras do fabricante. A forma simples de antes (trecho da suspensão com a caixa da P126) entra junto, com nome neutro e em ordem trocada. Uma correção é permitida, com juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+2. **só pela tela:** três juízes sem contexto, com imagens da cena e os textos que a tela mostra, respondem: que tipo de quadro é; por que se chama assim; duas vantagens; por onde a força passa ao frear, ao acelerar e num buraco. Gabarito: **perimetral** (*Perimeter Frame*); **duas vigas saem da caixa de direção, passam pelos lados do motor e chegam ao pivô da balança**; duas entre caminho direto, resistência à torção e espaço para o motor entre as vigas; **frear:** chão, roda da frente, garfo, caixa de direção, vigas, massa; **acelerar:** chão, roda de trás, balança, pivô, vigas, massa; **buraco:** na frente, roda, garfo, caixa, vigas; atrás, roda, balança, pivô e amortecedor, quadro. Passa com os três certos em tudo. Uma correção é permitida, com juízes novos;
+3. cada vantagem aparece com a fonte e a versão, a frase do fabricante como frase dele, e o outro lado (largura e acesso ao motor) como explicação geral;
+4. **fixação:** pivô, amortecedor e os dois furos da chapa do motor medidos nas fotos da UG2 ficam a menos de 5 mm do lugar que já está no 3D, lido na malha; o que não puder, com o motivo;
+5. nenhum par novo de peças que se atravessam em "Peças por dentro", fora os que são montados um no outro, listados com o motivo; o teste da página acusa uma colisão posta de propósito;
+6. o caminho da força corre dentro das peças (cada ponto a menos de 15 mm do metal, ou dentro dele) e no sentido da Aula 17;
+7. o quadro inteiro e os nomes cabem na área livre, em todos os passos, em tela larga e em 390 pixels, pela conta da câmera;
+8. o que é suposto aparece como suposto na tela e na ficha;
+9. testes, tipos, build e `unittest` passam; a moto inteira fica em até 6 MB e 640 mil triângulos.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
