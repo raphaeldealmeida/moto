@@ -149,6 +149,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
 | P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
 | P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | aberta |
+| P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1495,3 +1496,22 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P114. Cinco de seis juízes acham a aba do cubo larga demais (na foto os dentes chegam quase à borda); as cavidades do platô são rasas e regulares demais, e o centro sai demais da aba. Cubo 3,17 e platô 2,67.
 **Fazer:** rever a aba contra o diâmetro dos discos; aprofundar as cavidades pela foto; procurar a nota de treinamento da Pulsar 250 e as fotos da N250, para a profundidade dos copos e as rampas.
 **Pronto:** juízes às cegas em 3,5 ou mais, ou o motivo na ficha; os testes das rampas e das peças que se atravessam continuam passando; E013 igual.
+
+## P131: esticador da corrente errado fora da casca
+
+**Relato do dono (01/01/2027):** só está certo na moto montada (`#MOTO/p28.9?modo=moto&sep=0&foco=0,-0.063,0.3069&cam=0.089,-0.3486,0.2202&alvo=-0.0026,-0.0741,0.2809`). Está errado em:
+- peças por dentro: `#MOTO?modo=dentro&cam=-0.1773,-0.5943,0.4119&alvo=0.2279,0.3476,0.1156`;
+- catálogo: `#CAT/p28.9` (e o esquerdo, `p28.8`);
+- trem de força e embreagem: `#F5-TREM` (aparece no passo 10, com a roda).
+
+**Causa (conferida nas telas e no código em 01/01/2027):** há dois desenhos. A P69 refez o da casca em caracol, pelo anúncio (`esticador` em `ref/blender/casca_ug2_detalhe.py`). As peças `esticador_e` e `esticador_d` de `susp-t-balanca.glb` continuam a gota com furos redondos da P40 (`ref/blender/susp_t_ug2.py`), e esse arquivo abastece as três telas, mais `#F5-SUSPT`. Os furos vêm do desenho do catálogo; nem o anúncio nem a moto do dono os têm.
+**Ler:** P69 (item f) e `docs/lotes/conferencia-p69.md`; as duas fotos `JL122001-esticador-ml-*.webp`; prancha 26 da UG2, itens 8, 9 e 13; `lab/src/ui/suspt/`, `lab/src/ui/embreagem/cena.ts`; `lab/test/roda-vizinhas.test.ts` e `roda-t3d.test.ts`.
+**Fazer:**
+1. Um desenho só: contorno e raios numa função única, usada pela casca e por `susp_t_ug2.py`.
+2. Refazer `esticador_e` e `esticador_d` como sólidos em caracol, com a garra, os riscos em leque e a borda ondulada. Um é o espelho do outro (marcas L e R). Os números da escala entram se couberem no peso do arquivo; se não, dizer na ficha.
+3. Conferir o encosto: a borda do caracol apoia no pino da balança, que precisa existir em `susp-t-balanca.glb`. Conferir também o calço (`p28.13`), hoje um losango suposto.
+4. Textos: a função nas fichas passa a dizer como ajusta (girar o caracol contra o pino empurra o eixo para trás; os dois lados na mesma marca); trocar a nota "pelos desenhos da balança" e pôr as fotos do anúncio como origem da forma.
+5. Refazer os gerados (fichas, moto por dentro, pares que se atravessam) e o modelo simples das duas fichas.
+
+**Pronto:** as quatro telas do relato e `#F5-SUSPT` mostram o mesmo caracol, no computador e no celular; teste que falha se a forma da casca e a da balança se separarem de novo; garra e pino do lado certo nos dois lados da moto; juízes às cegas contra a foto com 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
+**Não fazer:** mudar a casca, que o dono diz estar certa; mudar a conta do recuo do eixo (`lab/src/modelos/corrente.ts`); chamar de medida: o tamanho vem de proporção de foto de anúncio.
