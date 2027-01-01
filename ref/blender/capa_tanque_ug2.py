@@ -97,7 +97,7 @@ def descarta(q):
 
 CO, SO = math.cos(INCLINA), math.sin(INCLINA); EIXO, NORMAL = np.array([CO, 0, -SO]), np.array([SO, 0, CO])
 BORDA = None                                                              # ângulo, altura da superfície crua e raio na beirada do furo
-ALMOFADA = [(.702, .214), (.713, .181), (.725, .155), (.738, .140), (.763, .1275), (.84, .095)]          # degrau em volta de cada parafuso da frente
+ALMOFADA = [(.700, .2146), (.7235, .1555), (.7325, .1425), (.84, .0805)]          # degrau em volta de cada parafuso da frente
 
 
 def lado_da_linha(q, L):
@@ -157,7 +157,7 @@ def relevo(x, y):
 
 
 ENCAIXE, ENCAIXE_D = 3.0, 1.5                                                             # fundo do rebaixo da peça preta (suposto: as fotos mostram a fresta escura e o degrau por dentro, não a medida)
-LABIO, PE_ENCAIXE = [(.832, .7405), (.90, .7425), (.95, .7475), (1.0, .7495)], [(1.0, .9755), (.975, .963), (.945, .941), (.912, .921), (.900, .917), (.866, .836), (.831, .7435)]          # em (s, v)
+LABIO, PE_ENCAIXE = [(.832, .7405), (.86, .7385), (.89, .7345), (.93, .733), (1.0, .7325)], [(1.0, .9755), (.975, .963), (.945, .941), (.912, .921), (.900, .917), (.866, .836), (.831, .7435)]          # em (s, v)
 _ENC = []
 
 
@@ -167,7 +167,7 @@ def no_encaixe(q, por_dentro=False):
         a, b = (np.array(na_carta(x)) * [1, 1] for x in (LABIO, PE_ENCAIXE)); e = np.array([1, -1]); _ENC.append(np.concatenate([a, a[::-1] * e, b[::-1] * e, b]))
     o = np.zeros(len(q)); m = (q[:, 0] < -.2) & (np.hypot(*q.T) > .70)
     if m.any():
-        p = q[m]; d = ate(p, _ENC[0]) * np.where(dentro(p, _ENC[0]), 290, -290); o[m] = (ENCAIXE_D if por_dentro else ENCAIXE) * rampa(d, np.interp(np.hypot(*p.T), [.75, .80], [-3, -14]) if por_dentro else 0, 2.2)
+        p = q[m]; d = ate(p, _ENC[0]) * np.where(dentro(p, _ENC[0]), 290, -290); o[m] = (ENCAIXE_D if por_dentro else ENCAIXE) * rampa(d, np.interp(np.hypot(*p.T), [.75, .80], [2, -14]) if por_dentro else 0, 2.2)
     return o
 
 
@@ -177,10 +177,14 @@ def superficie(q, encaixe=True):
     if encaixe and (e := no_encaixe(q, encaixe == "dentro")).any():
         i = np.where(e > 0)[0]; A, B = (casca(q[i] + d) - casca(q[i] - d) for d in ((.003, 0), (0, .003))); N = np.cross(A, B); P[i] -= N / np.linalg.norm(N, axis=1, keepdims=True) * e[i][:, None]
     P[:, 2] += relevo(P[:, 0] + FURO[0], np.abs(P[:, 1])); m = (q[:, 0] > .68) & (np.abs(q[:, 1]) < .30); a = np.zeros(len(q))
-    a[m] = REBAIXO * (.5 if encaixe == "dentro" else 1) * rampa(lado_da_linha(q[m], ALMOFADA), -.0045, .0045) * (1 - rampa(np.abs(q[m, 1]), .206, .214)); return P - NORMAL * a[:, None]
+    f = np.clip((q[m, 0] - .700) / .088, 0, 1.1); d = np.clip(lado_da_linha(q[m], ALMOFADA) / degrau(q[m, 0]) / 2 + .5, 0, 1)
+    a[m] = (REBAIXO[0] + (REBAIXO[1] - REBAIXO[0]) * f) * (.7 if encaixe == "dentro" else 1) * d * (1 - rampa(np.abs(q[m, 1]), .206, .214)); return P - NORMAL * a[:, None]
 
 
-REBAIXO = 2.2                                                             # fundo do assento dos parafusos (suposto); por dentro ele salta metade disso (fotos 5 e 6 da preta)
+# Fundo do assento dos parafusos, atrás e na borda da frente: é uma faceta mais inclinada que o painel. O furo, redondo na foto 4 da preta e achatado (0,56) na de cima,
+# pede uns 42 graus, contra 28 do painel; com 3,8 mm na frente ficam uns 35 (o resto é dúvida da câmera). Por dentro ele salta 70 % disso (fotos 5 e 6 da preta).
+REBAIXO = (.9, 3.8); FURO_P = 5.2                                         # raio do furo, pelas mesmas duas fotos
+degrau = lambda a: .0035 + .0035 * np.clip((a - .70) / .088, 0, 1.1)      # meia largura da rampa do assento, mais larga na frente (foto 4 da preta)
 
 
 def fora(q, h=.0016, encaixe=True):
@@ -354,11 +358,12 @@ def capa():
     ang = np.interp([0, math.pi], t, np.arange(len(t))); pf, pt = (inversa(np.array([[x, 0.]]), np.array([[x / 185 + .41, 0.]]))[0] for x in (48.7, -48.7))
     eixo = lambda a, b: [(x, 0.0) for x in np.linspace(a, b, max(2, int(abs(a - b) / .0125)), endpoint=False)]; perto = [[(inversa(np.array([[g * (48.7 + d), 0.]]), np.array([[g * (48.7 + d) / 185 + .41, 0.]]))[0][0], 0.0) for d in (.25, .6, 1.0, 1.5, 3.2)] for g in (1, -1)]
     C = [(a, b) for a, b in F[1:]] + beira[:-1] + eixo(beira[-1][0], perto[1][-1][0]) + perto[1][::-1] + [(pt[0], 0.0)] + [tuple(x) for x in arco[::-1]] + [(pf[0], 0.0)] + perto[0][:-1] + eixo(perto[0][-1][0], F[0][0]) + [F[0]]
-    paraf = [np.array([(.7515 + 6 * math.cos(a) / 500, .184 + 6 * math.sin(a) / 295) for a in np.linspace(0, 2 * math.pi, 28, endpoint=False)])]
-    L = reparte(ALMOFADA[:-1] + [(.796, .1136)], .007, False); j = [np.concatenate(aneis)]; assento = [lateral(L, d) for d in (-.0052, -.0026, 0, .0026, .0052)]
+    c = np.array([[.7515, .184]]); A, B = ((superficie(c + d) - superficie(c - d))[0] / .002 for d in ((.001, 0), (0, .001))); J = np.stack([A, B], 1); U = np.linalg.qr(J)[0]; t_ = np.linspace(0, 2 * math.pi, 28, endpoint=False)
+    paraf = [c + (np.linalg.pinv(J) @ (FURO_P * (np.outer(U[:, 0], np.cos(t_)) + np.outer(U[:, 1], np.sin(t_))))).T]          # círculo de verdade no plano do assento
+    L = reparte(ALMOFADA[:-1] + [(.796, .1059)], .007, False); j = [np.concatenate(aneis)]; assento = [lateral(L, (k * degrau(L[:, 0]))[:, None]) for k in (-1.35, -1, 0, 1, 1.35)]
     x = np.arange(652, 956, 2.6); p_, q_, *_r = no_vinco(x); w = q_ - p_; e = np.minimum(1, w / 6); linhas = [em_planta(np.stack([x, y], 1)) for y in (p_ - 3.5 * e, p_ - 1.4 * e, p_, p_ + 1.4 * e, (p_ + q_) / 2, q_ - 1.4 * e, q_, q_ + 1.4 * e, q_ + 3.5 * e, q_ + 8)]
     x = np.arange(836, 952, 4.0); l_ = no_vinco(x)[3]; linhas += [em_planta(np.stack([x, l_ + d], 1)) for d in (-5, -2.4, 0, 2.4, 5)]
-    linhas += [np.array(na_carta([(.01, LIN[ARESTA] + d), (1, LIN[ARESTA] + d)], .0075)) for d in (-.0075, -.0028, 0, .0028, .0075)]
+    linhas += [np.array(na_carta([(.01, LIN[ARESTA] + d), (.84 if d > 0 else 1, LIN[ARESTA] + d)], .0075)) for d in (-.0075, -.0028, 0, .0028, .0075)]
     linhas += assento; no_encaixe(np.zeros((1, 2)))
     for d in (0, .9, 1.6, 2.3):                                           # degrau do encaixe
         b = np.array(na_carta(PE_ENCAIXE)); k = lateral(b, d / 290); k = k if d == 0 or dentro(k[8:9], _ENC[0])[0] else lateral(b, -d / 290); linhas += [np.array(na_carta([(s, v + d / 290) for s, v in LABIO])), k]
@@ -410,6 +415,11 @@ def reto(P, passo=.004):
     return o + [P[-1]]
 
 
+def redondo(P, k):
+    """Do ponto k em diante a poligonal, em (s, v), vira curva lisa que chega deitada ao eixo."""
+    return list(P[:k]) + [p for p in curva(list(P[k:]) + [(2 - P[-2][0], P[-2][1])], 4) if p[0] < .999] + [P[-1]]
+
+
 def distancia(P, L):
     """De cada ponto à poligonal aberta L, no espaço (mm)."""
     d = np.full(len(P), 1e9)
@@ -420,8 +430,8 @@ def distancia(P, L):
 
 def preta():
     """Peça preta de trás, em níveis: asas embaixo, escudo do meio e barra de cima no nível alto, chanfro na borda de cima e as janelas com moldura rebaixada."""
-    zero = lambda L: [(a, 0.0 if abs(b) < 1e-3 else b) for a, b in L]; topo, quebra, fundo, painel = (zero(reto(x)) for x in (TOPO, QUEBRA, FUNDO, PAINEL)); jan = reto(JANELA + JANELA[:1])[:-1]
-    eixo = lambda a, b: [(x, 0.0) for x in np.linspace(a[0], b[0], max(2, round(abs(a[0] - b[0]) / .006)) + 1)[1:-1]]; g = malha_da_carta(.0075, False); ASA = .6; o = []; alta = lambda P: np.interp(P[:, 2], [-95, -20], [5.8, 3.4])          # o painel do meio sobe mais embaixo
+    zero = lambda L: [(a, 0.0 if abs(b) < 1e-3 else b) for a, b in L]; topo, quebra, fundo, painel = (zero(reto(x)) for x in (TOPO, QUEBRA, redondo(FUNDO, 3), redondo(PAINEL, 0))); jan = reto(JANELA + JANELA[:1])[:-1]
+    eixo = lambda a, b: [(x, 0.0) for x in np.linspace(a[0], b[0], max(2, round(abs(a[0] - b[0]) / .006)) + 1)[1:-1]]; g = malha_da_carta(.0075, False); ASA = .6; o = []; alta = lambda P: np.interp(P[:, 2], [-95, -20], [6.6, 3.8])          # o painel do meio sobe mais embaixo
     J = casca(jan); c = J.mean(0)
 
     def encolhe(L, mm):
@@ -552,4 +562,4 @@ if __name__ == "__main__":
     SAIDA, REL = sys.argv[sys.argv.index("--") + 1:][:2]
     limpar(); capa(); faixa(); preta(); orelhas()
     exportar(SAIDA, REL, {"origem": "centro do furo, na superfície; eixos da moto (X frente, Y esquerda, Z cima)", "na_moto_mm": FURO.tolist(), "inclinacao_graus": math.degrees(INCLINA), "normal": NORMAL.round(5).tolist(),
-                          "suposto": ["espessura 2,5 mm", "simetria", "assento dos parafusos da frente 2,2 mm mais fundo", "encaixe da peça preta com 3 mm", "níveis, espessura e folga da peça preta", "fundo da concha do guidão (até 5 mm)", "raio de 1,5 mm nas quinas dos vincos", "forma das orelhas, suportes, nervuras e dentes de dentro"]})
+                          "suposto": ["espessura 2,5 mm", "simetria", "assento dos parafusos da frente 0,9 a 3,8 mm mais fundo", "encaixe da peça preta com 3 mm", "níveis, espessura e folga da peça preta", "fundo da concha do guidão (até 5 mm)", "raio de 1,5 mm nas quinas dos vincos", "forma das orelhas, suportes, nervuras e dentes de dentro"]})
