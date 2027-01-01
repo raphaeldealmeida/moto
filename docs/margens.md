@@ -389,6 +389,22 @@ Passa se:
 
 Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar. O assento do tensor no cilindro muda para caber a peça na medida nova; as outras peças ficam idênticas.
 
+## P89: unidade do ABS em 3D detalhado (regra escrita antes de pôr no site e de julgar, 31/12/2026)
+
+**Só verificação.** Nenhum dado publicado é previsto: fotos, prancha e nota de treinamento entram na montagem. O modelo já estava em rascunho quando esta regra foi escrita; nenhuma nota tinha sido dada.
+**Fontes:** seis fotos da unidade e quatro do suporte (ChapaMotoParts 00515363, 00531606 e 00531679), prancha 37 da UG2 e a nota de treinamento da FI USD, p. 126 e 127 (versão anterior, painel de antes do TFT), para as ligações e o lugar.
+**Escala:** sem cota publicada; a cabeça do parafuso banjo, de 14 mm entre faces (chave da nota de treinamento). Segunda leitura pelo desenho da nota. Não é medida.
+**Suposto:** altura e bolsos da guia das mangueiras, espessura da chapa, profundidade dos furos, inclinação da unidade na moto, caminho de cada mangueira entre as pontas. O miolo não é desenhado.
+
+Passa se:
+1. três juízes sem contexto dão média de 3,5 ou mais à forma (média das notas das pranchas da unidade e do suporte, foto | modelo, pela mesma câmera), sem arredondar;
+2. nenhuma peça da unidade, do suporte ou da guia atravessa outra, montada e separando, e o teste acusa uma colisão forçada;
+3. a unidade montada não atravessa o tanque interno da P92, a direção nem o radiador, e as quatro mangueiras não atravessam o tanque, a unidade nem umas às outras;
+4. cada mangueira termina a menos de 2 mm do meio do olhal dela, na ligação que os manuais indicam;
+5. a ficha abre com a peça nova, e as páginas dos dois freios e #MOTO abrem em tela larga e em 390 px sem erro no console.
+
+Para a forma, as fotos julgadas são as mesmas que serviram para modelar; não há foto independente. Uma correção é permitida depois da primeira rodada, com juízes novos. Se não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
