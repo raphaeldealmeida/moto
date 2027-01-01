@@ -550,7 +550,7 @@
    "id": "p27.11",
    "nome": "Porca da direção",
    "sistema": "sis.quadro",
-   "funcao": "Aperta a pré-carga dos rolamentos da coluna.",
+   "funcao": "Aproxima as pistas das esferas dos rolamentos da direção. Frouxa, a coluna balança; apertada demais, o guidão prende.",
    "noGrafo": false,
    "codigos": [
     {
@@ -578,10 +578,37 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "porca"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pela foto do jogo da UG2 (DK181075, ChapaMotoParts): quatro rasgos para a chave e um degrau numa das faces; tamanho suposto. Nada medido. Juízes às cegas: 4, 4 e 4 de 5 (sem a rosca desenhada).",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 4.0
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -594,6 +621,39 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "b8ca10b5eed98fd4e3940b2045315828818dce020b6e6192e8f9ad512a7381c9"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627446/00515440-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "919c0e9fcc3758c9107dbd30e150ba28330a3215ea61b25543266b6eef06e674"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627448/00515440-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "5a1c121c9a3a0144d6b0bdf64a9ba4318e25c36649c9225f11bd2b65a0eaad28"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627449/00515440-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "e43f0e85b6437f1699df5f2f6afc019594eacf2878c5d5c97f22490c5bd139a9"
     }
    ],
    "compra": [],
@@ -11035,7 +11095,7 @@
    "id": "u25.1",
    "nome": "Quadro (conjunto) K14 EURO IV CKD",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "A estrutura que liga a direção, o motor, a balança e o banco. No 3D aparece só o tubo da frente, em que a coluna da direção gira.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11050,9 +11110,26 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-caixa.glb",
+     "partes": [
+      "caixa"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Só o trecho da caixa de direção, com o começo das vigas. Nenhuma foto mostra essa parte sozinha: forma, medidas e o dente do batente são supostos. Nada medido."
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -11150,7 +11227,7 @@
    "id": "u25.4",
    "nome": "Kit de cone da direção com graxa",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "As quatro pistas dos rolamentos da direção: duas presas ao tubo do quadro e duas que giram com a coluna. Vem com a graxa.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11165,9 +11242,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "pista_mesa",
+      "pista_quadro_baixo",
+      "pista_porca",
+      "pista_quadro_cima"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido."
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -11220,7 +11317,7 @@
    "id": "u25.8",
    "nome": "Capa da pista da direção",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "Anel com aba virada para baixo, entre a pista de cima e a porca: cobre a boca do tubo e barra água e poeira nos rolamentos da direção.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11235,11 +11332,73 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "capa"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pela foto do jogo da UG2 (DK181076, ChapaMotoParts); tamanho suposto. Nada medido. Juízes às cegas: 4, 4 e 4 de 5.",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 4.0
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627446/00515440-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "919c0e9fcc3758c9107dbd30e150ba28330a3215ea61b25543266b6eef06e674"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627448/00515440-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "5a1c121c9a3a0144d6b0bdf64a9ba4318e25c36649c9225f11bd2b65a0eaad28"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627449/00515440-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "e43f0e85b6437f1699df5f2f6afc019594eacf2878c5d5c97f22490c5bd139a9"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -11466,7 +11625,7 @@
    "id": "u25.17",
    "nome": "Gaiola do rolamento superior da direção",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "Segura as esferas do rolamento de cima da direção, separadas umas das outras.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11481,9 +11640,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "gaiola_cima",
+      "esferas_cima"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -11501,7 +11679,7 @@
    "id": "u25.18",
    "nome": "Gaiola do rolamento inferior da direção",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "Segura as esferas do rolamento de baixo da direção, separadas umas das outras.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11516,9 +11694,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "gaiola_baixo",
+      "esferas_baixo"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -19115,7 +19312,7 @@
    "id": "u55.3",
    "nome": "Suporte superior NS 200 JF151067 preto fosco",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 55, Peças fundidas pintadas); a função ainda não foi descrita.",
+   "funcao": "A mesa de cima da direção: prende o topo dos dois tubos do garfo na coluna.",
    "noGrafo": false,
    "codigos": [
     {
@@ -19130,11 +19327,76 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha direcao.mesa_superior, a mesma peça",
+    "nota": "o mesmo desenho da ficha direcao.mesa_superior. Nada medido",
+    "mesmaDe": "direcao.mesa_superior",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "mesa_superior",
+      "mesa_superior_usinada"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos da peça da UG2 (JF151067, ChapaMotoParts); escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JF151067-mesa-superior-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710554/00531656-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/mesa-superior-direcao-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"MESA SUPERIOR DIREÇÃO DOMINAR NS 200 2025-2026 - ( Original )\"; usada, 2025-2026, código da loja 00531656; o número JF151067 está fundido na face de baixo (foto 5), o mesmo da prancha 55 da UG2, item 3; o anúncio mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "c8a5ff8324a6b645f9d78abd169ed9c9bba6180b780bc7c1a41b8bef8b5aa9ac"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF151067-mesa-superior-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710555/00531656-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/mesa-superior-direcao-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"MESA SUPERIOR DIREÇÃO DOMINAR NS 200 2025-2026 - ( Original )\"; usada, 2025-2026, código da loja 00531656; o número JF151067 está fundido na face de baixo (foto 5), o mesmo da prancha 55 da UG2, item 3; o anúncio mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "b8f9cf22f04c31b6a2aa36422b0190f72a5867b12a2076b87f3b64252d6968aa"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF151067-mesa-superior-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710558/00531656-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/mesa-superior-direcao-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"MESA SUPERIOR DIREÇÃO DOMINAR NS 200 2025-2026 - ( Original )\"; usada, 2025-2026, código da loja 00531656; o número JF151067 está fundido na face de baixo (foto 5), o mesmo da prancha 55 da UG2, item 3; o anúncio mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "6a39cbaf999a0224c92151e17faaccfc21e98f38c4f5b2c0500b8549c34cf5db"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF151067-mesa-superior-chapa-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710556/00531656-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/mesa-superior-direcao-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"MESA SUPERIOR DIREÇÃO DOMINAR NS 200 2025-2026 - ( Original )\"; usada, 2025-2026, código da loja 00531656; o número JF151067 está fundido na face de baixo (foto 5), o mesmo da prancha 55 da UG2, item 3; o anúncio mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "b05a5e6aabcca4be36c0f097211c70bb7b8846ead3ce4c79fe54a8a9b458008d"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

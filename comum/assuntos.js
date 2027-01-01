@@ -25,7 +25,7 @@ export const AULAS = {
 
 /** Nome de cada página nos links. Guias e experimentos têm de ser iguais aos das telas de entrada (lab/src/modulos.ts). */
 export const TITULOS = {
-  F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-TREM/rampas': 'Rampas da embreagem, em 3D', 'F5-TREM/cambio': 'Câmbio por dentro, em 3D', 'F5-TREM/valvulas': 'Válvulas por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D', 'F5-ARREF/dentro': 'Arrefecimento por dentro, em 3D',
+  F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-DIRECAO': 'Direção em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-TREM/rampas': 'Rampas da embreagem, em 3D', 'F5-TREM/cambio': 'Câmbio por dentro, em 3D', 'F5-TREM/valvulas': 'Válvulas por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D', 'F5-ARREF/dentro': 'Arrefecimento por dentro, em 3D',
   'F5-OLEO': 'Lubrificação em 3D', 'F5-OLEO/dentro': 'Bomba de óleo por dentro, em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-ELET/dentro': 'Alternador por dentro, em 3D', 'F5-ELET/partida': 'Partida por dentro, em 3D', 'F5-INJ': 'Injeção em 3D', 'F5-INJ/dentro': 'Injetor por dentro, em 3D', 'MOTO/p22.1': 'Silencioso na moto',
   'MOTO/p05.1': 'Comando de válvulas na moto', 'MOTO/garfo.tubos': 'Garfo na moto', 'MOTO/roda.d': 'Roda dianteira na moto',
   'CAT/ug2/prancha-20': 'Escapamento, no desenho da Bajaj',
@@ -58,7 +58,8 @@ export const ASSUNTOS = [
   { id: 'escape', aulas: [14], pecas: ['MOTO/p22.1', 'CAT/ug2/prancha-20'], guias: ['MAN/escapamento'], testes: [], fichas: ['p22.', 'u20.'] },
   { id: 'freio_d', aulas: [15], pecas: ['F5/pinca', 'F5'], guias: ['MAN/freio_dianteiro'], testes: ['E002', 'E003', 'E001', 'E006', 'E007'], fichas: ['freio.d.', 'abs.unidade', 'abs.fonica_d', 'abs.sensor_d'] },
   { id: 'freio_t', aulas: [15], pecas: ['F5-FREIOT/pinca', 'F5-FREIOT'], guias: ['MAN/freio_traseiro'], testes: ['E016'], fichas: ['freio.t.', 'abs.fonica_t', 'abs.sensor_t'] },
-  { id: 'suspensao', aulas: [16], pecas: ['F5-SUSPT', 'MOTO/garfo.tubos'], guias: ['MAN/suspensao'], testes: ['E010', 'E009'], fichas: ['garfo.', 'direcao.', 'p28.1'] },
+  { id: 'suspensao', aulas: [16], pecas: ['F5-SUSPT', 'MOTO/garfo.tubos'], guias: ['MAN/suspensao'], testes: ['E010'], fichas: ['garfo.', 'p28.1'] },
+  { id: 'direcao', aulas: [16], pecas: ['F5-DIRECAO'], guias: ['MAN/suspensao'], testes: ['E009'], fichas: ['direcao.', 'p27.11', 'p40a.26', 'u25.4', 'u25.8', 'u25.17', 'u25.18', 'u39.16', 'u39.17', 'u55.3'] },
   { id: 'pneus', aulas: [16], pecas: ['MOTO/roda.d'], guias: ['MAN/rodas_guidao'], testes: [], fichas: ['roda.'] },
 ];
 
@@ -133,8 +134,8 @@ export const PONTOS = {
     },
   },
   16: {
-    passos: { 1: [ver('garfo.tubos', 'Ver o garfo na moto')], 3: [['F5-SUSPT', 'Ver a mola e o amortecedor trabalhando, em 3D']], 5: [['E010', 'Testar: por que a frente afunda ao frear?']], 6: [['E009', 'Testar: como a inclinação do garfo afeta a direção?'], ['MAN/suspensao', 'Cuidar: óleo do garfo e folgas']] },
-    pecas: { 'Garfo invertido (USD)': [ver('garfo.tubos', 'Ver o garfo na moto'), ['MAN/suspensao', 'Cuidar: óleo do garfo']], 'Pneu e roda (massa não suspensa)': [ver('roda.d', 'Ver a roda na moto'), ['MAN/rodas_guidao', 'Cuidar: pressão e sulco']], 'Geometria: caster e trail': [['E009', 'Testar: como a inclinação do garfo afeta a direção?']] },
+    passos: { 1: [ver('garfo.tubos', 'Ver o garfo na moto')], 3: [['F5-SUSPT', 'Ver a mola e o amortecedor trabalhando, em 3D']], 5: [['E010', 'Testar: por que a frente afunda ao frear?']], 6: [['F5-DIRECAO', 'Ver a direção por dentro, em 3D'], ['E009', 'Testar: como a inclinação do garfo afeta a direção?'], ['MAN/suspensao', 'Cuidar: óleo do garfo e folgas']] },
+    pecas: { 'Garfo invertido (USD)': [ver('garfo.tubos', 'Ver o garfo na moto'), ['MAN/suspensao', 'Cuidar: óleo do garfo']], 'Pneu e roda (massa não suspensa)': [ver('roda.d', 'Ver a roda na moto'), ['MAN/rodas_guidao', 'Cuidar: pressão e sulco']], 'Geometria: caster e trail': [['F5-DIRECAO', 'Ver o trail no chão, em 3D'], ['E009', 'Testar: como a inclinação do garfo afeta a direção?']] },
   },
 };
 
