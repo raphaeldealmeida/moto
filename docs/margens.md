@@ -620,6 +620,8 @@ Passa se:
 **Só verificação.** Nenhum dado publicado é previsto: as fotos entram na montagem.
 **Pergunta:** no cubo da UG2 (`YJP88009`), as molas entram em copos fundos que avançam para o motor, como no da Pulsar N250 (`YJR05011`)?
 **Como se decide:** dois leitores sem contexto olham a foto do cubo da UG2 (prancha 17, item 9) ao lado de fotos dos dois lados de cubos da mesma família, sem saber da pergunta. **Confirma** se os dois disserem que a foto da UG2 mostra o lado dos dentes, com braços lisos e fechados, e que a construção é a do cubo da N250. Nesse lado, braço liso quer dizer copo fechado para o motor e aberto para fora.
+**Primeira leitura: não fechou.** Os dois viram braços lisos (75 % cada um), mas um disse lado dos dentes (75 %) e o outro lado da aba (70 %). O recorte tinha 85 px ampliados dez vezes, e a cópia da foto na 99rpm, com uns 130 px, não foi mostrada.
+**Segunda leitura (emenda escrita antes de fazê-la):** os dois recortes da mesma foto lado a lado, menos ampliados, e três leitores novos, com as mesmas perguntas. Confirma só se os **três** disserem lado dos dentes com braços lisos. Somando as duas leituras, é no mínimo quatro de cinco. Se um discordar, a P114 não se confirma: o cubo não muda, e a dúvida fica escrita.
 **O que a foto não dá:** a profundidade do copo. Ela fica **suposta**. Limites: a sombra do platô pede a aba a uns 25 a 45 mm da mesa (P110); a mola montada tem 36,6 mm; o parafuso, 22 mm. Nenhuma cota sai da N250.
 **Se confirmar, o desenho muda assim:** o fundo dos copos, a placa, o acionador e a ponta das torres ficam onde estão ao longo do eixo; a coroa de dentes, os discos, a aba do cubo, a aba do platô e a cesta andam 8 mm para fora. É o mesmo que afundar os copos 8 mm, e não invade o fundo da cesta.
 
