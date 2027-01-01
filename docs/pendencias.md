@@ -124,6 +124,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P103 | Injeção: desenhar o filtro de gasolina em linha, com os tubos da bomba até ele, e confirmar código e lugar na UG2 | 3D | aberta |
 | P104 | Freio traseiro: o pino das pastilhas em 3D cita os itens 14 e 16 da prancha 37, que são o pino do garfo do cilindro mestre | 3D | aberta |
 | P105 | Arrefecimento, passo da ventoinha: marcar no termômetro a temperatura de ligar e diferenciar as setas do vento das da ventoinha | página | aberta |
+| P106 | Moto inteira, "Peças por dentro": peças que ainda se atravessam (tela e galerias de óleo com o câmbio; escape com o termostato; velas com o comando; bobinas com o corpo de borboleta) | 3D | aberta |
+| P107 | Moto inteira, "Peças por dentro": pôr a balança e o amortecedor, que já têm malha, e o pinhão da página do câmbio depois da P82 | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -987,7 +989,7 @@ Esses pedaços ficaram na P68 porque pareciam iguais nas fotos da moto inteira; 
 
 **Fazer, em lotes, cada um publicado sozinho:**
 1. **Rodas:** feito na P90 (31/12/2026).
-2. **Peças por dentro com malha pronta:** carregar as 113 no lugar das formas simples, pelo mesmo caminho das fichas (`modelo3d.detalhado`), com carga só ao abrir o modo e versão aliviada se pesar. Clique, destaque e explosão continuam.
+2. **Feito em 01/01/2027:** 132 das 206 peças aparecem com a malha das páginas dos sistemas (eram 12), no lugar em que a página as desenha; as outras 74 não têm malha (lote 7). Seis arquivos aliviados por região (`lab/public/pecas/moto/`), baixados só ao abrir o modo: 4,1 MB, contra 11,7 de antes. Código em `lab/src/pecas/por-dentro.ts` e `lab/src/ui/por-dentro.ts`; `lab/test/moto-por-dentro.test.ts` acusa peça com malha em forma simples. Ao mudar uma malha de origem, refazer com `GERAR=1 npx vitest run test/moto-por-dentro.test.ts`. Só verificação. Restam dois engasgos curtos na carga (até 0,28 s com a máquina cheia). O pedido era: **peças por dentro com malha pronta:** carregar as 113 no lugar das formas simples, pelo mesmo caminho das fichas (`modelo3d.detalhado`), com carga só ao abrir o modo e versão aliviada se pesar. Clique, destaque e explosão continuam.
 3. **Por fora, a traseira:** para-lama, arco e suportes.
 4. **Por fora, o meio:** carenagem e chapas junto ao tanque. As tampas laterais têm pendência própria (P95); a capa do tanque entrou em 31/12/2026.
 5. **Pés:** suportes, pedaleiras e pedal de câmbio.
@@ -1227,3 +1229,18 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** marca da temperatura de ligar no termômetro, tirada do fato; vento e ventoinha com aspecto diferente; uma cor para cada coisa.
 **Pronto:** juízes sem contexto dizem a que temperatura ela liga e o que é vento e o que é ventoinha; claro, escuro e celular conferidos.
 **Não fazer:** setas sobre fios; texto que responda à pergunta do passo.
+
+## P106: peças que se atravessam em "Peças por dentro"
+
+**Origem (01/01/2027):** com as malhas do lote 2 da P91, os pares que se atravessam caíram de 417 para 254, mas ficaram à vista conflitos entre páginas que supuseram cada uma o seu lugar: a tela de óleo, a galeria de recalque e a do câmbio atravessam o tambor seletor; o tubo de escape simples atravessa o termostato, a tampa dele e a mangueira de derivação; as velas atravessam o comando; as bobinas, o corpo de borboleta.
+**Ler:** P91 (lote 2); `lab/test/moto-por-dentro.test.ts` (`LONGE`); `lab/src/pecas/oleo*.ts`, `cambio*.ts`, `valv-viva.ts`, `arref-viva.ts`; manuais de serviço (cárter, bomba de óleo, tambor seletor, cabeçote).
+**Fazer:** listar os 254 pares por script e separar encaixe de montagem, folga de desenho e erro; decidir cada erro pelo manual, e não pela página mais fácil de mudar; acertar a página do sistema e a moto inteira juntas; teste com a lista do que pode se tocar, e por quê.
+**Pronto:** os quatro casos acima resolvidos ou com o motivo escrito; nenhum par novo sem estar na lista; páginas de óleo, câmbio, válvulas e arrefecimento conferidas; testes passam.
+**Não fazer:** encolher peça para caber; mudar conta de experimento.
+
+## P107: balança, amortecedor e pinhão em "Peças por dentro"
+
+**Origem (01/01/2027):** a balança e o amortecedor têm malha (`susp-t-*.glb`) e nunca entraram nessa tela. O pinhão usa a forma da página do trem de força, porque o do câmbio estava pequeno para a corrente 520 (P82).
+**Fazer:** pôr a balança, o amortecedor e as peças deles no lugar da moto parada, na ordem certa ao separar; depois da P82, usar o pinhão corrigido.
+**Pronto:** clique, destaque e separação funcionam; nada atravessa a roda, a caixa de ar nem a corrente sem estar na lista da P106; arquivos da tela seguem leves.
+**Não fazer:** mudar os fatos do monoshock (P05).

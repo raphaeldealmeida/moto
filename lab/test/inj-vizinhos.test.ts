@@ -23,7 +23,7 @@ function daCena(o: THREE.Object3D): [string, Solido][] {
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(x.matrixWorld); t.set([-v.z * 1000, -v.x * 1000, v.y * 1000], i * 3); } r.push([x.name, solido(t, 0.15, 3)]); });
   return r;
 }
-/** A malha detalhada da ficha; sem ela, o modelo simples. A malha do sensor de temperatura é a da página da injeção: na moto ela vai para o centro do modelo simples, e é ele que dá o lugar. */
+/** A malha detalhada da ficha; sem ela, o modelo simples. A malha do sensor de temperatura é a da página da injeção, cujo cabeçote é simples: na moto o lugar é o do modelo simples, na face do cabeçote detalhado. */
 async function peca(id: string): Promise<[string, Solido][]> {
   const d = ficha(id)?.modelo3d.detalhado; if (d?.partes && id !== 'arref.sensor_temperatura') return daCena(await montada(d.arquivo, d.partes)).map(([n, s]) => [`${id} ${n}`, s]);
   const g = new THREE.Group(); for (const f of todasGeometrias().find((p) => p.g.id === id)!.g.formas) g.add(malha(f, new THREE.MeshBasicMaterial())); return daCena(g).map(([, s]) => [id, s]);

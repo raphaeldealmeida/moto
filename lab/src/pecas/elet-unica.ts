@@ -2,11 +2,13 @@
 // (relé, caixa de fusíveis, painel, cabos de partida e de terra), a que peça do grafo cada malha pertence e para onde cada uma vai ao
 // desmontar. Puro (sem Three.js). Referencial (mm): o de elet-viva.ts e de partida-viva.ts, que têm a mesma origem.
 import { refEletrica, geometriaEletrica } from './eletrica';
-import { conjuntoDe, FIOS_MOTO, levar, naCena, NA_MOTO, porEm, type Conjunto, type FioMoto, type Lugar } from './elet-moto';
+import { conjuntoDe, FIOS_MOTO, levar, MOTO, naCena, NA_MOTO, porEm, type Conjunto, type FioMoto, type Lugar } from './elet-moto';
 import { PARTES_ELET, type Fio, type P3 } from './elet-viva';
 import { EIXOS, pose, type Giros, type Pose } from './partida-viva';
 
 const r = refEletrica();
+/** A origem da moto (chão, no pneu traseiro) neste referencial. */
+export const ORIGEM_MOTO = MOTO;
 
 // ---------- Um rotor só ----------
 /** Do rotor do alternador para o nome da mesma peça na partida: na partida, estas é que giram e levam a força. */
