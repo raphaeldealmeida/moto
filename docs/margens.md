@@ -655,6 +655,8 @@ Passa se:
 
 Uma correção é permitida em cada julgamento, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo da margem, publica com a nota e o motivo na ficha. As telas dos juízes são feitas no Blender com a cena e a câmera do código do site, porque esta execução não abre navegador: a conferência nas telas de verdade vem depois. As fotos julgadas são as mesmas que serviram para modelar.
 
+**Resultado (01/01/2027):** os nove itens passam por testes, contas e imagens do Blender; nenhuma tela foi aberta. **Forma:** média de 3,75 nos três juízes, na primeira rodada (a forma simples teve 1,1, 1,3 e 1,1); a pista, sozinha, teve 3,33. **Entendimento:** na primeira rodada, a Q2 não passou: os três disseram que as telas não mostravam por que os rolamentos são dois. A correção permitida tira o de baixo no fim do passo 2, e a coluna tomba até o tubo. Com três juízes novos, as cinco respostas batem com o gabarito. Os três disseram que o "gira leve, sem raspar" da Q2 foi em parte deduzido do desenho, porque nenhuma legenda o escreve. Depois dessa rodada houve acertos que nenhum juiz viu (lista no laudo). Laudo em `docs/lotes/conferencia-p126.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -737,3 +739,4 @@ Uma correção é permitida em cada julgamento, com juízes novos. Vale a média
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
 | 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
 | 01/01/2027 | P116 · Lugar do motor no 3D (regra escrita antes, commit 005257b; só verificação) | nenhuma; fato novo `motor.virabrequim_altura`; `motor.inclinacao_cilindro` de 0,35 para 0,1745 rad | Virabrequim 20 mm mais baixo e cilindro a 10°, por sete figuras. Pares que se tocam: 104 para 101. Tampa do filtro com o duto passou na segunda rodada, no limite: 3,53 (3,47 na primeira; forma da P101, 2,73) |
+| 01/01/2027 | P126, direção por dentro | regra escrita antes de modelar e de julgar; só verificação | Forma 3,75 (passa); entendimento passa na segunda rodada, com a correção permitida. Cáster e trail continuam os da carburada; o ângulo do batente continua calculado pelo raio de giro |

@@ -244,8 +244,18 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); é uma peça só com a mesa de baixo. Por dentro é suposta, maciça; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
-     "centrar": true
+     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); é uma peça só com a mesa de baixo. Por dentro é suposta, maciça; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido. Juízes às cegas: 3,5, 4 e 3,5, junto com a mesa de baixo, que é a mesma peça de 5 (sem a rosca desenhada na ponta).",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 3.67
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
     },
     "vista": "moto"
    },
@@ -351,8 +361,18 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos da peça da UG2 (JF151067, ChapaMotoParts); escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
-     "centrar": true
+     "nota": "Forma pelas fotos da peça da UG2 (JF151067, ChapaMotoParts); escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido. Juízes às cegas: 3,5, 3,5 e 3,5 de 5 (janelas e face de baixo simplificadas).",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 3.5
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
     },
     "vista": "moto"
    },
@@ -468,8 +488,18 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); os dois ressaltos do batente aparecem nas fotos, e a altura deles no eixo é aproximada; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
-     "centrar": true
+     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); os dois ressaltos do batente aparecem nas fotos, e a altura deles no eixo é aproximada; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido. Juízes às cegas: 3,5, 4 e 3,5 de 5 (faces de baixo mais lisas que as da foto e torres baixas).",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 3.67
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
     },
     "vista": "moto"
    },
@@ -622,7 +652,17 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido."
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido. Juízes às cegas: 3,5, 3 e 3,5 de 5 (abaixo de 3,5: degraus a mais no lugar da garganta côncava contínua, borda fina, furo pequeno e face de baixo sem o degrau da foto. Só a pista foi julgada: das esferas e da gaiola não há foto).",
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 3.33
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
     },
     "vista": "moto"
    },
@@ -2986,8 +3026,18 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pela foto do jogo da UG2 (ChapaMotoParts). O código dele na UG2 não foi achado: o JL151036 é da versão carburada. Tamanho suposto. Nada medido.",
-     "centrar": true
+     "nota": "Forma pela foto do jogo da UG2 (ChapaMotoParts). O código dele na UG2 não foi achado: o JL151036 é da versão carburada. Tamanho suposto. Nada medido. Juízes às cegas: 4, 4 e 4 de 5.",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 4.0
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
     },
     "vista": "moto"
    },

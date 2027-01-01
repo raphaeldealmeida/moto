@@ -6,7 +6,7 @@ import { geoDirecao, valor } from '../src/parametros';
 import { ABRE, BALANCA, lugarDirecao, naMotoDir, naPilha, NOMES_DIR, PARTES_DIR, PILHA, poseDir, separarDir, SO_EMBAIXO, TOMBA, TUBO, VAO, Z_CIMA, type ArquivoDir } from '../src/pecas/direcao-viva';
 import { refDirecao } from '../src/pecas/direcao';
 import { geometriaFreioD, referencias, type V3 } from '../src/pecas/freio-d';
-import { NOMES, type NomeDir } from '../src/ui/direcao/cena';
+import { grupoDaMoto, NOMES, type NomeDir } from '../src/ui/direcao/cena';
 import { deltaDe, D_MAX as FIM, estadoDir, noPuxa, noTomba, noToque, RETO, TRAIL_FIM, TRAIL_RETO } from '../src/ui/direcao/conta';
 import { DEFINICAO, ERGUE, naCenaMm, PASSOS, type NomeVistaDir } from '../src/ui/direcao/definicao';
 import { doPasso, LISTA } from '../src/ui/direcao/quadro';
@@ -93,6 +93,12 @@ describe('página da direção (P126)', () => {
     for (const m of [0, 0.2, RETO, 0.8, 1]) { const e = estadoDir(m), c = esterco(geoDirecao(), deltaDe(m)); expect([e.trail, e.queda, ...e.contato, ...e.eixo]).toEqual([c.trailSolo, c.queda, c.contato[0], c.contato[1], c.eixoNoSolo[0], c.eixoNoSolo[1]]); } expect(deltaDe(1)).toBe(-FIM); expect(deltaDe(RETO)).toBe(0); expect(TRAIL_RETO).toBeCloseTo(0.085, 9); expect(TRAIL_FIM).toBeLessThan(TRAIL_RETO);
   });
   it('os testes do manual: com a folga certa o toque leva até o batente; apertada, para antes; só frouxa a coluna balança', () => { const fim = (f: 'certa' | 'frouxa' | 'apertada') => noToque(4, f); expect(fim('certa')).toBe(1); expect(fim('apertada')).toBeLessThan(0.65); expect(fim('apertada')).toBeGreaterThan(0.52); const balanca = (f: 'certa' | 'frouxa' | 'apertada') => Math.max(...[0.2, 0.4, 0.9].map((t) => Math.abs(noPuxa(t, f)))); expect(balanca('certa') + balanca('apertada')).toBe(0); expect(balanca('frouxa')).toBe(BALANCA); });
+  it('na casca, o para-lama, o farol e os espelhos viram com o guidão, e nada da roda fica para trás', () => {
+    const r = referencias().eixoRoda, caixa = (x: number, y: number, z: number, h: number): [number[], number[]] => [[x - h, y - h, z - h], [x + h, y + h, z + h]];
+    for (const [n, a, b] of [['para-lama', [1.03, 0.23, -0.07], [1.53, 0.63, 0.07]], ['farol', [1.2, 0.74, -0.13], [1.33, 0.97, 0.13]], ['espelho', [0.9, 1.15, 0.3], [0.94, 1.23, 0.42]]] as [string, number[], number[]][]) expect(grupoDaMoto(a, b), n).toBe('vira');   // caixas lidas da casca
+    for (let g = 0; g < 360; g += 15) expect(grupoDaMoto(...caixa(r[0] + 0.288 * Math.cos((g * Math.PI) / 180), r[2] + 0.288 * Math.sin((g * Math.PI) / 180), 0.03, 0.015)), `gomo a ${g}°`).toBe('fora');
+    expect(grupoDaMoto([0.48, 0.27, 0.08], [0.92, 0.75, 0.16])).toBe('');
+  });
   it('cada passo mostra o que a pergunta pede', () => {
     const fim = PASSOS.map((p) => { const v = p.cam.at(-1)![1]; return doPasso(p, 1, false, v, v); }); expect(fim.map((x) => x.lista)).toEqual(['frente', 'sem', '', 'cima', 'cima', 'batente', 'chao']); expect(fim.map((x) => x.corte)).toEqual([false, true, false, true, true, false, false]);
     expect(fim[0].gira && !!fim[2].abre && fim[3].folga === 'frouxa' && fim[4].folga === 'apertada' && fim[5].batente && fim[6].trail).toBe(true); for (const p of PASSOS) expect(doPasso(p, 1, true, p.cam[0][1], p.cam[0][1]).corte, 'a troca de passo chega sem corte').toBe(false); expect(LISTA.cima).toBe('cima');

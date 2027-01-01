@@ -54,6 +54,7 @@ export interface QuadroDir {
 export function grupoDaMoto(a: number[], b: number[]): '' | 'fora' | 'vira' | 'tanque' {
   const e = valor('dir.caster'), P = refDirecao().pontoNoSolo[0], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, d = (mx - P) * Math.cos(e) + my * Math.sin(e), s = -(mx - P) * Math.sin(e) + my * Math.cos(e), L = b[0] - a[0], z = Math.max(Math.abs(a[2]), Math.abs(b[2])), dentro = Math.min(Math.abs(a[2]), Math.abs(b[2])), umLado = a[2] * b[2] > 0;
   if (a[0] > 1.05 && L > 0.4 && b[1] < 0.6 && z < 0.065 && d > 0 && a[1] < 0.1) return 'fora';                                        // pneu e aro
+  if (L < 0.05 && z < 0.062 && Math.abs(Math.hypot(mx - referencias().eixoRoda[0], my - referencias().eixoRoda[2]) - 0.289) < 0.03) return 'fora';   // gomos soltos da banda de rodagem
   if (s > 0.3 && s < 1.1 && d > 0.01 && d < 0.066 && z < 0.155 && L < 0.3 && (!umLado || dentro > 0.035)) return 'fora';                // tubos do garfo, mesas, coluna e suportes do guidão
   if (s > 1.13 && s < 1.19 && d > -0.03 && d < 0.012 && dentro > 0.18 && umLado) return 'fora';                                         // manoplas, pesos e o que envolve a barra
   if (my > 0.79 && mx > 0.5 && mx < 0.9 && a[0] > 0.5 && d < -0.05) return 'tanque';
@@ -101,13 +102,16 @@ export function cenaDirecao(est: Estudio, moto: Fantasma) {
 
   // ---------- Quadro ----------
   let sep = 0, alto = 0, folga = 0, aperto = 0, visTrail = 0, tinge = 0, partes: Map<string, THREE.Group> | null = null, tanque = 0, solta = 0, sem = 0, lado = 1, q!: QuadroDir; const suave = (x: number) => x * x * (3 - 2 * x), Zc = Z_BAIXO / 1000;
+  // O para-lama, o farol e os espelhos translúcidos também viram: no passo do que gira, ficam azuis como o resto.
+  let corMoto: THREE.Color | null = null, corVira: THREE.Color | null = null;
+  const tingirMoto = (g: THREE.Group) => g.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined; if (!m?.uniforms?.cor) return; corMoto ??= m.uniforms.cor.value as THREE.Color; corVira ??= corMoto.clone(); const t = m.clone(); t.uniforms = { ...m.uniforms, cor: { value: corVira } }; (o as THREE.Mesh).material = t; });
   const giro = new THREE.Quaternion(), tomba = new THREE.Quaternion(), EZ = new THREE.Vector3(0, 0, 1), EY = new THREE.Vector3(0, 1, 0), centro = new THREE.Vector3(0, 0, Zc), aux = new THREE.Vector3(), cor = new THREE.Color();
   // Na moto translúcida: frente em X, cima em Y, direita em Z.
   const uG = new THREE.Vector3(r.u[0], r.u[2], 0).normalize(), pG = new THREE.Vector3(SOLO[0], 0, 0), cG = new THREE.Vector3(l.o[0], l.o[2], 0), qG = new THREE.Quaternion();
   const opaco = (m: THREE.MeshStandardMaterial, op: number) => { const t = op < 0.999; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = op; m.depthWrite = op > 0.6; }, vai = (x: number, alvo: number, dura: number) => (q.quente ? alvo : x + Math.sign(alvo - x) * Math.min(Math.abs(alvo - x), q.dt / dura));
   function pintar(novo: QuadroDir) {
     q = novo; const { e } = q, k = q.quente ? 1 : Math.min(1, q.dt * 6);
-    if (!partes && moto.g.children.length) partes = repartirMoto(moto.g, grupoDaMoto);
+    if (!partes && moto.g.children.length) { partes = repartirMoto(moto.g, grupoDaMoto); const g = partes.get('vira'); if (g) tingirMoto(g); } if (corMoto && corVira) corVira.copy(corMoto).lerp(AZUL, tinge);
     sep = vai(sep, q.abre, q.abre > sep ? 4 : 2); corte = vai(corte, +q.corte, 1.1); alto = vai(alto, +q.ergue, 0.9); folga = vai(folga, +(q.folga === 'frouxa'), 0.8); aperto = vai(aperto, +(q.folga === 'apertada'), 0.8); visTrail = vai(visTrail, +q.trail, 0.4); tinge = vai(tinge, +q.gira, 0.8); tanque = vai(tanque, +q.tanque, 1.2); solta = vai(solta, +q.solto, 0.8); sem = vai(sem, +q.semBaixo, 0.7); if (q.balanca) lado = Math.sign(q.balanca);
     plano.constant = FORA * (1 - suave(corte));
 
@@ -145,7 +149,7 @@ export function cenaDirecao(est: Estudio, moto: Fantasma) {
   function criarNomes(nome: (t: string) => HTMLElement, selecionar: (id: string) => void) { for (const x of NOMES) { const d = nome(x.t); d.addEventListener('click', () => selecionar(donoDe(x))); spans.set(x, d); } for (const t of TRAIL) { const d = nome(t); d.style.borderLeft = `4px solid ${t === 'trail' ? '#e07b22' : t === TRAIL[0] ? '#2f7fd0' : '#d6281e'}`; doTrail.push(d); } }
   /** Onde o nome toca a peça agora. */
   function lugarDoNome(x: NomeDir, em: THREE.Vector3) {
-    const p = PARTES_DIR[x.parte], pai = !p || p.gira === 1 ? gira : p.gira ? meio : parado; em.copy(noArquivo(x.so === 'frouxa' ? [x.em[0] * lado, x.em[1], x.em[2]] : x.em)); if (p) em.z += porNome.get(x.parte)?.m.position.z ?? 0; return pai.localToWorld(em);
+    const p = PARTES_DIR[x.parte], pai = !p || p.gira === 1 ? gira : p.gira ? meio : parado; em.copy(noArquivo(x.l[0] === 'frente' && x.parte === 'caixa' && q.e.delta < -0.12 ? VIGA : x.so === 'frouxa' ? [x.em[0] * lado, x.em[1], x.em[2]] : x.em)); if (p) em.z += porNome.get(x.parte)?.m.position.z ?? 0; return pai.localToWorld(em);
   }
   function nomes(projeta: (d: HTMLElement, p: THREE.Vector3) => Chamada[], estreita: boolean): Chamada[] {
     const lista: ListaDir = sep > 0.97 ? 'separada' : q.lista; if (sep > 0.02 && sep <= 0.97) return []; if (q.corte !== corte > 0.5 || (/^(corte|cima|baixo|sem)$/.test(lista) && corte < 0.9)) return [];

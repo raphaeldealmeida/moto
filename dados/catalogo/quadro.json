@@ -595,8 +595,18 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pela foto do jogo da UG2 (DK181075, ChapaMotoParts): quatro rasgos para a chave e um degrau numa das faces; tamanho suposto. Nada medido.",
-     "centrar": true
+     "nota": "Forma pela foto do jogo da UG2 (DK181075, ChapaMotoParts): quatro rasgos para a chave e um degrau numa das faces; tamanho suposto. Nada medido. Juízes às cegas: 4, 4 e 4 de 5 (sem a rosca desenhada).",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 4.0
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
     },
     "vista": "moto"
    },
@@ -11339,8 +11349,18 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pela foto do jogo da UG2 (DK181076, ChapaMotoParts); tamanho suposto. Nada medido.",
-     "centrar": true
+     "nota": "Forma pela foto do jogo da UG2 (DK181076, ChapaMotoParts); tamanho suposto. Nada medido. Juízes às cegas: 4, 4 e 4 de 5.",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P126 (média de 3 juízes)": 4.0
+       },
+       "laudo": "docs/lotes/conferencia-p126.md"
+      }
+     ]
     },
     "vista": "moto"
    },
