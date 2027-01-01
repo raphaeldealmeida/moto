@@ -30,5 +30,6 @@ export default defineConfig({
   plugins: [siteInteiro],
   server: { fs: { allow: ['..'] }, port: 5173 },
   build: { rollupOptions: { input: ['index.html', 'pecas/index.html', 'manutencao/index.html'].map((p) => resolve(import.meta.dirname, p)) } },
-  test: { include: ['test/**/*.test.ts'] },
+  // 60 s por teste: a máquina do GitHub às vezes é dez vezes mais lenta, e os 5 s de fábrica barravam a publicação sem haver defeito.
+  test: { include: ['test/**/*.test.ts'], testTimeout: 60000 },
 });
