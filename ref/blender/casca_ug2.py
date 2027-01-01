@@ -21,6 +21,7 @@ from mathutils import Matrix, Vector
 from mathutils.geometry import tessellate_polygon
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); from glb_aberto import aberto  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import casca_lugar as lugar  # noqa: E402
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 ARGS = sys.argv[sys.argv.index("--") + 1:]
@@ -32,7 +33,8 @@ TIPO = {"mascara": 28, "fume": 40}                                              
 
 
 def por(acab, V, F):
-    SAIDA.setdefault(acab, []).append((np.asarray(V, float), [list(f) for f in F]))
+    """Põe a malha na casca, no lugar do corpo a que ela pertence (casca_lugar.py, P122)."""
+    SAIDA.setdefault(acab, []).append((lugar.leva(np.asarray(V, float)), [list(f) for f in F]))
 
 
 # ---------- 1. A casca antiga em pedaços ----------
@@ -197,7 +199,8 @@ def casca():
                 continue                                                # chapa atrás da aba e almofada do tanque: refeitas na P71
             if nome in ("Cube.010", "Cube.013") and len(F) > 200:
                 V, F = alisa(V, F)                                      # para-lamas de trás: eram facetados, nas fotos são lisos
-            por(acab, V, F)
+            with lugar.corpo(lugar.corpo_antigo(nome, V.min(0), V.max(0))):
+                por(acab, V, F)
 
 
 def bacalhau(V):
@@ -254,9 +257,12 @@ def mecanica():
     detalhada("freio-d-pinca", base3(d, d["pinca"]), {"parafuso": "prata", "capa": "borracha", "arruela": "prata", "": "fosco"}, 0.18, ("vedador", "guarda", "pistao", "mola", "trava", "guia"))
     detalhada("freio-t-pinca", base3(t, t["pinca"]), {"": "fosco"}, 0.15, ("vedador", "guarda", "pistao", "mola", "trava", "guia", "chapinha", "sanfona"))
     b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador_central", "esticador", "calco", "protetor_corrente"))
-    tampa_embreagem()
+    with lugar.corpo("embreagem"):
+        tampa_embreagem()
     detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa_dentro": .13, "capa": 1, "": .40}, ("presilhas",))          # P92: lugar achado nas fotos do giro. P94: a face pintada vai inteira, para os vincos do topo não se perderem (0,08 MB a mais)
-    tampas_laterais(); tampa_central(); aba_painel(); defletores()
+    tampa_central(); aba_painel()
+    with lugar.corpo("quadro"):
+        tampas_laterais(); defletores()
 
 
 FURO_TANQUE = (.8173, 0, .9924)                                         # centro do furo da boca (P92, capa_tanque_ug2.py)

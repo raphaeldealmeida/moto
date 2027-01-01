@@ -615,6 +615,32 @@ Passa se:
 
 **Resultado (01/01/2027):** os oito itens passam, pelas contas, pelos testes e por imagens do Blender; nenhuma tela foi aberta. No item 7, três nomes que já saíam do quadro antes da P116 continuam assim (lista no laudo). Virabrequim em 772 e 377 mm, cilindro a 10°. Pares: 101 (eram 104), 12 como erro, os mesmos de antes. **Tampa com o duto:** na primeira rodada, 3,4, 3,5 e 3,5 (média 3,47, não passou); depois da correção permitida, com três juízes novos, 3,5, 3,5 e 3,6 (**média 3,53, passa**, no limite). A forma da P101 teve 2,73 nas duas rodadas. Os seis acham a nova mais parecida. Laudo em `docs/lotes/conferencia-p116.md`.
 
+## P122: altura da casca em relação às rodas (regra escrita antes de comparar parte por parte e de mexer em malha, 01/01/2027)
+
+**Só verificação.** As fotos que medem são as mesmas da montagem; nenhum dado publicado é previsto.
+**O que já se sabia ao escrever a regra:** as câmeras novas, a posição no espaço de 28 pontos lidos nas fotos e, de olhar, que alguns pontos soltos da casca (pivô, tampas do motor) ficam altos. Não se tinha ainda o desvio de cada parte.
+**Medida** (`ref/blender/medir_casca.py`): câmeras de oito fotos do giro achadas pelos dois pneus e por pontos da carroceria com posição livre, sem usar a casca. Antes, as câmeras vinham da silhueta da própria casca.
+
+**Conferência da medida, antes de usá-la:** (a) sobra média dos pontos de até 1,5 pixel; (b) as pontas dos eixos das rodas, que não entram no ajuste, caem a até 3 pixels do lugar nas duas fotos de lado, com a profundidade da P116; (c) a distância do virabrequim ao eixo de entrada fica entre 80 e 90 mm em x (a primária do 3D tem 85).
+
+*Resultado das conferências e emenda, antes de mexer em malha:* (a) e (c) passam (0,8 a 1,1 pixel; 84,9 mm). **(b) não passou** (até 8 pixels). Por isso as pontas dos eixos entraram no ajuste, com o raio dos pneus livre, e deixaram de ser conferência. O raio saiu uns 3,6 mm maior que o do fato, e daí há duas alturas possíveis: do chão e dos eixos. Vale a do chão, a do resto do projeto; a outra fica escrita no laudo. Tabela e decisão: `docs/lotes/altura-casca-p122.md`. Ficam o tanque, o banco e a rabeta (0 a 3 mm, dentro da faixa); descem o quadro com o que se prende a ele (10,5 mm), a carcaça do motor e o escape. Assim, no item 4 de "Passa se", as peças com ficha não andam todas juntas: cada uma segue o corpo em que se prende, por uma origem só para cada corpo.
+
+**Regra de decidir, parte por parte** (quadro, carcaça do motor, tanque e abas, banco, rabeta, tampas laterais, quilha, escape, radiador e defletores, frente):
+1. o desvio de uma parte é a mediana (casca menos foto, em z e em x) dos pontos dela; a faixa é a de dois desvios do sorteio, somada em quadratura com a dispersão entre os pontos da parte. Parte sem ponto é medida pelo contorno nas duas fotos de lado, e a média dos dois lados é o valor;
+2. a parte está fora do lugar se o desvio passa da faixa e de 4 mm;
+3. se as partes de cima que estão fora concordam entre si dentro das faixas, o conjunto anda como um corpo só, pela média delas. Parte que discorda do conjunto fica ou anda sozinha, com o motivo;
+4. se nenhuma passa da faixa, a diferença é da câmera: escreve-se isso e não se mexe em malha.
+
+**Passa se, depois de mexer:**
+1. motor de dentro (virabrequim a 377 mm, que não se move) e carcaça de fora a menos de 8 mm um do outro, em altura, ou o motivo escrito com a medida;
+2. silhueta (IoU) das fotos do giro, com as câmeras novas paradas: média igual ou maior, e nenhuma foto com queda acima de 0,002. Com a rotina de sempre (câmera reajustada pela silhueta em cada versão), a média não cai mais de 0,001;
+3. os encontros com garfo, balança, amortecedor, guidão, apoios e rodas ficam como estavam ou melhores: nenhuma parte entra em roda ou pneu, e nenhum vão novo aparece, conferido peça por peça;
+4. as peças com ficha (capa do tanque, tampa central, tampas laterais, aba do painel, defletores) andam pela mesma origem e com a mesma malha, e por isso as notas delas não mudam;
+5. três juízes sem contexto veem foto | casca A | casca B de lado, às cegas e em ordem trocada, e dizem em qual o corpo está na altura certa em relação às rodas; passa se pelo menos dois preferem a nova ou não veem diferença. Uma rodada só;
+6. arquivo em até 9,5 MB; testes (com `atravessam` e `moto-separar`), tipos, build e `unittest` passam.
+
+**Resultado (01/01/2027; só verificação):** passa nos seis itens, com uma ressalva no 3, conferido de olho em oito fotos. (1) virabrequim × tampa do magneto: de 20 para 4,6 mm; eixo de entrada × tampa da embreagem: 2,8 mm. (2) câmeras novas: 0,9054 para 0,9085, com as oito fotos subindo; câmera reajustada: 0,9126 para 0,9173, com as catorze subindo. (3) nada entra em pneu; banco, chifre e tampa do pinhão foram acertados para não abrir vão; ressalva: na fresta do nariz do banco, que a foto também tem, uma peça de dentro aparece uns 2 pixels a mais. (4) tampas laterais e defletores descem com o quadro por um número só, com a mesma malha. (5) os três juízes preferiram a nova: 4,5, 4,5 e 4,5/4, contra 2, 2 e 2,5/2; a junta do chifre e um parafuso foram refeitos depois da rodada, sem novo julgamento. (6) 3,78 MB. Laudo: `docs/lotes/altura-casca-p122.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -697,3 +723,4 @@ Passa se:
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
 | 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
 | 01/01/2027 | P116 · Lugar do motor no 3D (regra escrita antes, commit 005257b; só verificação) | nenhuma; fato novo `motor.virabrequim_altura`; `motor.inclinacao_cilindro` de 0,35 para 0,1745 rad | Virabrequim 20 mm mais baixo e cilindro a 10°, por sete figuras. Pares que se tocam: 104 para 101. Tampa do filtro com o duto passou na segunda rodada, no limite: 3,53 (3,47 na primeira; forma da P101, 2,73) |
+| 01/01/2027 | P122 · Altura da casca (regra escrita antes, commit d101edd; só verificação) | emenda antes de mexer em malha: as pontas dos eixos entraram no ajuste das câmeras | Lados da casca 10 a 16 mm altos, porque as câmeras da montagem erravam a elevação; topo no lugar. Corrigidos quadro, carcaça e escape. Motor de dentro × carcaça: 20 para 4,6 mm. Silhueta: 0,9126 para 0,9173 |

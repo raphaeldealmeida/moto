@@ -140,13 +140,14 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
 | P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
-| P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | aberta |
+| P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | feito (01/01/2027) |
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
 | P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | aberta |
 | P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
 | P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | aberta |
 | P127 | Aula "Quadro e direção" | aula | aberta |
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
+| P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1327,6 +1328,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** achar a linha da corrente por fonte ou por foto com escala (pneu, cubo, coroa) e acertar a balança e o pivô com ela; desviar a mangueira e a torre.
 **Pronto:** os 10 pares saem da lista ou ganham o motivo escrito; páginas do trem de força, da suspensão traseira e do freio traseiro conferidas; testes passam.
 **Não fazer:** mudar os fatos do monoshock sem fonte nem a conta de experimento; encolher peça para caber.
+**Da P122 (01/01/2027):** nas fotos do giro, com as câmeras novas, o pivô da balança fica a 401–405 mm do chão; no 3D está a 381.
 
 ## P112: tampa da bomba d'água e cilindro mestre dianteiro
 
@@ -1417,6 +1419,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P122: casca alta em relação às rodas
 
+**Feito (01/01/2027):** a casca estava alta só dos lados, por erro de elevação das câmeras guardadas: quadro, abas, quilha, radiador e tampas laterais desceram 10,5 mm, a tampa do magneto 15 e o escape 16,5 (`ref/blender/casca_lugar.py`); tanque, rabeta e topo do banco ficam. Motor de dentro e carcaça: de 20 para 4,6 mm em altura; silhueta de 0,9126 para 0,9173; três juízes às cegas preferiram a nova (retoques finais não julgados de novo). Só verificação; laudo em `docs/lotes/altura-casca-p122.md`.
+
 **Origem (01/01/2027):** P116. Quadro e carcaça da casca estão 14 a 20 mm altos em relação às rodas, e o motor de dentro aparece até uns 20 mm abaixo da carcaça de fora.
 **Fazer:** depois da P94, medir nas fotos do giro e acertar o que for da casca, sem perder a silhueta.
 **Pronto:** motor de dentro e carcaça de fora a menos de 8 mm um do outro, ou o motivo; silhueta por foto igual ou melhor; testes passam.
@@ -1466,3 +1470,9 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** procurar fotos do quadro nu por três ângulos ou mais; modelar quadro e subchassi, com a caixa de direção da P126; marcar onde prendem motor, balança, amortecedor, apoios, tanque e banco; página ou vista com três situações (frear, acelerar, buraco) que acendem o caminho da força, com a mesma explicação da aula; pôr na ficha e na moto inteira, no lugar do trecho simples.
 **Pronto:** pontos de fixação a menos de 5 mm dos lugares do motor, do pivô e do amortecedor já no 3D, ou o motivo; juízes às cegas com média de 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
 **Não fazer:** calcular rigidez, tensão ou deformação (sem espessura dos tubos nem valor publicado para conferir); se só houver foto com o motor montado, dizer que partes foram supostas.
+
+## P129: acertos da casca vistos na P122
+
+**Origem (01/01/2027):** P122. A comparação com a foto em `#MOTO` ainda usa as câmeras antigas, ajustadas pela própria casca; as novas saem dos pneus e da carroceria e existem para oito fotos.
+**Fazer:** achar as câmeras das seis fotos que faltam e trocar na página; tampas laterais (ponta de baixo uns 10 mm baixa, peça uns 8 mm para trás); parafuso lateral da capa (uns 52 mm à frente do lugar); para-lama dianteiro (10 a 14 mm alto) e copo do freio traseiro (uns 10 mm alto).
+**Pronto:** comparação com a foto melhor ou igual em cada uma das 14; cada peça dentro da faixa da medida; notas das formas mantidas, ou julgadas de novo se a malha mudar; testes passam.
