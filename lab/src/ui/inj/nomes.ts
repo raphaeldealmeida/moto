@@ -30,7 +30,7 @@ export const NOMES: NomeI[] = [
   { t: 'Central', p: '@central', em: [-352, 130, -60], l: ['central', 'tudo'] },
   { t: 'Sensor da borboleta', p: 'tps', em: [0, -26, 46], l: ['central', 'corpo'] },
   { t: 'Sensor do ar', p: 'tmap', em: [6, 46, 28], l: ['central', 'corpo'] },
-  { t: 'Temperatura do motor', p: 'sensor_temperatura', em: [110, 19, 0], l: ['central'], largo: true },
+  { t: 'Temperatura do motor', p: 'sensor_temperatura', em: [58, -21, 38], l: ['central'], largo: true },
   { t: 'Giro do motor', p: 'sensor_virabrequim', em: [182, -214, -24], l: ['central'] },
   { t: 'Oxigênio do escape', p: 'sonda', em: [203, -10, 0], l: ['central'], largo: true },
   { t: 'Motor de passo', p: 'motor_passo', em: [-24, 54, -32], l: ['corpo'] },

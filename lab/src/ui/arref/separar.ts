@@ -1,5 +1,6 @@
 // O caminho de cada peça ao separar o arrefecimento, na ordem da oficina: o reservatório, as mangueiras, o radiador com a ventoinha, o termostato e a bomba.
 // O lugar final é o da vista explodida de sempre (`ex`, em ../../pecas/arref-viva.ts). Milímetros, no referencial do arquivo de cada peça. Puro: o teste de colisão usa isto.
+import { refArref } from '../../pecas/arrefecimento';
 import { PARTES, type P3 } from '../../pecas/arref-viva';
 
 const entre = (x: number, a: number, b: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
@@ -21,4 +22,6 @@ function trechos(nome: string): Trecho[] {
   if (nome === 'tampa_bomba') return [[0.79, 0.83, [null, null, f[2]]], [0.83, 0.86, f]];
   return nome === 'porca' ? [[0.84, 0.9, f]] : nome === 'carcaca_bomba' ? [[0.95, 1, f]] : [[0.88, 0.92, [null, null, f[2]]], [0.92, 0.96, f]];
 }
+/** O sensor de temperatura sai para trás, pelo eixo da rosca (metros, na cena: direita, cima, trás). */
+export const sensorSai = (u: number): P3 => { const k = 0.06 * entre(u, 0, 0.2), f = refArref().f; return [0, -f[2] * k, f[0] * k]; };
 export function separar(nome: string, u: number): P3 { let d: P3 = [0, 0, 0]; for (const [a, b, ate] of trechos(nome)) { const k = entre(u, a, b); d = d.map((x, i) => x + ((ate[i] ?? x) - x) * k) as P3; } return d; }

@@ -59,7 +59,8 @@ export function refArref(s: Subst = {}): RefArref {
     ventoinha: soma(radiador, esc(n, -(espessura / 2 + 0.028))), raioVentoinha,
     cabecote, e, f, termostato, saidaTermostato,
     derivacao: comY(soma(soma(cabecote, esc(f, 0.075)), esc(e, 0.01)), lado * 0.035),
-    sensor: comY(soma(soma(cabecote, esc(f, 0.075)), esc(e, -0.02)), -lado * 0.05),
+    // Face de trás do cabeçote, ao lado direito da boca da admissão e um pouco abaixo dela (P102). A face está a 66 mm do meio, como no cabeçote detalhado.
+    sensor: comY(soma(soma(cabecote, esc(f, -0.0663)), esc(e, BOCA_ADMISSAO - DA_BOCA.abaixo)), lado * DA_BOCA.direita),
     entradaRadiador: comY(soma(soma(radiador, esc(wTopo, meiaAltura)), esc(n, -(espessura / 2 + 0.02))), -lado * yTanque),
     saidaRadiador: comY(soma(soma(radiador, esc(wTopo, -meiaAltura)), esc(n, -(espessura / 2 + 0.02))), lado * yTanque),
     gargalo: comY(soma(radiador, esc(wTopo, altura / 2 + 0.02)), lado * yTanque),
@@ -69,6 +70,14 @@ export function refArref(s: Subst = {}): RefArref {
     cursoTermostato: valor('arrefecimento.termostato_curso', s),
   };
 }
+
+/** Sensor de temperatura: distância ao eixo da boca da admissão, na face de trás do cabeçote (m). Lado pela prancha 2 da UG2 (item 7); as duas medidas são supostas (± 10 mm).
+ *  As mesmas estão em ref/blender/inj_ug2.py (SENSOR), para a página da injeção. */
+export const DA_BOCA = { abaixo: 0.021, direita: 0.03 };
+/** Altura do eixo da boca da admissão no cabeçote detalhado (ref/blender/valv_ug2.py), a partir do meio dele, ao longo do cilindro (m). */
+const BOCA_ADMISSAO = -0.019;
+/** Fio do sensor, do conector dele à central: ramo do chicote (pecas/eletrica.ts). Sobe pelo lado direito, junto ao quadro (manual de serviço, p. 17-12); o resto é suposto. */
+export const fioDoSensor = (r: RefArref): V3[] => [soma(r.sensor, esc(r.f, -0.033)), [0.718, -0.062, 0.585], [0.712, -0.079, 0.612], [0.7, -0.084, 0.64], [0.685, -0.093, 0.665], [0.62, -0.094, 0.71], [0.54, -0.093, 0.745], [0.487, -0.074, 0.762], [0.467, 0, 0.767], [0.446, 0.05, 0.768], [0.427, 0.06, 0.768]];
 
 /** As peças do arrefecimento (o contexto, cilindro e carcaça, vem do trem de força; a roda dianteira, do freio). */
 export function geometriaArref(s: Subst = {}): Geometria[] {
@@ -141,12 +150,14 @@ export function geometriaArref(s: Subst = {}): Geometria[] {
       { tipo: 'cilindro', centro: soma(topoTampa, esc(bico, 0.03)), eixo: bico, raio: rm, comprimento: 0.045 },
     ],
   });
-  // Sensor de temperatura do líquido, rosqueado no cabeçote.
+  // Sensor de temperatura do líquido, rosqueado na face de trás do cabeçote, à direita da boca da admissão: prancha 2 da UG2, item 7, e manual de
+  // serviço p. 4-18, 5-22 e 17-12 (PDF p. 112, 134 e 396). Sextavado de 18 mm (a chave de caixa da p. 4-18); o resto pela foto do JG351400, suposto.
+  const atras = (d: number): V3 => soma(r.sensor, esc(f, -d));
   g.push({
-    id: 'arref.sensor_temperatura', cor: '#3c8f5a', explosao: soma(esc(f, 0.1), [0, -lado * 0.08, 0]), rotulo: soma(r.sensor, [0.04, -lado * 0.03, -0.03]),
+    id: 'arref.sensor_temperatura', cor: '#3c8f5a', explosao: soma(esc(f, -0.06), [0, lado * 0.1, 0]), rotulo: soma(atras(0.03), [-0.01, lado * 0.03, -0.03]),
     formas: [
-      { tipo: 'cilindro', centro: r.sensor, eixo: f, raio: 0.008, comprimento: 0.03 },
-      { tipo: 'cilindro', centro: soma(r.sensor, esc(f, 0.02)), eixo: f, raio: 0.011, comprimento: 0.012 },
+      { tipo: 'cilindro', centro: atras(0.003), eixo: f, raio: 0.0098, comprimento: 0.006 },
+      { tipo: 'cilindro', centro: atras(0.0195), eixo: f, raio: 0.0085, comprimento: 0.027 },
     ],
   });
 

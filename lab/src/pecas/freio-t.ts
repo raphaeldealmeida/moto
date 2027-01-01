@@ -88,11 +88,13 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
   });
 
   // Pinça flutuante de 1 pistão: pistão do lado de fora; o corpo atravessa o disco e puxa a pastilha de dentro.
-  const rCorpo = r.raioEfetivo + 0.004;
+  const rCorpo = r.raioEfetivo + 0.004, rPino = r.raioEfetivo + 0.0178, tPino = 0.0324;      // pino das pastilhas: ponta de trás da pinça
+  const orelha = (dy: number, larg: number): Forma => ({ tipo: 'caixa', centro: naPinca(rPino, tPino - 0.003, dy), ex: c, dims: [0.013, larg, 0.019] });
   g.push({
     id: 'freio.t.pinca', cor: '#7b5bc4', explosao: soma(esc(Yl, 0.1), esc(c, 0.08)), rotulo: naPinca(rCorpo + 0.06, 0, 0.03),
     formas: [
-      { tipo: 'caixa', centro: naPinca(rCorpo, 0, 0.032), ex: c, dims: [0.05, 0.026, 0.07] },          // corpo do pistão, por fora
+      { tipo: 'caixa', centro: naPinca(rCorpo, -0.006, 0.032), ex: c, dims: [0.05, 0.026, 0.058] },    // corpo do pistão, por fora
+      orelha(0.0218, 0.0105), orelha(-0.0182, 0.0083),                                                 // orelhas do pino das pastilhas
       { tipo: 'caixa', centro: naPinca(rCorpo + 0.022, 0, 0.012), ex: c, dims: [0.01, 0.065, 0.062] },  // ponte sobre o disco
       { tipo: 'caixa', centro: naPinca(rCorpo, 0, -0.014), ex: c, dims: [0.045, 0.01, 0.06] },          // dedo do lado da roda
       // Suporte da pinça: chapa por fora, do corpo até o eixo, com o batente que segura a reação do torque na balança.
@@ -107,15 +109,17 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
   const hPastilha = 2 * (r.raioDisco - r.raioEfetivo) - 0.001;
   const yPastilha = ed / 2 + ep / 2;
   const pastilha = (dy: number): Forma => ({ tipo: 'caixa', centro: naPinca(r.raioEfetivo, 0, dy), ex: c, dims: [hPastilha, ep, 0.058] });
-  g.push({ id: 'freio.t.pastilha_pistao', cor: '#4d4031', explosao: soma(esc(Yl, 0.07), esc(c, 0.12)), rotulo: naPinca(r.raioEfetivo - 0.02, 0.04, yPastilha), formas: [pastilha(yPastilha)] });
-  g.push({ id: 'freio.t.pastilha_fixa', cor: '#4d4031', explosao: soma(esc(Yl, -0.02), esc(c, 0.16)), rotulo: naPinca(r.raioEfetivo - 0.02, 0.04, -yPastilha), formas: [pastilha(-yPastilha)] });
-  // Pino das pastilhas com o contrapino (prancha 37, itens 14 e 16).
-  const rPino = r.raioDisco + 0.007;
+  const olhal = (dy: number): Forma => ({ tipo: 'caixa', centro: naPinca(rPino - 0.0025, tPino - 0.0005, dy), ex: c, dims: [0.017, 0.004, 0.011] });   // a chapa sobe até o pino
+  g.push({ id: 'freio.t.pastilha_pistao', cor: '#4d4031', explosao: soma(esc(Yl, 0.07), esc(c, 0.12)), rotulo: naPinca(r.raioEfetivo - 0.02, 0.04, yPastilha), formas: [pastilha(yPastilha), olhal(ed / 2 + ep - 0.002)] });
+  g.push({ id: 'freio.t.pastilha_fixa', cor: '#4d4031', explosao: soma(esc(Yl, -0.02), esc(c, 0.16)), rotulo: naPinca(r.raioEfetivo - 0.02, 0.04, -yPastilha), formas: [pastilha(-yPastilha), olhal(-ed / 2 - ep + 0.002)] });
+  // Pino das pastilhas: atravessa as orelhas da pinça e das duas pastilhas, na ponta de trás, com uma trava de arame em cada ponta (manual de
+  // serviço p. 12-14, PDF p. 258: "Snap Pins" e "Pad Pin"). Não tem número nas pranchas. Os itens 14 a 16 da prancha 35 da UG2 (37 da carburada) são
+  // outro pino, o do garfo do cilindro mestre: fichas u35.14 e p37.14. Lugar e comprimento iguais aos do desenho detalhado (supostos pela foto).
   g.push({
-    id: 'freio.t.pino', cor: '#f0c419', explosao: soma(esc(Yl, 0.22), esc(c, 0.12)), rotulo: naPinca(rPino + 0.01, -0.03, 0.06),
+    id: 'freio.t.pino', cor: '#f0c419', explosao: soma(esc(Yl, 0.22), esc(c, 0.12)), rotulo: naPinca(rPino + 0.01, tPino + 0.01, 0.045),
     formas: [
-      { tipo: 'cilindro', centro: naPinca(rPino, -0.015, 0.012), eixo: Y, raio: 0.0025, comprimento: 0.075 },
-      { tipo: 'toro', centro: naPinca(rPino, -0.015, 0.052), eixo: t, raio: 0.005, secao: 0.001 },
+      { tipo: 'cilindro', centro: naPinca(rPino, tPino, 0.0037), eixo: Y, raio: 0.0025, comprimento: 0.0574 },
+      ...[0.0288, -0.0238].map((dy): Forma => ({ tipo: 'toro', centro: naPinca(rPino + 0.002, tPino, dy), eixo: Y, raio: 0.005, secao: 0.0008 })),
     ],
   });
   g.push({

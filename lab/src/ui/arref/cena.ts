@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../leitor-glb';
 import { AGUAS, CENTRO_PAS, curso, deslocar, ESPIRAIS, INDICE_MOLA, MOLA_VERT, NA_CAMARA, naMoto, PARTES, parteRadiador, posMola, QUADROS, TRECHOS, type Arquivo, type P3 } from '../../pecas/arref-viva';
-import { geometriaArref } from '../../pecas/arrefecimento';
+import { fioDoSensor, geometriaArref, refArref } from '../../pecas/arrefecimento';
 import { geometriaFreioD, referencias } from '../../pecas/freio-d';
 import { poseValv } from '../../pecas/valv-viva';
 import { LUGAR_MOTOR } from '../cambio-no-lugar';
@@ -18,7 +18,7 @@ import type { VerA } from './definicao';
 import { agua, deVidro, tuboDeAgua, type Agua, type DeVidro } from './liquido';
 import { NOMES, type Agora, type Lista, type NomeA } from './nomes';
 import { aparencia, COR, corFria, corT, DO_MOTOR, idDe, lugarDe, naCena } from './pecas';
-import { separar } from './separar';
+import { sensorSai, separar } from './separar';
 
 export interface QuadroA extends Agora {
   dt: number; quente: boolean; olhar: VerA; /** qual peça está cortada. */ corte: '' | 'termostato' | 'bomba'; abre: number; mover: Record<string, P3>; selecionada: string; lista: Lista | ''; /** mangueiras transparentes. */ liquido: boolean;
@@ -67,7 +67,7 @@ export function cenaArref(est: Estudio) {
   const guardar = (nome: string, m: THREE.Mesh, me: DeVidro, arquivo: Viva['arquivo'], pai: THREE.Object3D, chave = nome) => { m.material = me.mat; m.castShadow = m.receiveShadow = arquivo !== 'motor'; m.frustumCulled = false; pai.add(m); const v: Viva = { nome, id: idDe(nome), m, me, arquivo, op: 0, giz: 0 }; m.userData.viva = v; vivas.set(chave, v); };
   /** A tampa da bomba cortada segue à vista, como vidro: situa o tubo que entra. */
   let sombraTampa: THREE.Mesh | null = null;
-  const peca = (nome: string, geo: THREE.BufferGeometry) => { const { cor, acab, risco } = aparencia(nome), me = deVidro(cor, acab, risco), a = PARTES[nome].arquivo; if (acab === 'aco') Object.assign(me.mat, { metalness: 0.6, roughness: 0.42 }); if (/borracha|mangueira|vedacao/.test(nome)) (me.mat.userData.secao as THREE.Color).set(0x2b3037); guardar(nome, new THREE.Mesh(geo), me, a, grupos.get(a)!); if (nome === 'tampa_bomba') { const c = deVidro(cor, acab, risco); c.vidro.value = 1; Object.assign(c.mat, { transparent: true, depthWrite: false }); sombraTampa = new THREE.Mesh(geo, c.mat); sombraTampa.renderOrder = 6; sombraTampa.visible = false; grupos.get(a)!.add(sombraTampa); } if (nome === 'pas') { marcaPa = new THREE.Mesh(umaPa(geo), new THREE.MeshBasicMaterial({ color: COR.tinta, side: THREE.DoubleSide, transparent: true })); marcaPa.visible = false; vivas.get(nome)!.m.add(marcaPa); } };
+  const peca = (nome: string, geo: THREE.BufferGeometry) => { const { cor, acab, risco } = aparencia(nome), me = deVidro(cor, acab, risco), a = PARTES[nome].arquivo; if (acab === 'aco') Object.assign(me.mat, { metalness: 0.6, roughness: 0.42 }); if (/borracha|mangueira|vedacao/.test(nome)) (me.mat.userData.secao as THREE.Color).set(0x2b3037); guardar(nome, new THREE.Mesh(geo), me, a, grupos.get(a)!); if (nome === 'tampa_bomba') { const c = deVidro(cor, acab, risco); c.vidro.value = 1; Object.assign(c.mat, { transparent: true, depthWrite: false }); sombraTampa = new THREE.Mesh(geo, c.mat); sombraTampa.renderOrder = 6; sombraTampa.visible = false; grupos.get(a)!.add(sombraTampa); } if (nome === 'pas') { marcaPa = new THREE.Mesh(umaPa(geo), new THREE.MeshBasicMaterial({ color: COR.tintaPa, side: THREE.DoubleSide, transparent: true })); marcaPa.visible = false; vivas.get(nome)!.m.add(marcaPa); } };
 
   // ---------- Peças ----------
   const T_: Record<string, Agua> = {}, tubos = (nome: string, a: Agua) => { T_[nome] = a; };
@@ -81,6 +81,7 @@ export function cenaArref(est: Estudio) {
   const geoMola = new THREE.BufferGeometry(), buf = new Float32Array(MOLA_VERT * 3), atMola = new THREE.BufferAttribute(new Float32Array(MOLA_VERT * 3), 3); let tMola = NaN; geoMola.setAttribute('position', atMola); geoMola.setIndex(INDICE_MOLA);
   const porMola = (T: number) => { if (Math.abs(T - tMola) < 0.02) return; tMola = T; posMola(T, buf).forEach((x, i) => { (atMola.array as Float32Array)[i] = x / 1000; }); atMola.needsUpdate = true; geoMola.computeVertexNormals(); }; porMola(30); peca('mola', geoMola);
   geometriaArref().find((g) => g.id === 'arref.sensor_temperatura')!.formas.forEach((f, i) => guardar('sensor', malha(f, new THREE.MeshBasicMaterial()), deVidro(i ? '#3b4049' : '#c9a56a', i ? 'plastico' : 'latao', 1), 'solta', cena, i ? 'sensor_2' : 'sensor'));
+  const fioSensor = malha({ tipo: 'tubo', raio: 0.0025, pontos: fioDoSensor(refArref()) }, new THREE.MeshBasicMaterial()); guardar('sensor', fioSensor, deVidro('#9aa1ab', 'plastico', 1), 'solta', cena, 'sensor_fio');
   const RODA = referencias().eixoRoda, roda = new THREE.Group(), rodaMats: THREE.MeshStandardMaterial[] = []; cena.add(roda); geometriaFreioD().find((g) => g.id === 'roda.d')!.formas.forEach((f, i) => { const { mat } = material(i ? '#8b929c' : '#565d68', i ? 'fundido' : 'plastico'); mat.side = THREE.FrontSide; rodaMats.push(mat); const m = malha(f, mat); m.userData.peca = 'roda.d'; roda.add(m); }); { const f = geometriaFreioD().find((g) => g.id === 'roda.d')!.formas[0]; if (f.tipo === 'toro') { const risca = malha(f, new THREE.MeshBasicMaterial({ color: COR.tinta })); risca.geometry = new THREE.TorusGeometry(f.raio, f.secao * 1.02, 18, 4, 0.09).rotateZ(1.75); roda.add(risca); } } let opRoda = 0;
   const sinal = semaforo(cena), LUGAR_SINAL = noMundo([RODA[0] * 1000 + 585, 175, 0]), FAIXA = noMundo([RODA[0] * 1000 + 400, 0, 1]), chao = estrada(cena), RAIO_RODA = RODA[2]; let marcaPa: THREE.Mesh | null = null;
 
@@ -113,7 +114,7 @@ export function cenaArref(est: Estudio) {
   let q!: QuadroA, ex = 0, kTermo = 0, kBomba = 0, visAgua = 0, visMotor = 0, giroPas = 0, vPas = 0, faseAr = 0, sopro = 0; const planoT = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), planoB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
   const mexido = () => Object.keys(q.mover).length > 0;
   function opacidade(v: Viva): number {
-    const { nome, arquivo } = v, reserva = DA_RESERVA.test(nome) || nome === 'mangueira_ladrao'; if (ex > 0.004 || q.abre > 0) return arquivo === 'motor' ? 0 : 1;
+    const { nome, arquivo } = v, reserva = DA_RESERVA.test(nome) || nome === 'mangueira_ladrao'; if (ex > 0.004 || q.abre > 0) return arquivo === 'motor' || v.m === fioSensor ? 0 : 1;
     if (arquivo === 'motor') return ['tudo', 'radiador'].includes(q.olhar) && !q.perto && !q.estrada ? CASCA[nome] : 0; if (arquivo === 'solta') return ['tudo', 'circuito'].includes(q.olhar) ? 1 : 0; const vidro = q.liquido && !mexido() && VIDRO.has(nome), T = arquivo === 'termostato';
     switch (q.olhar) {
       case 'termostato': return !T || FORA_CORTE.test(nome) ? 0 : 1;
@@ -139,7 +140,7 @@ export function cenaArref(est: Estudio) {
       const pl = arquivo === 'termostato' && kTermo > 0.004 && nome !== 'mola' ? planoT : /^parafuso_bomba/.test(nome) && kBomba > 0.004 ? planoB : null; cortar(mat, pl ? [pl] : null); comCorte(mat, !!pl);
       if (arquivo === 'motor') { const p = poseValv(nome, { f: q.giro / RAD }); v.m.quaternion.setFromAxisAngle(Zc, p.a); c0.set(...p.centro).divideScalar(1000); v.m.position.copy(c0).sub(aux.copy(c0).applyQuaternion(v.m.quaternion)).add(aux.set(...p.o).divideScalar(1000)); continue; }
       const md = v.id in q.mover && nome !== 'bico_derivacao' ? q.mover[v.id] : null; let ag = andaM.get(v.id); if (!ag) andaM.set(v.id, (ag = new THREE.Vector3())); if (vivaPrimeira(v)) ag.lerp(md ? aux.set(...md).divideScalar(1000) : zero, quente ? 1 : Math.min(1, dt * 6));
-      if (arquivo === 'solta') { const m = v.m; m.userData.p0 ??= m.position.clone(); m.position.copy(m.userData.p0 as THREE.Vector3).add(aux.set(-0.09, 0, -0.03).multiplyScalar(suave(Math.min(1, ex * 5)))); continue; }
+      if (arquivo === 'solta') { const m = v.m; m.userData.p0 ??= m.position.clone(); m.position.copy(m.userData.p0 as THREE.Vector3).add(aux.set(...sensorSai(ex))); continue; }
       const d = deslocar(nome, T, 0), s = ex > 0 ? separar(nome, ex) : null; v.m.position.set(d[0] + (s?.[0] ?? 0), d[1] + (s?.[1] ?? 0), d[2] + (s?.[2] ?? 0)).divideScalar(1000); const anda = PARTES[nome].anda;
       if (anda === 'rotor') v.m.rotation.z = q.giro; if (anda === 'pas') { v.m.rotation.x = giroPas; const R = CENTRO_PAS[1] / 1000; v.m.position.y += R * (1 - Math.cos(giroPas)); v.m.position.z -= R * Math.sin(giroPas); }
       if (nome !== 'bico_derivacao' && ag.lengthSq() > 1e-10) v.m.position.add(aux.copy(ag).applyQuaternion(inv.copy(grupos.get(arquivo as Arquivo)!.quaternion).invert()));
@@ -170,6 +171,12 @@ export function cenaArref(est: Estudio) {
     l.crossVectors(d, olho); if (l.length() < 0.12) return; l.normalize(); const at = (s: number, k: number) => p1.copy(p).addScaledVector(d, s).addScaledVector(l, k).clone();
     for (const [e, c] of [[w * 0.26 * grossa, borda], [0, cor]] as const) { f.pinta(c); if (haste) { const h = w * 0.36 + e, a = -haste - e; f.tri(at(a, h), at(a, -h), at(0, h)); f.tri(at(0, h), at(a, -h), at(0, -h)); f.tri(at(-w * 0.5 - e, w + e * 1.5), at(-w * 0.5 - e, -w - e * 1.5), at(w * 1.2 + e * 1.9, 0)); } else { f.tri(at(-w - e, w + e * 1.4), at(-w * 0.62 - e, 0), at(w * 1.15 + e * 1.8, 0)); f.tri(at(-w * 0.62 - e, 0), at(-w - e, -w - e * 1.4), at(w * 1.15 + e * 1.8, 0)); } }
   }
+  /** Um risco de vento: fino, comprido, que afina na cauda. `u` é a frente dele no caminho `em` (0 a 1). */
+  const VENTO: [number, number][] = [[74, 92], [52, 22], [6, 74], [-36, 20], [-78, 84], [-100, -10], [56, -52], [-6, -86], [-72, -74]];
+  function risco(f: Fita, em: (u: number) => THREE.Vector3, u: number) {
+    const N = 7, some = Math.min(1, 7 * Math.min(u, 1 - u)), p: THREE.Vector3[] = []; for (let i = 0; i <= N; i++) p.push(em(Math.max(0, u - 0.26 * (1 - i / N)))); const d = p[N].clone().sub(p[0]); if (d.length() < 20 || some < 0.1) return; l.crossVectors(d.normalize(), olho).normalize(); const lado = p.map(() => l.clone());
+    for (const [e, c] of [[1.3, COR.bordaAr], [0, COR.ar]] as const) { f.pinta(c); f.tira(p, lado, (i) => (0.5 + 3 * (i / N) + e) * some); }
+  }
   /** Dentro do termostato, a ponta some fora dos tubos e na folga entre a válvula e o anel, que é o que se quer ver. */
   const noTermo = new THREE.Vector3(); function foraDaVista(f: Fila, u: number) { if (u < 0.07 || u > 0.86) return true; grupos.get('termostato')!.worldToLocal(f.curva.getPointAt(u, noTermo)).multiplyScalar(1000); return f.quem === 'radiador' && ((noTermo.z > -14 && noTermo.z < 23) || noTermo.z > 32); }
   function setas(dt: number, a: number) {
@@ -181,14 +188,15 @@ export function cenaArref(est: Estudio) {
       for (let i = 0; i < n; i++) { const u = (f.f + i / n) % 1, s = u * (f.trecho ? COMPRIMENTO[f.trecho] : f.L); if (s > ate_ - 14 || (f.onde === 'camara' && foraDaVista(f, u)) || (o === 'bomba' && f.trecho === 'motor' && u > 0.2)) continue; const some = Math.min(1, 8 * Math.min(u, 1 - u) + 0.3), p = f.curva.getPointAt(u).multiplyScalar(1000).addScaledVector(olho, -f.raio - 4), d = f.curva.getTangentAt(u).multiplyScalar(dir); cor.copy(f.trecho === 'motor' ? cm : f.trecho === 'volta' || f.trecho === 'rotor' ? cm : f.quem === 'radiador' ? cr : cq).lerp(cq, f.q(u)).multiplyScalar(0.8); ponta(dentro ? fDentro : f.onde === 'nucleo' ? fNucleo : fAgua, p, d, f.tam * k * some, cor, claro); }
     }
     const sim = pontas && visAgua > 0.5; fAgua.mostra(sim, dt, quente); fDentro.mostra(sim, dt, quente); fNucleo.mostra(sim, dt, quente);
-    // O ar: entra pela frente do radiador e sai atrás. Com a moto andando, chega de longe, em linhas retas. Com ela parada, nasce na ventoinha, que o puxa: cresce dali para os dois lados e afunila nas pás.
+    // O ar: entra pela frente do radiador e sai atrás. Com a moto andando é o vento: riscos finos e compridos, que chegam de longe em linha reta. Com ela parada, nasce na ventoinha, que o puxa: flechas largas, de outra cor, que crescem dali para os dois lados e afunilam nas pás.
     if (q.anda) { faseAr = (faseAr + dt * (q.andando ? 0.42 : 0.3)) % 1; sopro = q.ar ? Math.min(1, sopro + dt / 1.6) : 0; } const ar = q.ar && junto, puxa = q.estrada && !q.andando;
     if (ar) {
-      fAr.comeca(); const [de, ateX] = q.andando ? [230, -150] : [150, puxa ? -210 : -130], emX = ([y, z]: number[], u: number) => { const x = de + (ateX - de) * u, fecha = puxa ? 1 - 0.42 * suave(Math.min(1, Math.max(0, (de - x) / (de - PAS_X)))) : 1; return { x, p: naTela(naMoto('radiador', [x, CENTRO_PAS[1] + (y - CENTRO_PAS[1]) * fecha, z * fecha])) }; };
-      (puxa ? [[6, 90], [-120, 50], [-120, -58], [6, -90]] : [[60, 52], [-14, 62], [-92, 52], [60, -54], [-14, -62], [-92, -54]]).forEach((l, i) => { for (const j of [0, 0.5]) { const u = (faseAr + (i % 3) * 0.17 + j) % 1, a = emX(l, u), b = emX(l, u + 0.02), some = Math.min(1, 6 * Math.min(u, 1 - u) + 0.15); if (puxa && Math.abs(a.x - PAS_X) > 200 * sopro) continue; ponta(fAr, a.p, b.p.sub(a.p).normalize(), (puxa ? 13 : 10) * some, COR.ar, COR.bordaAr, (puxa ? 48 : 40) * some, 0.8); } });
+      fAr.comeca(); const [de, ateX] = q.andando ? [330, -170] : [150, puxa ? -210 : -130], emX = ([y, z]: number[], u: number) => { const x = de + (ateX - de) * u, fecha = puxa ? 1 - 0.42 * suave(Math.min(1, Math.max(0, (de - x) / (de - PAS_X)))) : 1; return { x, p: naTela(naMoto('radiador', [x, CENTRO_PAS[1] + (y - CENTRO_PAS[1]) * fecha, z * fecha])) }; };
+      if (q.andando) VENTO.forEach((l, i) => { for (const j of [0, 0.5]) risco(fAr, (u) => emX(l, u).p, (faseAr + ((i * 0.37) % 0.5) + j) % 1); });
+      else (puxa ? [[6, 90], [-120, 50], [-120, -58], [6, -90]] : [[60, 52], [-14, 62], [-92, 52], [60, -54], [-14, -62], [-92, -54]]).forEach((l, i) => { for (const j of [0, 0.5]) { const u = (faseAr + (i % 3) * 0.17 + j) % 1, a = emX(l, u), b = emX(l, u + 0.02), some = Math.min(1, 6 * Math.min(u, 1 - u) + 0.15); if (puxa && Math.abs(a.x - PAS_X) > 200 * sopro) continue; ponta(fAr, a.p, b.p.sub(a.p).normalize(), (puxa ? 13 : 10) * some, COR.puxado, COR.bordaPuxado, (puxa ? 48 : 40) * some, 0.55); } });
     } fAr.mostra(ar, dt, quente);
     const sB = q.sentido && junto && o === 'bomba' && kBomba > 0.9; if (sB) { fGiro.comeca(); porArco(fGiro, [336.3, -812.6], 144, 47, 0.75, 1.15, COR.sentido, COR.claro, { meia: 1.7 }); } fGiro.mostra(sB, dt, quente);
-    const sP = q.sentido && junto && o === 'radiador' && q.ligada; if (sP) { fPas.comeca(); porArco(fPas, [CENTRO_PAS[1], 0], -52, 107, ARCO_PAS, -2.5, COR.giro, COR.bordaAr, { meia: 6 }); } fPas.mostra(sP, dt, quente);
+    const sP = q.sentido && junto && o === 'radiador' && q.ligada; if (sP) { fPas.comeca(); for (const [m, c] of [[7.6, COR.claro], [5.4, COR.sentido]] as const) porArco(fPas, [CENTRO_PAS[1], 0], -52, 107, ARCO_PAS, -2.5, c, c, { meia: m }); } fPas.mostra(sP, dt, quente);
     // Quem empurra: a cera, para baixo, levando a cápsula; a mola, para cima, levando a válvula de volta ao anel.
     const vista = aux.copy(olho).applyQuaternion(inv.copy(grupos.get('termostato')!.quaternion).invert()).clone(), c = curso(q.T), eC = q.empurra && kTermo > 0.95 && cera(q.T) > 0.9; if (eC) for (const x of [0]) porForca(fCera, arredonda([[x, -9, -20 - c], [x, -9, -30 - c], [x, -9, -39 - c]]), 60, vista, [], COR.cera, 1.5, COR.bordaCera); fCera.mostra(eC, dt, quente);
     const eM = q.segura && kTermo > 0.95 && c < 5.9; if (eM) porForca(fMola, arredonda([[11.5, -14, -22], [11.5, -14, -14], [11.5, -14, -5 - c]]), 60, vista, [], COR.mola, 1.2, COR.bordaMola); fMola.mostra(eM, dt, quente);

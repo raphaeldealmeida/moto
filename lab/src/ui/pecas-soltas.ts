@@ -99,10 +99,10 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     return { lugar: LUGAR_GLB, cor: (n) => aparencia(n).cor, copias: (n) => { const p = o.poseOleo(n, o.giroOleo(0), 0, 0); return [giroZ(p.a, p.o)]; }, geradas: { mola_alivio: () => ({ pontos: o.posMolaOleo(0), indice: o.INDICE_MOLA_OLEO }) } };
   }],
   ['inj-', async () => {
-    const [{ aparencia, ORIGEM }, i, t, { refArref }] = await Promise.all([import('./inj/pecas'), import('../pecas/inj-viva'), import('../pecas/inj-tanque'), import('../pecas/arrefecimento')]);
+    const [{ aparencia, ORIGEM }, i, t, { DA_BOCA, refArref }] = await Promise.all([import('./inj/pecas'), import('../pecas/inj-viva'), import('../pecas/inj-tanque'), import('../pecas/arrefecimento')]);
     const lugar = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)).setPosition(ORIGEM[0] / 1000, ORIGEM[1] / 1000, ORIGEM[2] / 1000), k = t.ESCALA_MODULO, o = t.noModulo([0, 0, 0]);
     const modulo = lugar.clone().multiply(new THREE.Matrix4().makeTranslation(o[0] / 1000, o[1] / 1000, o[2] / 1000)).multiply(new THREE.Matrix4().makeRotationZ(-t.INCLINA)).multiply(new THREE.Matrix4().makeScale(k, k, k));   // o módulo da bomba, encaixado na sede do tanque (P98)
-    const a = refArref(), sensor = base(a.e.map((x) => -x) as V3, a.f, [0, -1, 0], a.sensor).multiply(new THREE.Matrix4().makeTranslation(-0.11, 0, 0));   // no arquivo ele está de pé, em x = 110 mm; na moto, deitado na frente do cabeçote, como na página do arrefecimento
+    const a = refArref(), sensor = base(a.f, a.e, [0, -1, 0], a.sensor).multiply(new THREE.Matrix4().makeTranslation(-0.078, DA_BOCA.abaixo, -DA_BOCA.direita));   // no arquivo ele está na face de trás do cabeçote simples; na moto, na do detalhado, à mesma distância da boca da admissão (P102)
     return { lugar, naMoto: (n) => (n === 'sensor_temperatura' ? sensor : t.NO_MODULO.has(n) ? modulo : undefined), cor: (n) => aparencia(n).cor, geradas: { inj_mola: () => ({ pontos: i.posMolaInj(0), indice: i.INDICE_MOLA_INJ }) } };
   }],
   ['elet-', async () => {

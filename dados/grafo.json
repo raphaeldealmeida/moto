@@ -801,12 +801,11 @@
     },
     {
       "id": "freio.t.pino",
-      "nome": "Pino das pastilhas com contrapino",
+      "nome": "Pino das pastilhas com travas",
       "sistema": "sis.freio_t",
       "nivel": "L1",
       "fatos": [],
-      "funcao": "Segura as duas pastilhas na pinça; o contrapino trava o pino.",
-      "codigo": "30 1910 38"
+      "funcao": "Segura as duas pastilhas na pinça; as travas não o deixam sair."
     },
     {
       "id": "freio.t.sangrador",
@@ -2099,7 +2098,7 @@
       "de": "freio.t.pino",
       "para": "freio.t.pinca",
       "tipo": "fixacao",
-      "descricao": "O pino atravessa o corpo da pinça e é travado pelo contrapino."
+      "descricao": "O pino atravessa as orelhas da pinça; uma trava em cada ponta não o deixa sair."
     },
     {
       "id": "ct.sangrador_pinca",
@@ -2239,7 +2238,7 @@
       "de": "motor.cilindro",
       "para": "arref.sensor_temperatura",
       "tipo": "sinal",
-      "descricao": "O sensor está rosqueado no cabeçote, banhado pelo líquido."
+      "descricao": "O sensor está rosqueado na face de trás do cabeçote, ao lado da admissão, banhado pelo líquido."
     },
     {
       "id": "ca.tampa_radiador",
@@ -3156,7 +3155,7 @@
       "passos": [
         {
           "id": "pt1",
-          "texto": "Retirar o contrapino e o pino das pastilhas.",
+          "texto": "Retirar as duas travas e o pino das pastilhas.",
           "pecas": [
             "freio.t.pino"
           ],
@@ -3186,7 +3185,7 @@
       ],
       "montagem": [
         "Empurrar o pistão da pinça até o fim (as pastilhas novas são mais grossas).",
-        "Colocar as pastilhas, o pino e o contrapino.",
+        "Colocar as pastilhas, o pino e as duas travas.",
         "Bombear o pedal até ficar firme ANTES de rodar: depois do serviço as pastilhas não encostam no disco na primeira pisada."
       ]
     },

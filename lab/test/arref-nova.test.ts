@@ -1,13 +1,17 @@
 // P63.6: a conta, o que a tela diz, a ordem do líquido, o tempo de cada passo e o separar do arrefecimento no molde. As regras comuns estão em sistema.test.ts; as peças e o movimento, em arref3d.test.ts.
+import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { ficha } from '../src/catalogo';
 import * as AR from '../src/modelos/arrefecimento';
 import { ABRE, AR_QUENTE, COTAS_ARREF, CURSO, curso, deslocar, DESLIGA, DIAS, ENTRADA, INDICE_MOLA, K0, LIGA, naMoto, NOMES as PECAS, PARTES, parteRadiador, PLENO, posMola } from '../src/pecas/arref-viva';
-import { calores, cartoes, cera, CERA, chegouEm, CICLO, CLARAO, colunaDeCera, comprimentoDa, COMPRIMENTO, DURA, frase, instante, leituras, naReserva, naSerie, QUENTE, SEM_VENTOINHA, simulacao, sinal, velocidade, T_FRIO, tempoDe, valorDaPeca, VOLTAS, type Historia } from '../src/ui/arref/conta';
+import { valor } from '../src/parametros';
+import { geometriaArref } from '../src/pecas/arrefecimento';
+import { malha } from '../src/ui/tres';
+import { calores, cartoes, cera, CERA, chegouEm, CICLO, CLARAO, colunaDeCera, comprimentoDa, COMPRIMENTO, DURA, frase, instante, leituras, naReserva, naSerie, QUENTE, SEM_VENTOINHA, simulacao, sinal, velocidade, T_FRIO, T_MAX, T_MIN, tempoDe, valorDaPeca, VOLTAS, type Historia } from '../src/ui/arref/conta';
 import { DEFINICAO, PASSOS } from '../src/ui/arref/definicao';
 import { NOMES } from '../src/ui/arref/nomes';
-import { idDe } from '../src/ui/arref/pecas';
-import { separar } from '../src/ui/arref/separar';
+import { COR, idDe } from '../src/ui/arref/pecas';
+import { sensorSai, separar } from '../src/ui/arref/separar';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const num = (x: number, c: number) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c }), W = (x: number) => `${num(x, 0)} W`;
@@ -71,9 +75,19 @@ describe('arrefecimento no molde (P63.6)', () => {
     for (const n of [...PECAS, 'sensor']) expect(ficha(idDe(n)) !== undefined && DEFINICAO.pecas.has(idDe(n)), n).toBe(true); for (const n of NOMES) expect(PARTES[n.parte] !== undefined || ['cilindro', 'sensor', 'roda'].includes(n.parte), n.t).toBe(true); expect(PASSOS).toHaveLength(8); expect(COTAS_ARREF).toHaveLength(18);
     for (const n of new Set(NOMES.map((x) => x.t))) for (const l of new Set(NOMES.flatMap((x) => x.l))) expect(NOMES.filter((x) => x.t === n && x.l.includes(l)).length, `${n} em ${l}`).toBeLessThanOrEqual(1);
   });
+  it('P105: a marca do termômetro é a temperatura de ligar do fato, cabe na escala, e cada coisa tem a sua cor', () => {
+    expect(LIGA).toBeCloseTo(valor('arrefecimento.ventoinha_liga') - 273.15, 6); expect(LIGA).toBeGreaterThan(T_MIN); expect(LIGA).toBeLessThan(T_MAX);
+    const cores = [COR.ar, COR.puxado, COR.tinta, COR.tintaPa, COR.sentido, COR.quente, COR.morno, COR.frio]; expect(new Set(cores).size).toBe(cores.length);
+  });
   it('separar: começa montado, acaba na vista explodida de sempre, e nenhuma peça salta', () => {
     for (const n of PECAS) { separar(n, 0).forEach((x) => expect(x).toBeCloseTo(0, 9)); separar(n, 1).forEach((x, i) => expect(x, n).toBeCloseTo(PARTES[n].ex[i], 6)); let a = separar(n, 0); for (let i = 1; i <= 600; i++) { const b = separar(n, i / 600); expect(Math.hypot(...b.map((x, k) => x - a[k])), n).toBeLessThan(12); a = b; } }
   });
+  it('P102: separando, nenhuma peça passa por dentro do sensor de temperatura, que sai para trás do cabeçote', () => {
+    const S = montadas(97), sensor = geometriaArref().find((g) => g.id === 'arref.sensor_temperatura')!.formas.map((f) => { const m = malha(f, new THREE.MeshBasicMaterial()); m.updateMatrixWorld(true); const p = m.geometry.toNonIndexed().applyMatrix4(m.matrixWorld).getAttribute('position'); return solido(Float64Array.from({ length: p.count * 3 }, (_, i) => p.array[i] * 1000), 0.15, 2); }), ruim = new Set<string>();
+    expect(sensor.length).toBe(2);
+    for (let u = 0; u <= 1.0001; u += 0.05) for (const n of PECAS) { const a = PARTES[n].arquivo, p = naMoto(a, separar(n, u)), o = naMoto(a, [0, 0, 0]), d = p.map((x, i) => x - o[i]) as P, k = sensorSai(u).map((x) => x * 1000) as P; for (const s of sensor) if (penetra(s, k, S.get(n)!, d) + penetra(S.get(n)!, d, s, k) > LASCAS) ruim.add(`${u.toFixed(2)} ${n}`); }
+    expect([...ruim]).toEqual([]);
+  }, 60000);
   it('separar: nada atravessa nada em 40 pontos do caminho, frio e quente; e o teste acusa quando atravessa', () => {
     const frio = montadas(30), quente = montadas(QUENTE); expect(atravessa(frio, 0, { rotor: [-3, 0, 0] }).join()).toContain('rotor');
     const erros: string[] = []; for (let i = 0; i <= 40; i++) erros.push(...atravessa(i % 2 ? quente : frio, i / 40)); expect(erros).toEqual([]);
