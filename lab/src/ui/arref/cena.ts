@@ -147,7 +147,7 @@ export function cenaArref(est: Estudio) {
     }
     if (sombraTampa) { const op = 0.14 * suave(kBomba) * +(ex < 0.01); sombraTampa.visible = op > 0.01; (sombraTampa.material as THREE.Material).opacity = op; }
     opRoda = passo(opRoda, q.andando === null ? 0 : 1, 0.8); roda.visible = opRoda > 0.02; if (roda.visible) { for (const m of rodaMats) opaco(m, 0.62 * opRoda); girarEmYMoto(roda, RODA, q.giroRoda, zero, um); }
-    chao.por(q.estrada ? opRoda : 0, -q.giroRoda * RAIO_RODA); sinal.por(LUGAR_SINAL, FAIXA, camera.position, q.sinal, passo, q.falta * RAIO_RODA); if (marcaPa) { marcaPa.visible = opRoda > 0.02; (marcaPa.material as THREE.Material).opacity = opRoda; }
+    chao.por(q.estrada ? opRoda : 0, q.giroRoda * RAIO_RODA); sinal.por(LUGAR_SINAL, FAIXA, camera.position, q.sinal, passo, q.falta * RAIO_RODA); if (marcaPa) { marcaPa.visible = opRoda > 0.02; (marcaPa.material as THREE.Material).opacity = opRoda; }
     liquido(dt, passo, a, vivaR, vivaD); pintarCera(T, q.olhar === 'termostato' && kTermo > 0.95, passo); camera.getWorldDirection(olho); setas(dt, a);
   }
   const vivaPrimeira = (() => { const feita = new Map<string, string>(); return (v: Viva) => { const k = feita.get(v.id); if (k === undefined) feita.set(v.id, v.nome); return feita.get(v.id) === v.nome; }; })();

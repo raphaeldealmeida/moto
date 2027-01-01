@@ -53,7 +53,7 @@ export function montarF5Arrefece(el: HTMLElement, arg = '') {
       if (indo) agora = { ...agora, T: de + (agora.T - de) * k }; estado.T = agora.T; estado.ligada = !!agora.ligada;
     }
     const n = naReserva(agora.T), d = n - nivel; if (dt) { sobra = Math.abs(d) < 1e-4 ? 0 : Math.sign(d); nivel = n; }
-    if (gira() && !indo && !abre) { giro += GIRO_TELA * dt; giroRoda -= RODA_TELA * agora.vel * dt; }
+    if (gira() && !indo && !abre) { giro += GIRO_TELA * dt; giroRoda += RODA_TELA * agora.vel * dt; }
     if (lv) return { a: estado.vista, b: estado.vista, u: 0 };
     const c = trilho(p.cam, indo ? 0 : Math.min(1, estado.relogio / (p.dura ?? 9))); return { ...c, quieta: c.u === 0 || c.a === c.b };
   }

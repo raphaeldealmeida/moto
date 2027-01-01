@@ -292,9 +292,11 @@ mountLesson({
       <p>Velocidades máximas para reduzir, segundo o manual do proprietário: <b>6ª→5ª a 54 km/h, 5ª→4ª a 45, 4ª→3ª a 35, 3ª→2ª a 25, 2ª→1ª a 15 km/h</b>.</p>
       <p>Partida: neutro <b>ou</b> embreagem puxada. Com o descanso lateral abaixado, engatar a 1ª desliga o motor.</p>
       <p class="try">Experimente: coloque 7.000 rpm em 2ª, alavanca puxada, e veja no gráfico a rotação logo depois da troca de cada marcha.</p>` },
-    { title: 'Embreagem deslizante (slipper)', text: (S, M) => `
-      <p>A versão brasileira (UG2) tem <b>embreagem deslizante</b> (<i>slipper</i>), segundo o manual da UG2. Numa redução brusca, a roda passa a girar o motor (torque ao contrário), o que freia a roda traseira e pode travá-la. Nesse caso, rampas entre o cubo e o prato de pressão fazem o prato recuar e aliviam a força nos discos, que patinam só o bastante para limitar esse torque reverso. Acelerando, as rampas ficam paradas e a embreagem aperta normalmente.</p>
-      <p>A versão indiana de 2026 tem também a função <b>assistida</b> (as rampas ajudam a apertar os discos, e a manete fica mais leve). O manual da UG2 cita só a deslizante.</p>
+    { title: 'Embreagem assistida e deslizante', text: (S, M) => `
+      <p>A UG2 2026/27 tem embreagem <b>assistida e deslizante</b> (<i>Assist &amp; Slipper</i>, ou A&amp;S). São rampas entre o cubo e o prato de pressão, e o sentido da força decide o que elas fazem.</p>
+      <p><b>Acelerando (assistida):</b> o motor empurra a roda. As rampas puxam o prato contra os discos e ajudam as molas a apertar. Por isso as molas podem ser mais fracas, e a manete fica leve.</p>
+      <p><b>Reduzindo de uma vez (deslizante):</b> a roda passa a girar o motor, o que freia a roda traseira e pode travá-la. As rampas do outro lado afastam o prato, e os discos patinam só o bastante para limitar esse tranco.</p>
+      <p>Uma leve pulsação na manete é normal, segundo o manual do proprietário de outubro de 2026.</p>
       <p>Cuidados: óleo JASO MA, folga da manete (2–3 mm), discos e molas dentro do limite. Disco gasto ou mola vencida fazem a embreagem patinar com carga total: a rotação sobe mas a moto não acompanha.</p>
       <p class="try">Experimente: com 8.000 rpm em 3ª, puxe a alavanca a 50%: o torque na roda cai e a embreagem patina.</p>` }
   ],
@@ -308,7 +310,7 @@ mountLesson({
     { q: "Motor a 6.000 rpm, embreagem solta. A 1ª tem relação 2,83:1 e a 6ª, 0,92:1. Quantas vezes mais torque chega à roda em 1ª do que em 6ª?", opts: [["Cerca de 3 vezes mais",1],["O mesmo, porque o motor está na mesma rotação",0],["Cerca de 6 vezes mais, uma vez para cada marcha",0]],
       why: "2,83 ÷ 0,92 ≈ 3,1. O torque na roda cresce nessa proporção, e a velocidade cai na mesma: a 6.000 rpm são uns 26 km/h em 1ª e 81 km/h em 6ª (81 ÷ 26 ≈ 3,1)." }
   ] },
-  notes: '<b>Do manual:</b> câmbio de 6 marchas (engrenamento constante), embreagem multidisco em banho de óleo (UG2: deslizante), folga da manete 2–3 mm, disco 2,92–3,08 mm (limite 2,72), mola 44,6 mm (limite 43,6), porca 7,0–7,1 kgf·m, velocidades de redução, partida em neutro ou embreagem puxada.<br><b>Do manual de serviço (versão carburada):</b> relação primária 3,273 (72/22), marchas 2,833 · 2,067 · 1,556 · 1,238 · 1,045 · 0,917 (34/12, 31/15, 28/18, 26/21, 23/22, 22/24), final 40/14 (na versão FI ABS) e pneu traseiro 130/70-17.<br><b>Estimativas:</b> eficiência da transmissão. A curva de torque é ancorada nos dados do manual (18,6 N·m a 8.000 rpm; 24 CV a 9.750 rpm).',
+  notes: '<b>Do manual:</b> câmbio de 6 marchas (engrenamento constante), embreagem multidisco em banho de óleo (UG2 2026/27: assistida e deslizante), folga da manete 2–3 mm, disco 2,92–3,08 mm (limite 2,72), mola 44,6 mm (limite 43,6), porca 7,0–7,1 kgf·m, velocidades de redução, partida em neutro ou embreagem puxada.<br><b>Do manual de serviço (versão carburada):</b> relação primária 3,273 (72/22), marchas 2,833 · 2,067 · 1,556 · 1,238 · 1,045 · 0,917 (34/12, 31/15, 28/18, 26/21, 23/22, 22/24), final 40/14 (na versão FI ABS) e pneu traseiro 130/70-17.<br><b>Estimativas:</b> eficiência da transmissão. A curva de torque é ancorada nos dados do manual (18,6 N·m a 8.000 rpm; 24 CV a 9.750 rpm).',
   frame: (S, M, dts, svg, $) => {
     off.a -= dts * S.rpm / 120; off.b -= dts * (M.g ? S.rpm / (PRIMARY * GEARS[M.g - 1]) : 0) / 120 * (M.eng > 0.05 ? 1 : 0);
     $('shI').setAttribute('stroke-dashoffset', off.a % 24); $('shO').setAttribute('stroke-dashoffset', off.b % 24);
