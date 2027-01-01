@@ -11,7 +11,7 @@ import { mostrarFicha, procedimentos } from '../tres';
 import { botao, linha, marca, slider } from './controles';
 import type { Definicao, Modo, P3 } from './definicao';
 import { disposicao } from './disposicao';
-import { nasMargens, type Livre } from './nomes';
+import { nasMargens, type Livre, type Obstaculo } from './nomes';
 
 /** Milímetros da cena para o ponto do Three.js (m). */
 export const V = (p: P3) => new THREE.Vector3(p[0] / 1000, p[1] / 1000, p[2] / 1000);
@@ -147,7 +147,7 @@ export function pagina<V extends string, F extends string, X extends object>(el:
 
   // ---------- Câmera e área livre ----------
   /** Tira à direita da cena que a página guarda para si (px): uma lente, um gráfico. A câmera e os nomes ficam fora dela. */
-  const margem = { dir: 0 };
+  const margem: { dir: number; /** quadros da página sobre a cena: os nomes não ficam em cima deles. */ quadros: Obstaculo[] } = { dir: 0, quadros: [] };
   const TAN = Math.tan((15 * Math.PI) / 180), estreita = () => larg < 560;
   // Medidas da tela lidas uma vez por quadro: ler depois de escrever obriga o navegador a refazer a disposição a cada leitura.
   let larg = palco.clientWidth, alt = palco.clientHeight, peTopo = 0, topo_ = 0;
@@ -173,7 +173,7 @@ export function pagina<V extends string, F extends string, X extends object>(el:
   function nomear(q: QuadroDaVista) {
     const lista = sis.nomes(q, geral), l = livre(), vivos = new Set(lista.map((c) => c.el)); for (const d of spans) liga(d, vivos.has(d));   // só escreve o que mudou: apagar e reacender tudo custava uma disposição inteira por quadro
     if (estreita()) tracar(lista, l.x1 - 46, disp.cheia ? 52 : 8);   // em tela cheia, abaixo dos botões de modo
-    else nasMargens(lista, l.x1 + 8, l.y1, tracos, Math.max(topo_ - 4, disp.cheia ? 74 : 26), topo_ - 20);
+    else nasMargens(lista, l.x1 + 8, l.y1, tracos, Math.max(topo_ - 4, disp.cheia ? 74 : 26), topo_ - 20, margem.quadros);
   }
 
   // ---------- Quadro: tudo sai do instante ----------

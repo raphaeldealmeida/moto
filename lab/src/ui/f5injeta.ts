@@ -90,9 +90,10 @@ export function montarF5Injeta(el: HTMLElement, arg = '') {
     vis.por({ ciclo: ciclo ? { fase: f, jatos: f >= volta(inicioJato(r)) ? 1 : 0, tempo: tempoDoCiclo(f) } : null, aberto: junto && h_ === 'central' ? r.tempo : null, lente: !junto || indo ? '' : vista === 'punho' || vista === 'central' ? 'borboleta' : h_ === 'sobra' && vista === 'tanque' ? 'injetor' : '' });
     // A lente fica no canto de cima, à esquerda; em tela estreita, embaixo, onde o desenho não chega.
     // Lente e visores ficam embaixo, à esquerda, onde o desenho e os nomes não chegam.
-    const m = pg.medidas(), pequena = historia() === 'central', lado = Math.round(Math.min(280, Math.max(118, Math.min(m.w * 0.4, m.h * 0.42))) * (pequena ? 0.62 : 1)); vis.lente.style.width = vis.lente.style.height = `${lado}px`;
+    const m = pg.medidas(), pequena = historia() === 'central' || vista === 'central', lado = Math.round(Math.min(280, Math.max(118, Math.min(m.w * 0.4, m.h * 0.42))) * (pequena ? 0.62 : 1)); vis.lente.style.width = vis.lente.style.height = `${lado}px`;
     vis.lente.style.left = `${pequena || (pg.estreita() && historia() === 'sobra') ? 10 : Math.max(10, m.w - lado - 10)}px`; vis.lente.style.top = `${Math.max(4, m.peTopo - lado - 6 - (pequena ? vis.el.offsetHeight + 6 : 0))}px`; vis.lente.classList.toggle('pequena', pequena);
     vis.el.style.top = `${Math.max(4, m.peTopo - vis.el.offsetHeight - 6)}px`;
+    pg.margem.quadros = [vis.lente, vis.el].filter((d) => d.offsetWidth && d.offsetHeight).map((d) => ({ x: d.offsetLeft, y: d.offsetTop, w: d.offsetWidth, h: d.offsetHeight }));
   }
 
   // ---------- Textos que mudam com o instante ----------
