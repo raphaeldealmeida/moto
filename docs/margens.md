@@ -902,6 +902,30 @@ O diâmetro, o número de esferas e as medidas das pistas continuam supostos se 
 
 **Resultado (01/01/2027):** os oito passam; nenhuma tela foi aberta. O guidão de dentro é a barra da casca (menos de 1 mm nos seis pontos), e o cilindro mestre fica a menos de 10 mm do da casca. Pista: 4, 4 e 4, na primeira rodada; a de antes, 2,5, 2,5 e 2,5. Porca com rosca: 4, 4 e 4; a de antes, 3, 3 e 2,5. Nenhuma medida de rolamento, batente, trava, cáster ou trail da UG2 foi achada. Laudo em `docs/lotes/conferencia-p132.md`.
 
+## P135: tampa da embreagem, mecanismo de troca, saída do radiador, balança e tambor (regra escrita antes de mover e de modelar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem; nenhum dado publicado é previsto.
+
+**O que se achou ao procurar a causa, antes de mover:**
+- **A raiz do aperto é a bomba de óleo.** No 3D ela fica 110° abaixo da horizontal do eixo de entrada, para trás ("sem fonte", no código). A foto da p. 6-10 do manual de serviço da carburada mostra juntos o eixo de entrada, a engrenagem do virabrequim e a da bomba: 348 pontos entre a entrada e a bomba para 287 entre a entrada e o virabrequim (1,21; no 3D, 99,3 para 85, 1,17), e a direção dá **70° abaixo, para a frente** (± 6°, pela profundidade diferente das peças). O filtro, na mesma foto, cai uns 96 mm à frente da bomba e na altura dela: o 3D usa 90 e a mesma altura. Logo, bomba e filtro andam juntos, e a tela, que tem lugar próprio (P106), fica.
+- **O pino do trinco**, na p. 9-24 do mesmo manual, fica a 40 mm do tambor e a 70° do eixo de troca (a escala é a distância do tambor ao eixo de troca, 69,6 mm); no 3D, 32 mm e 60°.
+- **O tambor tem uma luva lisa de 24 mm do lado direito, suposta**, que empurra a estrela e a troca para cima da cesta. A foto da p. 90 impressa do manual da FI ABS mostra o topo do tambor baixo, em degraus, sem luva. Sem ela, a estrela, a unha, a chapa e o trinco entram 21 mm.
+- **Saída de baixo do radiador:** nas fotos 1 e 5 do JL601234 (ChapaMotoParts), com o miolo de 266 mm como régua, a ponta fica 29 e 35 mm abaixo do miolo e de 124 a 133 mm do meio; no 3D, 49 e 134,5.
+- **Tampa da embreagem:** face do emblema a 143 ± 7 mm do meio (P112), e o parafuso da frente, a 115 ± 5, põe a junta em 96 ± 5. No 3D, 166 e 123. A casca já usa a peça em 94,5 % do tamanho, o que as fotos dão.
+
+**O que muda:** o plano da primária (`refTrem().yPrimaria`) de 75 para **66 mm**, o máximo que a engrenagem do virabrequim deixa: por dentro dela está a roda da corrente do comando (face em 60 mm). Embreagem, primária e bomba andam juntas, porque leem esse número. A tampa vai a 94,5 % e encosta no que ela cobre, com 1 a 2 mm de folga. **Conta feita antes:** a face do emblema chega a uns 154 mm. Fica uns 4 mm além da faixa, e o resto do caminho pediria refazer a corrente do comando: se for assim, escreve-se o motivo e vira pendência.
+
+Passa se:
+1. **tampa:** face do emblema em 143 ± 7 mm, ou o número e o motivo escritos; ela continua a mais externa ao separar;
+2. **embreagem:** `embreagem-rampas.test.ts` passa sem mudar uma linha; nenhuma forma da embreagem muda; E013 igual;
+3. **troca:** a chapa, a unha e o trinco não entram na cesta nem na bomba; os cinco pares de folga da P121 saem da lista de `pares-por-dentro.ts`, e nenhum par novo entra sem ser encaixe com motivo; `cambio3d.test.ts` passa nas seis marchas e no neutro;
+4. **radiador:** a ponta da saída entre 27 e 37 mm abaixo do miolo, e o meio da abraçadeira do tubo em T a menos de 6 mm do ponto das fotos (926,4; 81,6; 419,9);
+5. **páginas:** embreagem, óleo, arrefecimento, câmbio e suspensão: peça inteira e nomes dentro do quadro, na tela larga e no celular, pela conta da câmera; cortes passando pelo eixo de cada peça; textos com os números novos;
+6. **juízes:** três sem contexto dão nota de 1 a 5 à semelhança foto | modelo de **balança** (três vistas), **tambor e mecanismo de troca** (duas vistas) e **saída do radiador** (uma vista), com a versão de antes junto, letras neutras e ordem trocada, sem dizer qual é a nova. Passa com média de 3,5 ou mais, sem arredondar, e a nova não pior que a de antes. Uma correção é permitida, com três juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+7. moto inteira em até 6 MB e 640 mil triângulos, sem aliviar a embreagem; testes, tipos, build e `unittest` passam.
+
+As fotos julgadas são as mesmas que serviram para montar. Continuam supostos: a largura de cada peça do câmbio, a espessura da embreagem, a altura da tampa (± 5 mm) e o braço direito da balança.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
