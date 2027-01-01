@@ -71,7 +71,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P50 | Divergências achadas no câmbio e nas válvulas: entre-eixos, ordem dos pares, corrente do comando | dados | feito |
 | P51 | Conferir as fontes das páginas de manutenção contra os PDFs | dado | feito (01/01/2027) |
 | P52 | E013 com a embreagem da UG2 e força de mola com fonte | dado | feito (25/12/2026) |
-| P53 | Embreagem em 3D com o raio interno da cota e o cubo que cabe nele | 3D | aberta |
+| P53 | Embreagem em 3D com o raio interno da cota e o cubo que cabe nele | 3D | feito (01/01/2027) |
 | P54 | Partida elétrica como mecanismo vivo, pela skill, por um agente sem o histórico | 3D | feito (25/12/2026) |
 | P55 | Piloto: passeio melhor na partida (julgar movimento, palco comum, linha do tempo, passeio em pergunta) | 3D | feito (25/12/2026) |
 | P56 | Refazer o alternador por dentro (`#F5-ELET/dentro`) no padrão que ficou na partida | 3D | feito (25/12/2026) |
@@ -97,7 +97,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P76 | Casca UG2: banco e aba do tanque, que não passaram na P75; vincos do para-lama e ombros da máscara | 3D | aberta |
 | P77 | Tensor da corrente do comando por dentro: rosca, mola, corte e vista explodida | 3D | feito (31/12/2026): o tensor é de rosca com fita de mola, não de catraca. Refeito pelas fotos do JC101034 e no site em `#F5-TREM/valvulas` (em corte, com movimento, e separado); forma 3,83 na segunda rodada. Rosca, mola e curso são supostos. Laudo em `docs/lotes/conferencia-p77.md` |
 | P78 | Tensor, anel O e junta na ficha do catálogo | 3D | feito (31/12/2026): a ficha `#CAT/p05.9` mostra o tensor da P77 no lugar do bloco, com links para vê-lo por dentro e separado; o anel O e a junta ganharam 3D. São as mesmas malhas da página das válvulas (`lab/src/ui/valvulas/solta.ts`). Endereços novos: `#F5-TREM/valvulas/tensor` e `/tensor/separado` |
-| P79 | Tensor: garras grossas, funil estreito e lados retos à vista no corte | 3D | aberta |
+| P79 | Tensor: garras grossas, funil estreito e lados retos à vista no corte | 3D | feito (01/01/2027) |
 | P80 | Catálogo: 3D das peças em volta do tensor (comando, roda, corrente, guias, rolamentos e parafusos) | 3D | feito (31/12/2026): 11 fichas da prancha 5 e 8 da prancha 4 da UG2 mostram as malhas da página das válvulas, além das 3 da P78. O tensor perdeu o "(conjunto)" e diz o que não vem com ele. Na prancha 4 faltam o item 11 (KAEQ0620, na P81) e o 13 (JG511270, sem malha em lugar nenhum) |
 | P81 | Catálogo: mostrar nas fichas os modelos 3D que o site já tem, nos outros sistemas | 3D | feito (31/12/2026): 258 fichas dos oito sistemas mostram as malhas das páginas, com link para elas; as que não tinham modelo simples ganharam um em L1, do tamanho da malha. Quando o simples tem outro tamanho, as medidas só aparecem com ele. Lista malha → ficha, e o que ficou sem ficha e por quê: `docs/lotes/malhas-fichas-p81.md` |
 | P82 | Câmbio: o pinhão da corrente está desenhado com passo de 12,7 mm, e o da 520 é de 15,875 mm | 3D | feito (01/01/2027) |
@@ -127,6 +127,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P106 | Moto inteira, "Peças por dentro": peças que ainda se atravessam (tela e galerias de óleo com o câmbio; escape com o termostato; velas com o comando; bobinas com o corpo de borboleta) | 3D | aberta |
 | P107 | Moto inteira, "Peças por dentro": pôr a balança e o amortecedor, que já têm malha, e o pinhão da página do câmbio depois da P82 | 3D | aberta |
 | P108 | Comprimir sem perda os arquivos de `lab/public/pecas/detalhado/` (65 para 28 MB) e fixar a ordem do sorteio das peças que somem em "Ver de perto" | site | aberta |
+| P109 | Tensor, vista da boca: sulco entre a placa e as garras, degraus junto do anel de trava e borda do flange | 3D | aberta |
+| P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -586,6 +588,8 @@ A E013 modela a embreagem BS IV: 4 molas, sem assistência. A moto é UG2: pranc
 
 ## P53: raio interno no desenho da embreagem
 
+**Feito (01/01/2027):** discos com as cotas do anúncio (fricção 110 × 91 mm, sexto disco 109,5 × 100, aço 110), anéis com a largura da foto, cubo sem os rebaixos que ela não mostra e colisões sem exceção. **Não seguido à letra:** os dentes do aço ficam em 40,9 a 43,7 mm, pela foto da UG2, e não nos 42,75 a 45,25 da peça da KTM 200 Duke. Juízes às cegas: fricção 4,17, aço 3,83, anéis 4,5 e cubo 3,5. Nenhum fato mudou. Só verificação.
+
 O desenho (`lab/src/pecas/embreagem.ts`, `M`) usa faixa de atrito de 48 a 55 mm e dentes do cubo até 47 mm. A cota achada na P37 dá 45,5 mm por dentro, e discos de aço com dentes de 42,75 a 45,25 mm.
 **Fazer:** ajustar discos, cubo e os modelos do Blender a essas cotas; conferir colisões e julgar de novo.
 **Pronto:** desenho com as cotas publicadas e o teste de colisão passando.
@@ -824,6 +828,8 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 **Feito (31/12/2026):** laudo em `docs/lotes/conferencia-p77.md`. Contas em `lab/src/pecas/tensor-vivo.ts`, forma em `ref/blender/valv_ug2.py`, teste em `lab/test/tensor3d.test.ts`.
 
 ## P79: tensor, o que os juízes ainda apontam
+
+**Feito (01/01/2027):** garras de 2,7 mm, anel de trava na canaleta, fundo com anel plano largo, lente que mostra por que a haste não gira e seta de giro em arco (`valv_ug2.py`, `tensor-vivo.ts`, `valvulas/cena.ts`). Haste que não gira, 3 de 3; forma 3,61 contra 3,33 da P77. **Não passou:** na vista da boca, garras e anel não convenceram os juízes, e dois de três preferiram ali a forma da P77 (P109). Só verificação; laudo `docs/lotes/conferencia-p79.md`.
 
 **Ler:** `docs/lotes/conferencia-p77.md` ("O que os juízes ainda apontam"); `tensor()` em `ref/blender/valv_ug2.py`; as seis fotos do JC101034.
 **Fazer:** garras da boca do corpo grossas, com o anel de trava embutido; funil do fundo mais estreito, com o anel plano largo; mostrar no corte por que a haste não gira; seta de giro que pareça curva.
@@ -1263,3 +1269,18 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** com nenhuma outra tarefa mexendo em `detalhado/`, rodar `node lab/ferramentas/glb.mjs comprimir lab/public/pecas/detalhado/*.glb` e, em `lab/`, `GERAR=1 npx vitest run test/moto-por-dentro.test.ts test/fichas-malhas.test.ts`. Em `lab/src/ui/moto-pedacos.ts`, sortear as amostras em ordem que não dependa da ordem dos triângulos no arquivo.
 **Pronto:** todos os testes; cada página de sistema com imagem igual à de antes; regravar a casca não muda quais peças somem (teste).
 **Não fazer:** arredondar a posição: com 0,009 mm de erro, 55 testes de colisão falham.
+
+## P109: tensor, vista da boca
+
+**Origem (01/01/2027):** P79. Na vista da boca, os três juízes ainda acham as garras finas, e dois de três preferem a forma da P77.
+**Ler:** `docs/lotes/conferencia-p79.md`; `tensor()` em `ref/blender/valv_ug2.py`; as seis fotos do JC101034.
+**Fazer:** aprofundar o sulco entre a placa e as garras; limpar os degraus perto do anel; arredondar a borda do flange; rever o fundo (na foto os setores claros acabam em 9,2 mm de diâmetro, e o furo do modelo tem 10 mm por causa do tampão). Julgar com a câmera em perspectiva da foto (`ref/blender/comparar_perspectiva.py`), porque parte da diferença pode vir da imagem sem perspectiva.
+**Pronto:** regra escrita antes; três juízes novos numa rodada; boca com maioria para a forma nova e média ≥ 3,5, ou o motivo na ficha; `tensor3d.test.ts` e `tensor-ficha.test.ts` passam.
+**Não fazer:** inventar cota interna sem rotular; mexer nas outras peças do comando.
+
+## P110: platô da embreagem em 3D
+
+**Origem (01/01/2027):** P53. Os seis juízes dizem que a foto não mostra as torres altas do modelo (YJP88014): notas 2 na face das torres e 2,83 na do motor. A foto sugere colar grosso e fundo, borda em degrau e cinco ou seis cavidades.
+**Fazer:** procurar foto melhor (skill `referencias`); decidir qual face a prancha 17 da UG2 mostra; rever as torres, que são supostas.
+**Pronto:** média ≥ 3,5 ou o motivo na ficha; sem colisão, montada e separada; a tampa continua a mais externa na moto inteira.
+**Não fazer:** mudar conta de experimento; extrudar contorno de foto.

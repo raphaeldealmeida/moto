@@ -18,11 +18,10 @@ const T = trem(), curva = curvaTorque(), e013 = entradaEmbreagem(), RAD = Math.P
 const posto = (m: Partial<Movimento> & { marcha?: Marcha }) => { const x = new Movimento(); if (m.marcha !== undefined) x.engata(m.marcha); Object.assign(x, { rpm: m.rpm ?? 3000, manete: m.manete ?? 0 }); x.wCubo = (x.rpm * Math.PI) / 30 / T.primaria; return x; };
 
 /** Quem atravessa quem na embreagem: `u` do separar, `afast` do platô (m), e quanto o lado do câmbio está girado contra o do motor. */
-// O contorno da faixa do disco de fora desce a 49,8 mm entre os sulcos, por dentro do furo dela (50,8): sobra uma parede sem espessura, que vem de pecas/embreagem.ts e roça a mola anti-trepidação só no desenho.
-const DE_ANTES = 'faixa_5 × u17.16', prontos = new Map<string, Solido>();
+const prontos = new Map<string, Solido>();
 function colisoes(u: number, afast: number, giro = 0, erro: Record<string, P> = {}): string[] {
   const l = SOLIDAS.map((s) => { const k = LADO[s.id] === 'cambio' ? giro : 0, ch = `${s.nome}|${k}`; if (!prontos.has(ch)) prontos.set(ch, solido(girada(s.t, k), 0.06, 3)); const x = erro[s.nome] ?? O; return { ...s, S: prontos.get(ch)!, d: [naEmbreagem(s.id, s.k, u) + 1000 * deslocar(s.id, s.k, afast, 0, re.nF) + x[0], x[1], x[2]] as P }; });
-  const out: string[] = []; for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) { const A = l[a], B = l[b]; if (A.id === B.id || (afast && [A.id, B.id].includes('u17.10'))) continue; if ((B.id === 'u17.10' ? 0 : penetra(A.S, A.d, B.S, B.d)) + (A.id === 'u17.10' ? 0 : penetra(B.S, B.d, A.S, A.d)) > 4 && `${A.nome} × ${B.nome}` !== DE_ANTES) out.push(`${A.nome} × ${B.nome}`); } return out;
+  const out: string[] = []; for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) { const A = l[a], B = l[b]; if (A.id === B.id || (afast && [A.id, B.id].includes('u17.10'))) continue; if ((B.id === 'u17.10' ? 0 : penetra(A.S, A.d, B.S, B.d)) + (A.id === 'u17.10' ? 0 : penetra(B.S, B.d, A.S, A.d)) > 4) out.push(`${A.nome} × ${B.nome}`); } return out;
 }
 
 describe('trem de força e embreagem no molde (P63.3)', () => {

@@ -52,3 +52,5 @@ Os três explicaram certo, só pelo desenho, o que gira, o que para e quem apert
 **Críticas que ficaram:** platô mais vazado do que na foto; dedos da cesta largos e lisos; abas dos discos grossas; folga pouco visível, mesmo 6 vezes maior; a mola de baixo, cortada, vira pedaços soltos; no passo 3 a torre com o parafuso não aparece cortada.
 
 **Atualização de 31/12/2026 (P92):** o cubo julgado aqui tinha 36 dentes, supostos, com raio de 47 mm. Foi refeito com 30 dentes e 43,4 mm, e os setores do platô, que ficam dentro dele, encolheram para caber; as notas acima são da forma antiga. Detalhes em `docs/pendencias.md`, P92.
+
+**Atualização de 01/01/2027 (P53):** discos com as cotas publicadas, anéis e cubo corrigidos, e seis juízes novos às cegas. Cubo 3,5, 3,5 e 3,5; platô 2, 2 e 2 pela face das torres e 3, 2,5 e 3 pela do motor: os seis dizem que a foto não mostra torres altas. Notas e medições em `docs/margens.md`, P53.

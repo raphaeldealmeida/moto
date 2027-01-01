@@ -103,11 +103,10 @@ if QUAL == "cubo":
     mais(ob, cone(18.6, 19.5 + E, 19.3 - E, 24 - E))                                          # ressalto do lado dos dentes
     mais(ob, cone(17.5 - E, 23.5, 17.0, 36.5 - E))                                            # e do lado da aba
     for k in range(3):
-        menos(ob, prisma(setor(20.0, 37.6, torre(k), math.radians(25), 2.0), 23, 33))         # janelas
+        menos(ob, prisma(setor(20.0, 37.6, torre(k), math.radians(25), 3.0), 23, 33))         # janelas; canto 0,5 mm menor que o do modelo simples, para caber nele
         c = pol(RCOL, braco(k))
         menos(ob, cone(10.4 - 2 * E, 27 + E, 10.4 - 2 * E, 33, c, 64))                        # copo da mola
         mais(ob, cone(6.0 - E, 26.5, 5.4, 29 - E, c, 48))                                     # guia da mola
-        menos(ob, prisma(setor(24.5, 37.4, braco(k), math.radians(21), 2.5), 23, 24.8))       # alívio de fundição na face do braço
     menos(ob, cone(14.5, 19, 13.5, 22.0))                                                     # copo do ressalto
     menos(ob, prisma(dentado(9.2 + E, 10.4, 14, 0.47, 0.03), 15, 40))                         # furo estriado
     for k in range(10):                                                                       # furos de óleo no vale dos dentes
@@ -116,7 +115,7 @@ if QUAL == "cubo":
         menos(ob, bpy.context.active_object)
     for a in (1.2, 1.2 + math.pi):                                                            # marcas de punção na aba
         menos(ob, cone(1.0, 52.6, 1.3, 54, pol(49.5, a), 20))
-    bisel, supos = 0.45, ["alturas", "tela recuada entre os braços", "copo e guia das molas", "alívio dos braços", "furos de óleo", "número de estrias (14)"]
+    bisel, supos = 0.45, ["alturas", "tela recuada entre os braços", "copo e guia das molas", "furos de óleo", "número de estrias (14)"]
 else:
     ob = cone(R - E, 18.5 + E, R - E, 23.5 - E)
     menos(ob, cone(20.5 + E, 17, 20.5 + E, 25))
