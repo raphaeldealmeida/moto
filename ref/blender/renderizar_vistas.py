@@ -4,14 +4,17 @@ Uso: blender -b --python ref/blender/renderizar_vistas.py -- <modelo.glb> <prefi
 Gera <prefixo>-cima.png, <prefixo>-lado.png e <prefixo>-34.png (eixo de giro da peça em y, como no laboratório).
 """
 import math
+import os
 import sys
 
 import bpy
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from glb_aberto import aberto  # noqa: E402
+
 modelo, prefixo = sys.argv[sys.argv.index("--") + 1:][:2]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=modelo)
+bpy.ops.import_scene.gltf(filepath=aberto(modelo))
 obs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
 pts = np.array([o.matrix_world @ v.co for o in obs for v in o.data.vertices])
 c = pts.mean(axis=0); r = np.linalg.norm(pts - c, axis=1).max()

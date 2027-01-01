@@ -1,13 +1,12 @@
 // P91, lote 2: escreve as malhas de "Peças por dentro" aliviadas, um GLB por região da moto. Cada malha guarda o nome `arquivo/malha` e os eixos do arquivo de origem.
 // Alívio do meshoptimizer com erro máximo em mm; posições em 16 bits, normais em 8, e os dados comprimidos (EXT_meshopt_compression).
-// @ts-expect-error: os testes rodam em Node, sem @types/node instalado
-import { readFileSync } from 'node:fs';
+import { bytesDoGlb } from './ler-glb';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 
 interface Crua { pos: Float32Array; nor: Float32Array; ix: Uint32Array }
 /** As malhas de um GLB do projeto, com as normais. */
 export function cruas(arquivo: string): Map<string, Crua> {
-  const b = readFileSync(new URL(`../../public/${arquivo}`, import.meta.url)), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n).toString()), bin = 28 + n, r = new Map<string, Crua>();
+  const b = bytesDoGlb(new URL(`../../public/${arquivo}`, import.meta.url)), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n).toString()), bin = 28 + n, r = new Map<string, Crua>();
   const ler = (i: number) => { const a = j.accessors[i], v = j.bufferViews[a.bufferView], T = { 5126: Float32Array, 5125: Uint32Array, 5123: Uint16Array }[a.componentType as 5126]!, de = b.byteOffset + bin + (v.byteOffset ?? 0) + (a.byteOffset ?? 0), k = a.count * (a.type === 'VEC3' ? 3 : 1); if (v.byteStride && v.byteStride !== 12) throw new Error('intercalado'); return new T(b.buffer.slice(de, de + k * T.BYTES_PER_ELEMENT)); };
   for (const no of j.nodes) { if (no.mesh === undefined) continue; if (no.translation || no.rotation || no.scale || no.matrix || j.meshes[no.mesh].primitives.length > 1) throw new Error(`${arquivo} ${no.name}: fora do padrão`); const p = j.meshes[no.mesh].primitives[0]; r.set(no.name, { pos: ler(p.attributes.POSITION) as Float32Array, nor: ler(p.attributes.NORMAL) as Float32Array, ix: Uint32Array.from(ler(p.indices)) }); }
   return r;

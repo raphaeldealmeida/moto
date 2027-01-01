@@ -2,7 +2,7 @@
 // As peças vêm de ref/blender/valv_ug2.py; a conta do movimento e a origem de cada medida, de pecas/valv-viva.ts.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import { valor } from '../parametros';
 import { VALVULAS } from '../pecas/inj-viva';
 import { batida, CAMINHOS, COR, COROA, COTAS_VALV, D, DENTES_COMANDO, DENTES_VIRABREQUIM, descida, elo, ELOS, FOLGA, INDICE_MOLAS, LADOS, LEVANTAMENTO, PARTES_VALV, posMolas, poseValv, tempoDoCiclo, TEMPOS, Y_GAXETA, Z_CORRENTE, type ArquivoValv, type EstadoValv, type LadoId, type P2, type P3, type ParteValv } from '../pecas/valv-viva';

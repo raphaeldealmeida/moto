@@ -1,11 +1,10 @@
 // P75 · O tecido do banco: trama procedural na espuma, tiras lisas no mesmo nível, cinza escuro.
-// @ts-expect-error o projeto não instala os tipos do Node; o Vitest roda nele
-import { readFileSync } from 'node:fs';
+import { bytesDoGlb } from './apoio/ler-glb';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { materialDe } from '../src/ui/moto-cores';
 
-const glb = readFileSync(new URL('../public/pecas/terceiros/ns200-ug2.glb', import.meta.url));
+const glb = bytesDoGlb(new URL('../public/pecas/terceiros/ns200-ug2.glb', import.meta.url));
 const j = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString());
 
 describe('tecido do banco (P75)', () => {

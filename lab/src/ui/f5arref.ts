@@ -5,7 +5,7 @@
 // O contexto (cilindro e carcaça) vem do trem de força; a roda dianteira e o garfo, do freio dianteiro.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import { fato } from '../fatos';
 import * as AR from '../modelos/arrefecimento';
 import { entradaArrefecimento, valor } from '../parametros';

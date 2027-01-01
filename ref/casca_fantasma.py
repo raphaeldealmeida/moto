@@ -6,6 +6,7 @@ Uso: python3 ref/casca_fantasma.py                       a casca da Pulsar antig
      pedaço por acabamento, com o nome dele no material. A mesma serve sólida, com cor (#MOTO), e de fundo translúcido.
 Lê lab/public/pecas/terceiros/ns200-casca.glb (L0, de terceiros, CC BY-NC 4.0) e grava ns200-fantasma.glb ao lado, no mesmo
 referencial, com o crédito nos metadados. A forma não muda: posições em 16 bits (passo menor que 0,04 mm) e normais em 8 bits.
+O da UG2 sai comprimido (EXT_meshopt_compression, sem perda; lab/ferramentas/glb.mjs, P100); quem não lê o formato abre com ref/glb_aberto.py.
 Cada acabamento tem os seus vértices, com índice de 16 bits (P73); ref/confere_casca.py compara os triângulos com os da saída do Blender.
 """
 import json
@@ -13,6 +14,8 @@ import struct
 import sys
 from array import array
 from pathlib import Path
+
+from glb_aberto import comprimir
 
 PASTA = Path(__file__).resolve().parent.parent / 'lab/public/pecas/terceiros'
 FORA = {'Plane.042', 'Plane.043'}   # nome do modelo em relevo nos lados do tanque (logos ficam de fora: AGENTS.md)
@@ -137,6 +140,8 @@ def main():
     saida = PASTA / (sys.argv[2] if ug2 else 'ns200-fantasma.glb')
     saida.write_bytes(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(corpo)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(corpo), b'BIN\0') + corpo)
     print(f'{saida.name}: {saida.stat().st_size / 1e6:.1f} MB, {len(bp) // 8} vértices, {sum(b_['ni'] for b_ in blocos) // 3} triângulos, {len(nomes)} acabamentos, caixa {[round(x, 3) for x in lo + hi]}')
+    if ug2:
+        comprimir(saida)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,5 @@
 // O tensor e as peças do comando nas fichas do catálogo: as malhas existem, e o modelo simples (o da moto) fica no mesmo lugar e com o mesmo tamanho delas.
-// @ts-expect-error: os testes rodam em Node, sem @types/node instalado
-import { readFileSync } from 'node:fs';
+import { bytesDoGlb } from './apoio/ler-glb';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { catalogo, ficha } from '../src/catalogo';
@@ -9,7 +8,7 @@ import { INDICE_FITA } from '../src/pecas/tensor-vivo';
 import { LUGAR_MOTOR } from '../src/ui/cambio-no-lugar';
 import { malha } from '../src/ui/tres';
 
-const b = readFileSync(new URL('../public/pecas/detalhado/valv-comando.glb', import.meta.url)), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n).toString());
+const b = bytesDoGlb(new URL('../public/pecas/detalhado/valv-comando.glb', import.meta.url)), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n).toString());
 const caixaGlb = (nome: string) => { const no = j.nodes.find((x: { name: string }) => x.name === nome), a = j.accessors[j.meshes[no.mesh].primitives[0].attributes.POSITION]; return new THREE.Box3(new THREE.Vector3(...a.min as [number, number, number]), new THREE.Vector3(...a.max as [number, number, number])); };
 const caixaSimples = (id: string) => { const g = new THREE.Group(); for (const f of geometriaLote18().find((x) => x.id === id)!.formas) g.add(malha(f, new THREE.MeshBasicMaterial())); g.applyMatrix4(LUGAR_MOTOR.clone().invert()); g.updateMatrixWorld(true); return new THREE.Box3().setFromObject(g, true); };
 

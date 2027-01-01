@@ -1,7 +1,7 @@
 // A cena do trem de força: do pistão ao pneu, com a embreagem que abre, corta, solta e escorrega. Cada giro sai da conta (./conta.ts); aqui só se desenha.
 // Metros na cena: X para a direita da moto, Y para cima, Z para trás.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CAMINHO as DO_PAR, PARTES as CAMBIO, pose, type Par } from '../../pecas/cambio-viva';
 import { deslocar, FORMAS_POR_DISCO, lugaresDetalhe, M } from '../../pecas/embreagem';

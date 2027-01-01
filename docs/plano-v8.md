@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 305 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 306 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,16 +583,16 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105 | 01/01/2027 | |
-| 1 | P100 · espaço no arquivo da casca. Trava a 4, a 5, a 6 e a 9 | em andamento | as que mexem na casca ou em `moto.ts` |
-| 2 | P106 · peças que se atravessam, e P107 · balança, amortecedor e pinhão | em andamento | P101, P53 |
-| 3 | P101 · inclinar a admissão, e P103 · filtro em linha | espera a 2 | P106 |
-| 4 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador | espera a P100 | as que mexem na casca |
-| 5 | P94 · capa do tanque | espera a P100 | as que mexem na casca |
-| 6 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a P100 | as que mexem na casca |
-| 7 | P53 · embreagem | espera a 2 | P106 |
-| 8 | P79 · tensor | espera vaga | |
-| 9 | P76 · banco, aba, para-lama e máscara | espera a 6 | as que mexem na casca |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100 | 01/01/2027 | |
+| 1 | P106 · peças que se atravessam, e P107 · balança, amortecedor e pinhão | em andamento | P101, P53 |
+| 2 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador. Passou à frente da P101 porque não mexe nas peças da P106 | em andamento | as que mexem na casca |
+| 3 | P101 · inclinar a admissão, e P103 · filtro em linha | espera a 1 | P106 |
+| 4 | P94 · capa do tanque | espera a 2 | as que mexem na casca |
+| 5 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 4 | as que mexem na casca |
+| 6 | P53 · embreagem | espera a 1 | P106 |
+| 7 | P79 · tensor | espera vaga | |
+| 8 | P76 · banco, aba, para-lama e máscara | espera a 5 | as que mexem na casca |
+| 9 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali; é rápida e só melhora o peso das páginas | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
 
@@ -710,7 +710,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P97 · Caixa do filtro de ar (DT581064) em 3D detalhado na injeção, na moto inteira e nas fichas, com vista explodida (01/01/2027). Forma 3,6; a tampa com duto ficou em 3,0, com o duto encurtado (P99). Só verificação.
 - [x] P98 · Injeção: tanque detalhado da UG2 em todas as vistas, com bomba, sensor e gasolina no lugar (01/01/2027). Só verificação.
 - [x] P99 · Debaixo do tanque: unidade do ABS, radiador e duto de ar acertados juntos pela nota de treinamento; nada mais se atravessa (01/01/2027). Tampa com o duto em 3,3, abaixo da meta (P101). Só verificação.
-- [ ] P100 · Arquivo da moto inteira no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças.
+- [x] P100 · Arquivo da moto inteira comprimido sem perda, de 9,49 para 3,39 MB (01/01/2027). Só verificação.
 - [ ] P101 · Injeção: inclinar juntos corpo de borboleta, injetor, tubo e caixa de ar, e devolver ao duto a forma da peça solta.
 - [x] P102 · Sensor de temperatura na face de trás do cabeçote, nas três telas (01/01/2027). Só verificação.
 - [ ] P103 · Injeção: filtro de gasolina em linha no 3D; antes, decidir se a NS200 o tem (o manual BR só o lista para a 250 e a 400).
@@ -718,6 +718,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P105 · Passo da ventoinha com a temperatura de ligar marcada; três de três juízes (01/01/2027). Só verificação.
 - [ ] P106 · "Peças por dentro": peças que ainda se atravessam, entre o óleo e o câmbio e no cabeçote.
 - [ ] P107 · "Peças por dentro": balança, amortecedor e o pinhão corrigido.
+- [ ] P108 · Comprimir os arquivos de `detalhado/` (65 para 28 MB) e fixar o sorteio das peças que somem de perto.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [x] P82 · Pinhão da página do câmbio com o passo da corrente 520 (01/01/2027). Só verificação.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

@@ -1,7 +1,7 @@
 // Peças dos sistemas fora da página deles: a ficha do catálogo mostra as mesmas malhas dos GLB, viradas como na moto e com as cores da página.
 // Cada sistema diz onde o arquivo fica, a cor de cada malha, as que se repetem e as que nascem em código (molas, corrente).
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import type { V3 } from '../pecas/freio-d';
 import { v3 } from './tres';
 

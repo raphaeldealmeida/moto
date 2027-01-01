@@ -2,7 +2,7 @@
 // O que se move vem de ../../pecas/inj-viva.ts e de ./conta.ts; aqui só se desenha. Metros na cena: X para a direita da moto, Y para cima, Z para trás.
 // As peças dos GLB ficam num grupo no referencial deles (X para a frente, Y para cima, Z para a direita), com o eixo da borboleta no lugar dele na moto.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { CAMINHOS, caminhoCabo, CURSO, gota, INDICE_MOLA_INJ, JATO, noDuto, noInjetor, NOMES_INJ, PARTES_INJ, PONTA, posMolaInj, VALVULAS, type Movimento, type P3, type Regime } from '../../pecas/inj-viva';
 import { geometriaInjecao, refInjecao } from '../../pecas/injecao';
 import { dentroDaCaixa, DUTO_AR, FICHAS_CAIXA, PARTES_CAIXA } from '../../pecas/inj-caixa';

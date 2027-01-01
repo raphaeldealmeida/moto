@@ -12,13 +12,15 @@ import glob, json, struct, sys
 from pathlib import Path
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from glb_aberto import aberto, comprimido, comprimir  # noqa: E402
+
 QUINA, LIMITE = 32, 10
 TIPO = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 TAM = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
 
 def abre(arq):
-    d = Path(arq).read_bytes(); n = struct.unpack("<I", d[12:16])[0]; j = json.loads(d[20:20 + n]); return j, d[28 + n:]
+    d = Path(aberto(arq)).read_bytes(); n = struct.unpack("<I", d[12:16])[0]; j = json.loads(d[20:20 + n]); return j, d[28 + n:]
 
 
 def le(j, b, i):
@@ -64,7 +66,7 @@ def alisa(arq, limite=LIMITE):
     """Regrava o arquivo se ele passa do limite. Devolve (antes, depois) em %."""
     antes = mede(arq)[0]
     if antes <= limite: return antes, antes
-    j, b = abre(arq); partes, vistas, acess = [], [], []
+    estava = comprimido(arq); j, b = abre(arq); partes, vistas, acess = [], [], []
     def poe(x, tipo, alvo, limites=False):
         x = np.ascontiguousarray(x); d = x.tobytes(); vistas.append({"buffer": 0, "byteLength": len(d), "byteOffset": sum(map(len, partes)), "target": alvo}); partes.append(d + b"\0" * (-len(d) % 4))
         a = {"bufferView": len(vistas) - 1, "componentType": {np.dtype(np.uint16): 5123, np.dtype(np.uint32): 5125, np.dtype(np.float32): 5126}[x.dtype], "count": len(x), "type": tipo}
@@ -80,6 +82,7 @@ def alisa(arq, limite=LIMITE):
     bin_ = b"".join(partes); j.update(accessors=acess, bufferViews=vistas, buffers=[{"byteLength": len(bin_)}])
     t = json.dumps(j, separators=(",", ":"), ensure_ascii=False).encode(); t += b" " * (-len(t) % 4)
     Path(arq).write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(t) + len(bin_)) + struct.pack("<II", len(t), 0x4E4F534A) + t + struct.pack("<II", len(bin_), 0x004E4942) + bin_)
+    if estava: comprimir(arq)                                                 # P100: arquivo comprimido volta comprimido
     return antes, mede(arq)[0]
 
 

@@ -3,7 +3,7 @@
 // Peças em ref/blender/cambio_ug2.py; movimento, relações e cotas em pecas/cambio-viva.ts. Só verificação: nada foi medido na moto.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import { Caixa, CAMINHO, CANAL, COR, COTAS, curso, CURSO, DENTES, DURACAO, EIXO_E, EIXO_S, EIXO_T, ETAPAS, FINAL, INDICE_MOLA, kmh, linhaForca, naVista, PARTES, PEDAL, PINO_T, pose, posMola, PRENDE, PRIMARIA, relacao, ROLETE, SEQUENCIA, TAMBOR, total, VAO, ALVO, VARAO, type Desliza, type ArquivoCambio, type Estado, type Marcha, type P3, type Par } from '../pecas/cambio-viva';
 import { h, num } from './comum';
 import { cortar, materialDeCorte, passeio } from './mecanismo';

@@ -1,6 +1,5 @@
 // Lê os GLB do site sem navegador e tira de uma malha um modelo simples: cilindros, anéis e caixas do mesmo tamanho.
-// @ts-expect-error: os testes rodam em Node, sem @types/node instalado
-import { readFileSync } from 'node:fs';
+import { bytesDoGlb } from './ler-glb';
 import * as THREE from 'three';
 import type { Forma, V3 } from '../../src/pecas/freio-d';
 import { malha } from '../../src/ui/tres';
@@ -9,7 +8,7 @@ import { montarSoltas, sistemaDe } from '../../src/ui/pecas-soltas';
 const lidos = new Map<string, Map<string, THREE.BufferGeometry>>();
 export function lerGlb(arquivo: string): Map<string, THREE.BufferGeometry> {
   const antes = lidos.get(arquivo); if (antes) return antes;
-  const b = readFileSync(new URL(`../../public/${arquivo}`, import.meta.url)), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n).toString()), bin = 28 + n, r = new Map<string, THREE.BufferGeometry>();
+  const b = bytesDoGlb(new URL(`../../public/${arquivo}`, import.meta.url)), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n).toString()), bin = 28 + n, r = new Map<string, THREE.BufferGeometry>();
   const ler = (i: number) => { const a = j.accessors[i], v = j.bufferViews[a.bufferView], T = { 5126: Float32Array, 5125: Uint32Array, 5123: Uint16Array }[a.componentType as 5126]!, de = b.byteOffset + bin + (v.byteOffset ?? 0) + (a.byteOffset ?? 0), k = a.count * (a.type === 'VEC3' ? 3 : 1); if (v.byteStride && v.byteStride !== 12) throw new Error('intercalado'); return new T(b.buffer.slice(de, de + k * T.BYTES_PER_ELEMENT)); };
   for (const no of j.nodes) { if (no.mesh === undefined) continue; const p = j.meshes[no.mesh].primitives[0], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(ler(p.attributes.POSITION), 3)); g.setIndex(new THREE.BufferAttribute(ler(p.indices), 1)); r.set(no.name, g); }
   lidos.set(arquivo, r); return r;

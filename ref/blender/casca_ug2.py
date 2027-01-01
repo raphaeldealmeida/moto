@@ -1,6 +1,7 @@
 """P68 · A casca da moto como a Dominar NS200 UG2 do dono (nível A: forma aproximada, sem cota medida).
 
 Uso: blender -b --python ref/blender/casca_ug2.py -- <saida.glb> [--base]
+Depois: python3 ref/casca_fantasma.py <saida.glb> ns200-ug2.glb, que arruma, comprime (P100) e grava o arquivo do site.
 Entrada: a casca da artista (lab/public/pecas/terceiros/ns200-casca.glb, CC BY-NC 4.0), as peças detalhadas do projeto e dados/casca-ug2-encaixes.json.
 O que faz: separa a casca em pedaços soltos, guarda os que são iguais na UG2, põe rodas e entre-eixos na medida da ficha,
 encaixa freios, amortecedor e balança do projeto e modela em cima das fotos o que mudou. Referencial: x frente, y esquerda, z cima; metros.
@@ -19,6 +20,8 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.geometry import tessellate_polygon
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); from glb_aberto import aberto  # noqa: E402
+
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 ENC = json.load(open(RAIZ / "dados/casca-ug2-encaixes.json"))
@@ -35,7 +38,7 @@ def por(acab, V, F):
 # ---------- 1. A casca antiga em pedaços ----------
 def ler(caminho):
     bpy.ops.object.select_all(action="DESELECT")
-    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(caminho))
+    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=aberto(caminho))
     return sorted([o for o in bpy.data.objects if o not in antes and o.type == "MESH"], key=lambda o: o.name)
 
 

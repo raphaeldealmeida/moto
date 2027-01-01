@@ -1,7 +1,7 @@
 // A cena do arrefecimento: as peças dos GLB de sempre no lugar delas na moto, o líquido, o ar e a cera. O que se move vem de ../../pecas/arref-viva.ts e de ./conta.ts; aqui só se desenha.
 // Metros na cena: X para a direita da moto, Y para cima, Z para trás. Cada arquivo de peças tem o referencial dele (QUADROS).
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { AGUAS, CENTRO_PAS, curso, deslocar, ESPIRAIS, INDICE_MOLA, MOLA_VERT, NA_CAMARA, naMoto, PARTES, parteRadiador, posMola, QUADROS, TRECHOS, type Arquivo, type P3 } from '../../pecas/arref-viva';
 import { fioDoSensor, geometriaArref, refArref } from '../../pecas/arrefecimento';
 import { geometriaFreioD, referencias } from '../../pecas/freio-d';

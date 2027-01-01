@@ -1,7 +1,7 @@
 // A cena do câmbio: as peças dos GLB de sempre, no lugar delas na moto, movidas pela conta de ../../pecas/cambio-viva.ts. Aqui só se desenha.
 // Metros na cena: X para a direita da moto, Y para cima, Z para trás. As peças ficam no referencial do câmbio (X para a esquerda, Z para a frente).
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { CAMINHO, CANAL, EIXO_E, EIXO_S, INDICE_MOLA, PAR_X, naVista, PARTES, pose, posMola, TAMBOR, VARAO, type ArquivoCambio, type Desliza, type Estado, type P3, type Par } from '../../pecas/cambio-viva';
 import { DESVIO_CAMBIO, LUGAR_CAMBIO } from '../cambio-no-lugar';
 import { esmaecer, suave } from '../deslize';
