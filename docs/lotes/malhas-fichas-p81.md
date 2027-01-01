@@ -609,6 +609,20 @@ Sem ficha: cabecote, valvula_admissao, valvula_escape, cilindro, pistao, tubo_es
 
 Sem ficha: gasolina, gas_mangueira.
 
+## moldura-rabeta.glb
+
+| Malha | Fichas |
+|---|---|
+| moldura | p44.10 |
+| bucha_e | p44.10 |
+| bucha_d | p44.10 |
+| porca_e | p44.10 |
+| porca_d | p44.10 |
+| pino_e | p44.10 |
+| pino_d | p44.10 |
+
+Sem ficha: nenhuma.
+
 ## oleo-bomba.glb
 
 | Malha | Fichas |

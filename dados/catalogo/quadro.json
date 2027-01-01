@@ -5238,10 +5238,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/moldura-rabeta.glb",
+     "partes": [
+      "moldura",
+      "bucha_e",
+      "bucha_d",
+      "porca_e",
+      "porca_d",
+      "pino_e",
+      "pino_d"
+     ],
+     "origem": "ref/blender/moldura_rabeta_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "Peça usada, 2025-2026; o anúncio não mostra o código, mas a forma é a do item 23 da prancha 42 da UG2. Fica escondida sob o banco do garupa, por dentro da rabeta, e por isso não está na moto inteira; o lugar mostrado é aproximado, pelo encaixe na rabeta. Juízes às cegas, segunda rodada: 3,0, 3,0 e 3,0 de 5, abaixo da meta de 3,5. Contorno, discos e furos batem com as fotos; na peça, os dentes dos engates são largos e chatos, o canal da ponta em V tem fundo e parede marcados, a orelha da frente é uma placa só e não há fresta entre o braço e o disco. Forma pelas cinco fotos do anúncio, que deram juntas as câmeras. A escala vem da bucha do parafuso M6 (furo de 6,2 mm, o da arruela da prancha) e do encaixe na rabeta da moto inteira, e pode errar uns 8 %. Espessura (2,3 mm), fundo dos engates e das nervuras, pino de plástico, porca de chapa e a igualdade dos dois lados são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5333,9 +5351,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: sem cota publicada para o nível A"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "42",
