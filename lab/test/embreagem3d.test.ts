@@ -97,6 +97,22 @@ describe('embreagem em 3D (P36)', () => {
     expect(foraDoSimples(pontosDoGlb('plato'), 'u17.5')).toBe(0);
     expect(foraDoSimples(pontosDoGlb('plato'), 'u17.9')).toBeGreaterThan(100);
   });
+  it('a face do motor do platô tem o centro saliente, a aba mais baixa e três pares de cavidades, como na foto da prancha 17; janela atravessa, bolso não (P110)', () => {
+    const t = pecasDoGlb('../public/pecas/detalhado/embreagem-plato.glb').get('plato')!;
+    // Primeira superfície que se encontra vindo do motor (s, em mm) no raio q e no ângulo a; Infinity = passa direto.
+    const fundo = (q: number, a: number) => {
+      const x = q * Math.cos(a), y = q * Math.sin(a); let s = Infinity;
+      for (let i = 0; i < t.length; i += 9) {
+        const [ax, ay, az, bx, by, bz, cx, cy, cz] = t.subarray(i, i + 9), d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy); if (Math.abs(d) < 1e-9) continue;
+        const u = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / d, v = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / d;
+        if (u >= 0 && v >= 0 && u + v <= 1) s = Math.min(s, u * az + v * bz + (1 - u - v) * cz);
+      }
+      return s;
+    };
+    const volta = (q: number) => Array.from({ length: 360 }, (_, g) => fundo(q, ((g + 0.37) * Math.PI) / 180)), trechos = (v: boolean[]) => v.filter((x, i) => x && !v[(i + 359) % 360]).length;
+    const meio = volta(33.5); expect(trechos(meio.map((s) => s > 18))).toBe(6); expect(trechos(meio.map((s) => s === Infinity))).toBe(3); expect(trechos(meio.map((s) => s > 22 && s < 23))).toBe(3);
+    const aba = volta(51); expect(Math.min(...aba) - Math.min(...meio)).toBeCloseTo(1000 * (M.sPlato[0] - M.sCentro), 1); expect(Math.max(...aba) - Math.min(...aba)).toBeLessThan(0.05);
+  });
   it('discos, anéis, placa e parafusos do Blender também cabem no modelo simples; a faixa larga no lugar da estreita, não (P53)', () => {
     for (const [nome, id] of [['alma', 'embreagem.discos'], ['faixa', 'embreagem.discos'], ['alma_estreita', 'embreagem.discos'], ['faixa_estreita', 'embreagem.discos'], ['aco', 'u17.7'], ['assento', 'u17.16'], ['anel', 'u17.16'], ['placa', 'u17.8'], ['parafuso', 'u17.11']]) expect(foraDoSimples(pontosDaPeca(nome), id), nome).toBe(0);
     const [[, , s0], [, , s5]] = [lugaresDetalhe().faixa[0], lugaresDetalhe().faixa_estreita[0]];

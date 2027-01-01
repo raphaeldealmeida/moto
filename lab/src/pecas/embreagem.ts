@@ -28,8 +28,9 @@ export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'an
   { o: 'Grossura da mola', valor: '18,6 mm', origem: 'foto', fonte: 'prancha 17 da UG2, item 10, com a escala do cubo (±2 mm); arame e voltas são supostos' },
   { o: 'Parafusos da placa', valor: 'M6 × 22 mm', origem: 'manual', fonte: 'prancha 17 da UG2, item 11' },
   { o: 'Janelas do cubo e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
-  { o: 'Janelas e braços do cubo, torres e furo do platô', valor: '3 janelas de 50°, de 0,36 a 0,68 do raio', origem: 'foto', fonte: 'prancha 17 da UG2, itens 5 e 9, lidos por dois agentes sem contexto (±8°, ±5 % do raio)' },
-  { o: 'Molas apoiadas nos braços, parafusos nas torres, altura e rampa das torres', valor: '—', origem: 'suposta', fonte: 'dedução: as torres só cabem nas janelas; nenhuma foto mostra a montagem' },
+  { o: 'Janelas e braços do cubo', valor: '3 janelas de 50°, de 0,36 a 0,68 do raio', origem: 'foto', fonte: 'prancha 17 da UG2, item 9, lido por dois agentes sem contexto (±8°, ±5 % do raio)' },
+  { o: 'Face do platô do lado do motor', valor: 'furo de 0,36 e centro saliente até 0,83 do raio; 3 pares de cavidades', origem: 'foto', fonte: 'prancha 17 da UG2, item 5: a sombra mostra a peça de pé sobre as torres, com a face do motor para cima (±5 % do raio, ±8°). O relevo de 3,5 mm e a profundidade dos bolsos são supostos' },
+  { o: 'Molas apoiadas nos braços, parafusos nas torres, altura, largura e rampa das torres', valor: '—', origem: 'suposta', fonte: 'dedução: as torres só cabem nas janelas. Na foto do platô só aparece a ponta de uma, atrás da aba, e a sombra pede de 25 a 45 mm de altura' },
   { o: 'Mola: comprimento livre', valor: '44,6 mm', origem: 'manual', fonte: 'Training Notes, item 17; pode ser a mola da versão de 4 molas' },
   { o: 'Mola: quanto fica comprimida', valor: '8 mm', origem: 'suposta', fonte: 'fato da E013, sem fonte' },
   { o: 'Quanto o platô se afasta', valor: '1,5 mm (1 a 2)', origem: 'suposta', fonte: 'ordem de grandeza; o desenho amplia' },
@@ -57,13 +58,13 @@ export function passoCubo(w: number, wCesta: number, e: { capacidade: number; pe
 }
 
 // ---------- Medidas do desenho (m) ----------
-const R_COL = 0.028, N_COL = 3, S_TORRE = 0.055, S_FURO = 0.0435;
+const R_COL = 0.028, N_COL = 3, S_FURO = 0.0435;
 export const M = {
   // Publicados (anúncio Newfren, P37 e P53): fricção 110 × 91 mm, o último 109,5 × 100, e aço de 110. `prato` é a borda do platô e do cubo, pela foto.
   ferodo: [0.0455, 0.0550], alma: [0.0455, 0.0550], aba: 0.0604, estreito: [0.0500, 0.05475], anel: [0.0453, 0.0495], prato: 0.0553,
-  aco: [0.0437, 0.0550], acoDente: 0.0409, cuboDente: 0.0434, cuboVale: 0.0407, cuboFuro: 0.0389,
+  aco: [0.0437, 0.0550], acoDente: 0.0409, cuboDente: 0.0434, cuboVale: 0.0407, cuboFuro: 0.0389, centro: 0.0460, platoFuro: 0.0201,
   cestaInt: 0.0572, cestaExt: 0.0606,
-  sFundo: [0.006, 0.008], sPlato: [0.0185, 0.0235], sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.029, 0.032], espAba: 0.004, sDedo: 0.051,
+  sFundo: [0.006, 0.008], sCentro: 0.0172, sPlato: [0.0207, 0.0235], sBolso: 0.0227, sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.029, 0.032], espAba: 0.004, sDedo: 0.051,
 } as const;
 export const N_DENTES_CUBO = 30, N_PASTILHAS = 48, N_ABAS = 8;
 
@@ -191,14 +192,16 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
   mais('embreagem.discos', '#a35d28', e.sPack0 + e.pilha / 2, M.aba + 0.006, discos, coresD);
 
   // Lado do câmbio (tons frios).
+  const janelasP = cols.map((_, k) => setorRedondo(0.0240, 0.0430, angMola(k) + 17 * GR, 11.5 * GR, 0.002)), bolsosP = cols.map((_, k) => setorRedondo(0.0244, 0.0426, angMola(k) - 17.75 * GR, 15.25 * GR, 0.0027));
   mais('u17.5', '#2f6db0', M.sPlato[0], -M.prato - 0.004, [
-    // Fundido: chapa com 3 janelas e, do lado do motor, borda e centro salientes (foto da prancha 17, item 5).
-    placa(M.sPlato[0] + 0.0022, M.sPlato[1], circ(M.prato, 144), [circ(0.0205, 72), ...cols.map((_, k) => setorRedondo(0.026, 0.041, angMola(k), 26 * GR, 0.003))]),
-    placa(M.sPlato[0], M.sPlato[0] + 0.0022, circ(M.prato, 144), [circ(0.0205, 72), ...Array.from({ length: 6 }, (_, k) => setorRedondo(0.0245, 0.0455, angCol(0) + (k * 60 + 30) * GR, 26.5 * GR, 0.0025))]),
-    // 3 setores altos e largos (foto) e, sobre cada um, a torre que passa pela janela do cubo, com o furo do parafuso.
-    ...cols.map((_, k) => placa(M.sPlato[1], M.sTela[0] - 0.0002, setorRedondo(0.0207, 0.0386, angCol(k), 31 * GR, 0.002))),
-    ...cols.flatMap(([cx, cz], k) => { const c = setor(0.023, 0.0365, angCol(k) - 20 * GR, angCol(k) + 20 * GR); return [placa(M.sTela[0] - 0.0002, S_FURO, c), placa(S_FURO, S_TORRE, c, [circ(0.003, 36, cx, cz)])]; }),
-    ...cols.map(([cx, cz]) => disco(S_TORRE, e.sPlaca, 0.0062, 0.003, cx, cz)),
+    // Foto da prancha 17, item 5, que mostra a face do motor (P110): centro saliente, aba mais baixa em volta e, entre as torres, três pares de cavidades
+    // (uma janela que atravessa e um bolso fundo).
+    placa(M.sCentro, M.sPlato[0], circ(M.centro, 144), [circ(M.platoFuro, 72), ...janelasP, ...bolsosP]),
+    placa(M.sPlato[0], M.sBolso, circ(M.prato, 144), [circ(M.platoFuro, 72), ...janelasP, ...bolsosP]),
+    placa(M.sBolso, M.sPlato[1], circ(M.prato, 144), [circ(M.platoFuro, 72), ...janelasP]),
+    // 3 setores altos e largos e, sobre cada um, a torre que passa pela janela do cubo e chega à placa levantadora, com o furo do parafuso.
+    ...cols.map((_, k) => placa(M.sPlato[1], M.sTela[0] - 0.0002, setor(M.platoFuro, 0.0386, angCol(k) - 31 * GR, angCol(k) + 31 * GR))),
+    ...cols.flatMap(([cx, cz], k) => { const c = setorRedondo(0.0215, 0.0368, angCol(k), 22 * GR, 0.003); return [placa(M.sTela[0] - 0.0002, S_FURO, c), placa(S_FURO, e.sPlaca, c, [circ(0.003, 36, cx, cz)])]; }),
   ]);
   const passoD = (2 * Math.PI) / N_DENTES_CUBO;
   mais('u17.7', '#9cc8f2', e.sPack0 + e.pilha / 2, -M.aco[1] - 0.012, Array.from({ length: e.nF - 1 }, (_, i) => {
