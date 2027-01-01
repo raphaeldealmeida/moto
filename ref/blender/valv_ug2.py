@@ -253,7 +253,7 @@ def rolamento(ri, re, z0, z1, rb, n):
 # Tensor (P77). Fotos do JC101034 (JC101034-tensor-ml-*.webp), com a escala do furo de 6,6 mm do parafuso M6: 0,0957 mm por ponto na foto de trás.
 FT, TY = 20.1, -106                                                  # meia distância entre os parafusos e altura no cilindro
 XT = -92.7                                                           # face do flange: a peça nova vem recolhida pela chave, com a ponta a 47 mm dela (foto), e ainda anda o curso até a guia
-BOCA, DOMO = 9.55, 8.8                                              # raios de dentro das garras e de fora do domo da placa, pela foto 3 com a câmera dela (P109): o sulco fica entre os dois
+BOCA, DOMO = 9.6, 8.8                                              # raios de dentro das garras e de fora do domo da placa, pela foto 3 com a câmera dela (P109): o sulco fica entre os dois
 PASSO_T, FIO_T, FOLGA_T, CURSO_T = 2.5, (2.7, 3.5), 0.14, 6           # rosca de mão direita: passo, raios do fundo e da crista, folga; curso desenhado (supostos)
 
 
@@ -271,28 +271,48 @@ def chato(r, f, n=64):
     c = math.sqrt(0.5); return [(c * (max(-f, min(f, x)) + y), c * (y - max(-f, min(f, x)))) for x, y in circ(r, (0, 0), n)]
 
 
+# P113: a estrela, a chave, o rasgo do parafuso e a ponta de dentro da fita (FITA.giro, em lab/src/pecas/tensor-vivo.ts) giram juntos, como na foto 2
+GIRO_E, CANTO_G = -math.pi / 6, 0.7
+_c, _r = (3.765, 1.35), 0.7                                            # arco tangente ao rasgo (0,65) e ao círculo do meio (3,3)
+ABRE = [(2.9, 0.5), (3.765, 0.5)] + [(_c[0] + _r * math.cos(q), _c[1] + _r * math.sin(q)) for q in [-math.pi / 2 - (math.pi / 2 - math.atan2(1.35, 3.765)) * i / 8 for i in range(9)]] + [(2.9, 1.04)]
+
+
+def _janela(g=CANTO_G, meia=4.1, fora=12.08):
+    """Contorno (x, y) da janela entre duas garras, de 8,2 mm, que arredonda os quatro cantos delas com raio `g`, por dentro (BOCA) e por fora (`fora`)."""
+    yc = meia + g; a, b = math.sqrt((BOCA + g) ** 2 - yc ** 2), math.sqrt((fora - g) ** 2 - yc ** 2); qa, qb = math.atan2(yc, a) - math.pi, math.atan2(yc, b)
+    arco = lambda x, q0, q1: [(x + g * math.cos(q0 + (q1 - q0) * i / 7), yc + g * math.sin(q0 + (q1 - q0) * i / 7)) for i in range(8)]
+    c = [(6, 3)] + arco(a, qa, -math.pi / 2) + arco(b, -math.pi / 2, qb) + [(13 * math.cos(qb), 13 * math.sin(qb)), (17, 6)]
+    return [(x, -y) for x, y in c] + c[::-1]
+
+
+JANELA = _janela()
+
+
 def tensor(fim):
     """O tensor por dentro, no referencial dele: Z para a corrente, a partir da face do flange; Y é a linha dos parafusos. Haste recolhida."""
     los = lambda r, q, f=0.0: casco([(0, 0, r - f), (0, FT, q - f), (0, -FT, q - f)], 64)
     out = {}
     # Corpo: flange, luva fendida, assento do anel O, rosca do tampão e os seis rasgos que seguram a chave.
-    # Boca (fotos 1, 3, 4 e 5): garras de 2,5 mm (a foto dá 2,4), janelas de 8,2 mm. O miolo de trás das garras não aparece: suposto igual.
+    # Boca (fotos 1, 3, 4 e 5): garras de 2,4 mm (P113), janelas de 8,2 mm. O miolo de trás das garras não aparece: suposto igual.
     # Flange (P109, fotos 1, 2 e 6): a borda de trás é um arco de 1,2 mm de raio, e o pé do anel plano sobe em curva côncava.
     RB = 1.2; arco = [math.pi / 2 * i / 6 for i in range(7)]; b = solido([(anel_l(RB + 0.4), -9.5)] + [(anel_l(RB * (1 - math.sin(q))), -9.5 + RB * (1 - math.cos(q))) for q in arco] + [(anel_l(0), 0)])
     mais(b, torno([(0, -1), (12.7, -1), (12.0, 18.6), (0, 18.6)], 144))
     menos(b, cil(BOCA, -3.6, 30, n=64))
     menos(b, caixa(8, 16, -1.7, 1.7, 0.15, 16))                       # a fenda comprida, por onde sai a ponta da mola
-    menos(b, caixa(11.7, 16, 1, 7, 0.15, 5.4))                        # o rebaixo ao lado da fenda, onde a ponta da fita se apoia
+    # O rebaixo ao lado da fenda, onde a ponta da fita se apoia (P113, fotos 1 e 5): canto em curva junto da fenda e borda que desce até o flange. Fundura suposta.
+    w = prisma([(1, 0.15), (8.4, 0.15), (7.7, 1.2), (4.6, 4.9)] + [(3.1 + 1.6 * math.cos(q), 4.0 + 1.6 * math.sin(q)) for q in [math.radians(40 + 50 * i / 6) for i in range(7)]] + [(1, 5.6)], 7, 16, "x"); menos(w, cil(11.85, -1, 8, n=144)); menos(b, w)
     for k in range(4):
-        w = caixa(8, 16, -4.1, 4.1, 14.5, 20); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); menos(b, w)
-    aplicar(b, "WELD", merge_threshold=0.005); aplicar(b, "BEVEL", width=0.22, segments=1, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True); assert abertas(b) == 0   # quinas da boca, antes de usinar o fundo; numa faixa só, porque duas mancham o sombreado das faces grandes
-    menos(b, torno([(11.15, 16.39), (14, 16.39), (14, 17.51), (11.15, 17.51)], 64))   # canaleta aberta para fora: o anel fica rente, sem quina quebrada, que parecia degrau (P109)
+        w = mais(prisma(JANELA, 16.95, 20), caixa(8, 16, -4.1, 4.1, 14.5, 17.2)); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); menos(b, w)          # os cantos das garras saem em curva (P113)
+    aplicar(b, "WELD", merge_threshold=0.005)
+    aplicar(b, "BEVEL", width=0.22, segments=1, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True); assert abertas(b) == 0   # quinas da boca, antes de usinar o fundo; numa faixa só, porque duas mancham o sombreado das faces grandes
+    menos(b, torno([(11.2, 16.45), (14, 16.45), (14, 17.45), (11.2, 17.45)], 144))   # canaleta aberta para fora: o anel fica rente e quase sem folga, para não parecer degrau (P109 e P113)
     # Fundo (foto 2): anel plano de 6,6 a 9,85 mm de raio; furo de 9,2 mm, onde acabam os setores claros (3,3 a 4,6); rasgos de 1,3. O rebaixo, onde assenta o anel O, e o funil têm a fundura suposta.
     pe = [(9.85 + 2.2 * (1 - math.cos(q)), -10.3 + 0.78 * math.sin(q)) for q in arco]
     mais(b, torno([(0, -10.5), (9.85, -10.5)] + pe + [(13.6, -9.503), (13.6, -8), (0, -8)], 64))
     menos(b, torno([(0, -20), (6.6, -20), (6.6, -9.5), (4.6, -7.6), (4.6, -6.5), (0, -6.5)], 64), cil(2.45, -8, 0), cil(3.3, -8, -4.9), *[cil(3.3, -20, 5, (0, k * FT), n=32) for k in (1, -1)])
     for k in range(3):
-        w = caixa(-5.3, 5.3, -0.65, 0.65, -7, -4.6); em(Matrix.Rotation(math.pi * k / 3, 4, "Z"), w); menos(b, w)
+        for w in [caixa(-5.3, 5.3, -0.65, 0.65, -7, -4.6)] + [prisma([(sx * x, sy * y) for x, y in ABRE][::sx * sy], -7, -4.6) for sx in (1, -1) for sy in (1, -1)]:      # os rasgos se abrem em curva para o centro (foto 2, P113)
+            em(Matrix.Rotation(math.pi * k / 3 + GIRO_E, 4, "Z"), w); menos(b, w)
     out["tensor"] = (b, 0.0)
     # Placa com quatro abas: o furo de lados retos não deixa a haste girar. O anel de arame a prende.
     # P109 (foto 3): entre o domo e as garras o sulco é aberto até dentro do corpo; em frente às abas ele tem fundo, a ponte, com fundura suposta. Os dois riscos da aba aparecem na foto.
@@ -300,16 +320,16 @@ def tensor(fim):
     for k in range(4):
         w = menos(comum(prisma(ret(7.4, 1.55, 0.35, (0, 15.625)), 8, 14, "x"), cil(11.95, 10, 20, n=96)), cil(9.65, 15.1, 20, n=96)); mais(w, caixa(8, 10.4, -3.65, 3.65, 14.65, 15.1)); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); mais(p, w)
     menos(p, *[torno([(r0, 16.4 - f), (r1, 16.4 - f), (r1, 18), (r0, 18)], 64) for r0, r1, f in ((10.95, 11.22, 0.6), (10.3, 10.48, 0.4))], prisma(chato(5.5, 4.5), 10, 20)); aplicar(p, "WELD", merge_threshold=0.06); assert abertas(p) == 0; out["placa_tensor"] = (p, 0.0)   # sem lascas na beira do furo, que manchavam o domo
-    a = torno([(11.25, 16.5), (12.0, 16.5), (12.0, 17.4), (11.25, 17.4)], 96); menos(a, prisma([(0, 0)] + [(20 * math.cos(math.radians(q)), 20 * math.sin(math.radians(q))) for q in (41, 56)], 10, 20)); out["anel_tensor"] = (a, 0.0)   # aberto do lado do gancho da mola (fotos 1, 4 e 5)
+    a = torno([(11.25, 16.52), (12.0, 16.52), (12.0, 17.38), (11.25, 17.38)], 96); menos(a, prisma([(0, 0)] + [(20 * math.cos(math.radians(q)), 20 * math.sin(math.radians(q))) for q in (46, 51)], 10, 20)); out["anel_tensor"] = (a, 0.0)   # aberto do lado do gancho da mola (fotos 1, 4 e 5)
     # Parafuso: ponta com rasgo (chave e fita da mola), encosto liso, onde a fita se enrola, e a rosca.
-    f = rosca(5, 25); mais(f, cil(3.4, -3.5, 5.3), cil(2.3, -5.2, -3)); menos(f, caixa(-5, 5, -0.55, 0.55, -8, 6.2)); out["parafuso_tensor"] = (f, 0.0)
+    f = rosca(5, 25); mais(f, cil(3.4, -3.5, 5.3), cil(2.3, -5.2, -3)); menos(f, em(Matrix.Rotation(GIRO_E, 4, "Z"), caixa(-5, 5, -0.55, 0.55, -8, 6.2))); out["parafuso_tensor"] = (f, 0.0)
     # Haste: rosca por dentro, dois lados retos por fora; a ponta redonda é outra peça, com o furinho do lado.
     z = fim - CURSO_T; h = prisma(chato(5.1, 4.35), 6.6, z - 4.05); menos(h, rosca(6.6 - PASSO_T, 6.6 - PASSO_T + 9 * PASSO_T - 1.4, FOLGA_T)); out["haste_tensor"] = (h, 0.0)
     # Ponta com 14,4 mm de diâmetro: as fotos 1 e 3, com a câmera de cada uma, dão 14,5.
     c = torno([(0, z - 4), (5.45, z - 4), (5.45, z - 9.2), (5.9, z - 9.6), (6.9, z - 9.6), (7.2, z - 9.2)] + [(7.2 * math.cos(q) ** 0.85, z - 5.6 + 5.6 * math.sin(q)) for q in [math.pi / 2 * i / 10 for i in range(10)]] + [(0, z)], 56)
     menos(c, cil(0.55, 5, 9, (0, z - 7.4), "x", 16)); out["ponta_tensor"] = (c, 0.0)
     # Chave do manual (p. 5-13): lâmina de 3,5 x 11 e cabeça de 8,5 x 7; a espessura é suposta.
-    k = caixa(-1.75, 1.75, -0.45, 0.45, -5.5, 6); mais(k, caixa(-4.25, 4.25, -0.45, 0.45, -12, -5)); out["chave_tensor"] = (k, 0.12)
+    k = caixa(-1.75, 1.75, -0.45, 0.45, -5.5, 6); mais(k, caixa(-4.25, 4.25, -0.45, 0.45, -12, -5)); em(Matrix.Rotation(GIRO_E, 4, "Z"), k); out["chave_tensor"] = (k, 0.12)
     # Tampão com anel O, junta e os dois parafusos. O tampão não foi medido: a ponta tem 8,9 mm porque o furo da foto 2 tem 9,2 (P109).
     t = mais(cil(4.85, -11.4, -9.5), cil(4.45, -10, -6.9), cil(7.6, -12.5, -11.1), hexa(10, -17.5, -12)); out["tampa_tensor"] = (t, 0.3)
     r = [(5.72 + 0.72 * math.cos(math.pi * i / 6), -10.36 + 0.72 * math.sin(math.pi * i / 6)) for i in range(12)]; out["anelo_tensor"] = (torno(r, 48), 0.0)
