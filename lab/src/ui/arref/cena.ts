@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { AGUAS, CENTRO_PAS, curso, deslocar, ESPIRAIS, INDICE_MOLA, MOLA_VERT, NA_CAMARA, naMoto, PARTES, parteRadiador, posMola, QUADROS, TRECHOS, type Arquivo, type P3 } from '../../pecas/arref-viva';
-import { geometriaArref } from '../../pecas/arrefecimento';
+import { fioDoSensor, geometriaArref, refArref } from '../../pecas/arrefecimento';
 import { geometriaFreioD, referencias } from '../../pecas/freio-d';
 import { poseValv } from '../../pecas/valv-viva';
 import { LUGAR_MOTOR } from '../cambio-no-lugar';
@@ -81,6 +81,7 @@ export function cenaArref(est: Estudio) {
   const geoMola = new THREE.BufferGeometry(), buf = new Float32Array(MOLA_VERT * 3), atMola = new THREE.BufferAttribute(new Float32Array(MOLA_VERT * 3), 3); let tMola = NaN; geoMola.setAttribute('position', atMola); geoMola.setIndex(INDICE_MOLA);
   const porMola = (T: number) => { if (Math.abs(T - tMola) < 0.02) return; tMola = T; posMola(T, buf).forEach((x, i) => { (atMola.array as Float32Array)[i] = x / 1000; }); atMola.needsUpdate = true; geoMola.computeVertexNormals(); }; porMola(30); peca('mola', geoMola);
   geometriaArref().find((g) => g.id === 'arref.sensor_temperatura')!.formas.forEach((f, i) => guardar('sensor', malha(f, new THREE.MeshBasicMaterial()), deVidro(i ? '#3b4049' : '#c9a56a', i ? 'plastico' : 'latao', 1), 'solta', cena, i ? 'sensor_2' : 'sensor'));
+  const fioSensor = malha({ tipo: 'tubo', raio: 0.0025, pontos: fioDoSensor(refArref()) }, new THREE.MeshBasicMaterial()); guardar('sensor', fioSensor, deVidro('#9aa1ab', 'plastico', 1), 'solta', cena, 'sensor_fio');
   const RODA = referencias().eixoRoda, roda = new THREE.Group(), rodaMats: THREE.MeshStandardMaterial[] = []; cena.add(roda); geometriaFreioD().find((g) => g.id === 'roda.d')!.formas.forEach((f, i) => { const { mat } = material(i ? '#8b929c' : '#565d68', i ? 'fundido' : 'plastico'); mat.side = THREE.FrontSide; rodaMats.push(mat); const m = malha(f, mat); m.userData.peca = 'roda.d'; roda.add(m); }); { const f = geometriaFreioD().find((g) => g.id === 'roda.d')!.formas[0]; if (f.tipo === 'toro') { const risca = malha(f, new THREE.MeshBasicMaterial({ color: COR.tinta })); risca.geometry = new THREE.TorusGeometry(f.raio, f.secao * 1.02, 18, 4, 0.09).rotateZ(1.75); roda.add(risca); } } let opRoda = 0;
   const sinal = semaforo(cena), LUGAR_SINAL = noMundo([RODA[0] * 1000 + 585, 175, 0]), FAIXA = noMundo([RODA[0] * 1000 + 400, 0, 1]), chao = estrada(cena), RAIO_RODA = RODA[2]; let marcaPa: THREE.Mesh | null = null;
 
@@ -113,7 +114,7 @@ export function cenaArref(est: Estudio) {
   let q!: QuadroA, ex = 0, kTermo = 0, kBomba = 0, visAgua = 0, visMotor = 0, giroPas = 0, vPas = 0, faseAr = 0, sopro = 0; const planoT = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), planoB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
   const mexido = () => Object.keys(q.mover).length > 0;
   function opacidade(v: Viva): number {
-    const { nome, arquivo } = v, reserva = DA_RESERVA.test(nome) || nome === 'mangueira_ladrao'; if (ex > 0.004 || q.abre > 0) return arquivo === 'motor' ? 0 : 1;
+    const { nome, arquivo } = v, reserva = DA_RESERVA.test(nome) || nome === 'mangueira_ladrao'; if (ex > 0.004 || q.abre > 0) return arquivo === 'motor' || v.m === fioSensor ? 0 : 1;
     if (arquivo === 'motor') return ['tudo', 'radiador'].includes(q.olhar) && !q.perto && !q.estrada ? CASCA[nome] : 0; if (arquivo === 'solta') return ['tudo', 'circuito'].includes(q.olhar) ? 1 : 0; const vidro = q.liquido && !mexido() && VIDRO.has(nome), T = arquivo === 'termostato';
     switch (q.olhar) {
       case 'termostato': return !T || FORA_CORTE.test(nome) ? 0 : 1;

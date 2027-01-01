@@ -2238,7 +2238,7 @@
       "de": "motor.cilindro",
       "para": "arref.sensor_temperatura",
       "tipo": "sinal",
-      "descricao": "O sensor está rosqueado no cabeçote, banhado pelo líquido."
+      "descricao": "O sensor está rosqueado na face de trás do cabeçote, ao lado da admissão, banhado pelo líquido."
     },
     {
       "id": "ca.tampa_radiador",
