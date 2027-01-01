@@ -460,6 +460,22 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Se a t
 
 **Resultado (01/01/2027):** passam 1, 2, 3, 5 e 6; **o item 4 falhou**. Duto de 322 mm fora da tampa (93 % da foto). Notas da tampa com o duto: 1ª rodada 3,4, 3,5 e 3,3 (média 3,4); depois da correção permitida, com juízes novos, 3,4, 3,2 e 3,4 (média 3,3). A versão da P97, nas mesmas rodadas, teve 2,8, 2,9 e 2,8, e 2,8, 2,7 e 2,8; os seis preferiram a nova. O X da tampa e as nervuras, refeitos na correção, seguiram rasos para os juízes. Publicada assim, com o motivo na ficha.
 
+## P92, grupo A: tampa central, moldura da rabeta, aba do painel e defletores do radiador (regra escrita antes de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: fotos e pranchas entram na montagem. A tampa central já estava em rascunho quando esta regra foi escrita; nenhuma nota tinha sido dada, e as outras quatro peças não tinham começado.
+**Fontes:** anúncios da ChapaMotoParts, pranchas 41 a 43 e 55 da UG2 e as fotos do giro da Bajaj, com as câmeras de `dados/casca-ug2-cameras.json`.
+**Escala:** sem cota publicada. Vem do encontro com a moto inteira nas fotos do giro ou de furo de parafuso conhecido; a ficha diz qual e com que erro possível.
+**Suposto:** espessura das paredes, fundo dos relevos, o lado que nenhuma foto mostra.
+
+Passa, peça por peça, se:
+1. a forma bate com a prancha da UG2, e a ficha diz o que o anúncio não prova;
+2. três juízes sem contexto dão média de 3,5 ou mais à forma (foto | modelo, pela mesma câmera, com o inventário da peça escrito por eles antes da nota), sem arredondar; nota de peça pequena ou escura não muda o corte;
+3. a malha é fechada, sem facetas (`facetas.test.ts`), e a ficha abre com ela;
+4. a peça que aparece por fora entra na moto inteira sem esticar, no lugar achado pelas fotos do giro; o que só imitava partes dela sai; a silhueta média das fotos do giro não cai mais de 0,001; a casca fica até 9,5 MB;
+5. os defletores não atravessam o radiador nem as tampas dele.
+
+Uma correção é permitida por peça, com juízes novos. Se não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar; onde sobrar foto que não serviu, a silhueta dela é dita à parte.
+
 ## P53: embreagem com as cotas publicadas dos discos (regra escrita antes de mudar o desenho e de julgar, 01/01/2027)
 
 **Só verificação.** Nenhum dado publicado é previsto: as cotas e as fotos entram na montagem.
