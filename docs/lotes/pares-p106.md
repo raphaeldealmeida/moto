@@ -2,7 +2,7 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 84 pares: 79 encaixes, 5 folgas e 0 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 87 pares: 82 encaixes, 5 folgas e 0 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
 ## Erro que espera outra pendência (0)
 
@@ -18,40 +18,48 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Bomba de óleo (trocoidal) (`oleo.bomba`) × Trinco do tambor (conjunto) (`p11.17`): 2 mm
 - Engrenagem da bomba de óleo (`oleo.engrenagem_bomba`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 2,5 mm
 
-## Encaixe de montagem (79)
+## Encaixe de montagem (82)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
 - Mesa inferior (`direcao.mesa_inferior`) × Garfo invertido (dois tubos) (`garfo.tubos`): 23,4 mm
 - Mesa superior (`direcao.mesa_superior`) × Garfo invertido (dois tubos) (`garfo.tubos`): 22,4 mm
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Garfo invertido (dois tubos) (`garfo.tubos`): 21,8 mm
 - Garfo invertido (dois tubos) (`garfo.tubos`) × Eixo dianteiro (`roda.d.eixo`): 15,1 mm
 
-**Caixa de direção por dentro (P126): a coluna é uma peça só com a mesa de baixo, a pista assenta no rebaixo dela e na boca do tubo, e a mesa de cima fica entre a porca e o parafuso; o alívio da malha entra poucos décimos.**
+**Caixa de direção por dentro (P126): a coluna é uma peça só com a mesa de baixo, a pista assenta no rebaixo dela e na boca do tubo, a coluna passa por dentro da pista de cima e da mesa de cima, a décimos delas, e a mesa fica entre a porca e o parafuso; o alívio da malha entra poucos décimos.**
 
 - Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa inferior (`direcao.mesa_inferior`): 0,5 mm
+- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa superior (`direcao.mesa_superior`): 0,3 mm
+- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`): 0,3 mm
 - Mesa superior (`direcao.mesa_superior`) × Porca da direção (`p27.11`): 0,5 mm
 - Mesa inferior (`direcao.mesa_inferior`) × Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`): 0,5 mm
 - Mesa superior (`direcao.mesa_superior`) × Parafuso superior da direção (steering top bolt) (`p40a.26`): 0,5 mm
 - Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`) × Quadro (conjunto) K14 EURO IV CKD (`u25.1`): 0,5 mm
 
-**O comando abraça o guidão; a forma simples é maciça, sem o furo.**
+**O comando e o suporte da manete abraçam a barra do guidão; a forma simples é maciça, sem o furo.**
 
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`): 10,6 mm
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Comando do lado esquerdo (`p39.19`): 13,8 mm
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Comando do lado direito (`p39.20`): 13,4 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Manete da embreagem com suporte (conjunto) (`p39.11`): 13 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Comando do lado esquerdo (`p39.19`): 23,5 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Comando do lado direito (`p39.20`): 23,7 mm
+
+**O suporte do guidão é parafusado na mesa de cima e fica encostado na ponta do tubo do garfo (P132).**
+
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Mesa superior (`direcao.mesa_superior`): 1 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Garfo invertido (dois tubos) (`garfo.tubos`): 1 mm
+
+**A braçadeira do cilindro mestre abraça a barra, com 0,1 mm de folga no furo; o alívio da malha entra poucos décimos (P132).**
+
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`): 0,5 mm
 
 **O cabo entra no punho ou na polia que ele puxa.**
 
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Cabo do acelerador (`injecao.cabo_acelerador`): 5,4 mm
 - Cabo do acelerador (`injecao.cabo_acelerador`) × Comando do lado direito (`p39.20`): 13,6 mm
 - Cabo do acelerador (`injecao.cabo_acelerador`) × Corpo de borboleta (`injecao.corpo_borboleta`): 1,7 mm
-- Manete da embreagem com suporte (conjunto) (`p39.11`) × Cabo da embreagem (`p48.2`): 2,4 mm
+- Manete da embreagem com suporte (conjunto) (`p39.11`) × Cabo da embreagem (`p48.2`): 4,5 mm
 
 **Interruptor encaixado no suporte da manete.**
 
 - Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`) × Interruptor do freio dianteiro (`p34.9`): 1,7 mm
-- Interruptor da embreagem (6 A, com diodo) (`p39.13`) × Comando do lado esquerdo (`p39.19`): 0,4 mm
 
 **O fio entra no conector, no borne ou no furo de passagem da outra peça.**
 
@@ -68,6 +76,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 **A mangueira entra no terminal, no cotovelo ou na presilha.**
 
+- Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`) × Mangueira: cilindro mestre → unidade ABS (`freio.d.mangueira_mestre_abs`): 4,2 mm
 - Parafuso banjo e arruelas de cobre (`freio.d.banjo`) × Mangueira: unidade ABS → pinça (`freio.d.mangueira_abs_pinca`): 2,2 mm
 - Mangueira: unidade ABS → pinça (`freio.d.mangueira_abs_pinca`) × Presilha da mangueira e do cabo do sensor (`freio.d.presilha`): 5,9 mm
 - Parafuso banjo (pinça traseira) (`freio.t.banjo`) × Mangueira: unidade ABS → pinça traseira (`freio.t.mangueira_abs_pinca`): 1,4 mm

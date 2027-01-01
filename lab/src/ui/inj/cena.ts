@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../leitor-glb';
 import { CAMINHOS, caminhoCabo, CAPA_CABO, CILINDRO, CURSO, doMotor, giraMotor, gota, INDICE_MOLA_INJ, JATO, noDuto, noInjetor, noMotor, NOMES_INJ, PARTES_INJ, PONTA, posMolaInj, VALVULAS, type Movimento, type P3, type Regime } from '../../pecas/inj-viva';
-import { geometriaInjecao, refInjecao } from '../../pecas/injecao';
+import { naBarra, rumoDaBarra } from '../../pecas/freio-d';
+import { caboAoPunho, geometriaInjecao, refInjecao } from '../../pecas/injecao';
 import { dentroDaCaixa, DUTO_AR, FICHAS_CAIXA, PARTES_CAIXA } from '../../pecas/inj-caixa';
 import { ADMISSAO, aoGlb, DO_FILTRO, ESCALA_MODULO, INCLINA_GLB, lisa, MANGUEIRA, MANGUEIRA_FILTRO, nivelDe, NO_MODULO, noModulo, ORIGEM_TANQUE, PELO_FILTRO } from '../../pecas/inj-tanque';
 import { TOMBO } from '../../pecas/lugar-motor';
@@ -218,16 +219,18 @@ export function cenaInjecao(est: Estudio) {
   // Os três primeiros da lista que mudam quando a borboleta abre: ela, a pressão do ar no tubo e o giro.
   const MUDAM = new Set([0, 1, 3]), fios = SINAIS.map((p) => fio(p, 0.0012)), ordem = fio(ORDEM, 0.0021), ordemDePerto = fio(ORDEM, 0.0007);
 
-  // ---------- Punho do acelerador e cabo (desenho: formas simples no lugar do guidão) ----------
+  // ---------- Punho do acelerador e cabo (desenho: formas simples na barra do guidão, a mesma das outras páginas) ----------
   const solto = (chave: string, geo: THREE.BufferGeometry, cor: string, acab: 'aco' | 'escuro' | 'plastico', pai: THREE.Object3D) => guardar(chave, new THREE.Mesh(geo), material(cor, acab).mat, 'solta', pai, 'injecao.cabo_acelerador', `punho_${chave}`);
   const cx = (r: number, h: number) => new THREE.CylinderGeometry(r / 1000, r / 1000, h / 1000, 32).rotateZ(Math.PI / 2);
-  solto('guidao', cx(11, 190), '#aab1bb', 'aco', cena).m.position.set(0.24, 0.8795, -1.079);
-  solto('caixa', new THREE.BoxGeometry(0.03, 0.046, 0.046), '#656c78', 'aco', cena).m.position.set(0.327, 0.88, -1.078);
-  const gPunho = new THREE.Group(); gPunho.position.set(0.4, 0.88, -1.078); cena.add(gPunho);
-  solto('manopla', cx(19, 112), '#59606c', 'plastico', gPunho); solto('ponta', cx(21, 8), '#aab1bb', 'aco', gPunho).m.position.x = 0.06;
+  // X do grupo vai pela barra, para fora; a origem é o meio do punho.
+  const gBarra = new THREE.Group(), noPunho = (fora: number) => v3(naBarra(-0.3115)).addScaledVector(v3(rumoDaBarra(-1)), fora / 1000); gBarra.position.copy(noPunho(0)); gBarra.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), v3(rumoDaBarra(-1)).normalize()); cena.add(gBarra);
+  solto('guidao', cx(11, 165), '#aab1bb', 'aco', gBarra).m.position.x = -0.1455;
+  solto('caixa', new THREE.BoxGeometry(0.058, 0.062, 0.054), '#656c78', 'aco', gBarra).m.position.x = -0.0933;
+  const gPunho = new THREE.Group(); gBarra.add(gPunho);
+  solto('manopla', cx(19, 122), '#59606c', 'plastico', gPunho); solto('ponta', cx(16.5, 30), '#aab1bb', 'aco', gPunho).m.position.x = 0.0765;
   for (const [k, cor] of [[0, '#e0218a'], [1, '#e8ecf2'], [2, '#e8ecf2']] as const) { const g = new THREE.BoxGeometry(0.108, 0.007, 0.003).translate(0, 0, 0.0197); g.rotateX((-k * 2 * Math.PI) / 3 - 0.9); solto(`risco${k}`, g, cor, 'plastico', gPunho); }
-  const caboMat = material('#7c8591', 'plastico'), cabo = new THREE.Mesh(new THREE.BufferGeometry(), caboMat.mat), vCabo = guardar('cabo', cabo, caboMat.mat, 'solta', cena, 'injecao.cabo_acelerador', 'punho_cabo');
-  const ANTES_POLIA: P3[] = ([[322, 862, -1086], [290, 836, -1088], [190, 830, -1085], [60, 812, -1080], [-30, 797, -1075], [-70, 775, -1020], [-80, 745, -930], [-80, 722, -820], [-80, 675, -766]] as P3[]);
+  const ARCO = noPunho(70), caboMat = material('#7c8591', 'plastico'), cabo = new THREE.Mesh(new THREE.BufferGeometry(), caboMat.mat), vCabo = guardar('cabo', cabo, caboMat.mat, 'solta', cena, 'injecao.cabo_acelerador', 'punho_cabo');
+  const ANTES_POLIA = caboAoPunho().reverse().map((p) => v3(p).multiplyScalar(1000).toArray() as P3);
   let caboDe = NaN, caboPts: P3[] = [];
   function porCabo(graus: number) {
     if (Math.abs(graus - caboDe) < 0.3) return; caboDe = graus; caboPts = [...ANTES_POLIA, ...[...CAPA_CABO.slice().reverse(), ...caminhoCabo(graus)].map(doGlb)];
@@ -348,10 +351,10 @@ export function cenaInjecao(est: Estudio) {
     // O cabo puxa: uma seta ao longo dele, da polia para o punho (ou de volta).
     const puxa = s && o === 'corpo' && q.punho !== 0;
     caboMat.mat.color.set(puxa ? COR.forca : 0x7c8591); caboMat.mat.emissive.set(puxa ? 0x0d4a28 : vCabo.id === q.selecionada ? 0x4a2c10 : 0);
-    const trecho = ANTES_POLIA.slice(1, 5).map(([x, y, z]) => [x + 2, y + 16, z] as P3); seta(F.cabo, puxa, dt, quente, q.punho > 0 ? trecho.slice().reverse() : trecho, COR.forca, 2.6, COR.borda, 1e5, mundo);
+    const trecho = ANTES_POLIA.slice(3, 7).map(([x, y, z]) => [x + 2, y + 16, z] as P3); seta(F.cabo, puxa, dt, quente, q.punho > 0 ? trecho.slice().reverse() : trecho, COR.forca, 2.6, COR.borda, 1e5, mundo);
     // Para que lado gira: o punho e o virabrequim.
     gPunho.rotation.x = ((q.mov.borboleta - 3) * Math.PI) / 180 * 1.1;
-    if (s && o === 'corpo' && q.punho !== 0) { arcoPunho.comeca(); porArco(arcoPunho, [880, -1078], 462, 40, q.punho > 0 ? -0.5 : 1.7, q.punho > 0 ? 2.2 : -2.2, COR.forca, COR.borda, { meia: 3.6 }); } arcoPunho.mostra(s && o === 'corpo' && q.punho !== 0, dt, quente);
+    if (s && o === 'corpo' && q.punho !== 0) { arcoPunho.comeca(); porArco(arcoPunho, [ARCO.y * 1000, ARCO.z * 1000], ARCO.x * 1000, 40, q.punho > 0 ? -0.5 : 1.7, q.punho > 0 ? 2.2 : -2.2, COR.forca, COR.borda, { meia: 3.6 }); } arcoPunho.mostra(s && o === 'corpo' && q.punho !== 0, dt, quente);
     const giraV = s && o === 'ciclo' && livre && q.gira; if (giraV) { arcoVira.comeca(); porArco(arcoVira, [0, 0], 2, 45, 0.55, 1.7, COR.sentido, COR.claro, { meia: 2 }); } arcoVira.mostra(giraV, dt, quente);
     // O ar entra: uma seta na boca do corpo.
     seta(F.ar, s && (o === 'tubo' || o === 'corpo') && livreOu(o), dt, quente, o === 'tubo' ? [[-64, -14, 2], [-38, -10, 2]] : [[-86, 0, 0], [-46, 0, 0]], COR.ar, o === 'tubo' ? 1.4 : 1.2 + 2.4 * (q.mov.borboleta / 80), 0x0a2c55);

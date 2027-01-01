@@ -838,6 +838,43 @@ Três juízes novos, sem contexto, numa rodada só, com a P109 e a nova em ordem
 
 Sem rodada de correção. Se o item 1 ou o 2 falhar, a parte que falhou volta à forma da P109 quando der para separar; senão, fica o que dois de três preferirem, com a falha escrita na ficha e no laudo.
 
+## P131: esticador da corrente em caracol, um desenho só (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem e no julgamento; o tamanho vem de proporção de foto de anúncio, não de medida.
+**Lido antes de modelar:**
+- **Forma** (`JL122001-esticador-ml-1.webp` e `-2.webp`): 50 riscos, um por número, com os pares de 2 a 50 escritos perto da borda, de pé para quem olha do furo para fora; borda em ondas, uma por risco, fundas do lado largo e quase lisas do lado estreito; garra que sai da chapa por uma dobra; letra L ou R junto da garra. A razão entre os raios (frente, cima, trás, baixo) é 1 : 1,26 : 1,72 : 2,03 na foto e 1 : 1,34 : 1,72 : 2,00 na casca: o contorno é o mesmo, e a casca não muda.
+- **Montagem** (nota de treinamento da FI, com o painel de antes do TFT, `Training Notes pulsar ns200.pdf`, p. 30 do PDF; fotos 05 e 11 do giro da UG2): o pino sai do braço, à frente do eixo e quase na altura dele, e encosta na borda do caracol, no começo da espiral; a garra fica embaixo; por fora há uma arruela redonda e a porca, sem o losango. O manual da carburada (2-30 impressa) chama o pino de "projection on the swingarm" e manda pôr a mesma marca nos dois lados.
+- **Calço** (`JL122004`): a prancha 26 da UG2 o desenha do lado de dentro do braço, junto da janela da parede de dentro, e as fotos não o mostram por fora. Sai de fora do esticador e vai para essa janela.
+
+**Suposto:** a escala (a da casca), a espessura da chapa (3,5 mm; a foto em perspectiva dá uns 3), a fundura dos riscos e a altura dos números, o lado para onde a garra dobra (para fora: é o lado que a luz da foto da nota sugere), o raio do pino, o tamanho do calço e da janela.
+
+Passa se:
+1. o contorno sai de um módulo só, sem Blender, que repete os números da casca ponto a ponto, e um teste compara a malha publicada da casca com a da balança: acusa diferença acima de 1,2 mm no raio, e é visto falhar com a gota antiga;
+2. os dois são espelho um do outro, com a garra embaixo e o pino à frente nos dois lados; a distância do pino à borda fica entre 0 e 0,3 mm, e a espiral cresce para quem vem de cima: girar empurra o eixo para trás;
+3. nenhum par novo de peças que se atravessam em `#MOTO`, na suspensão (parada e ao separar) e em volta da roda;
+4. três juízes sem contexto, contra as duas fotos do anúncio, com a gota antiga junto, em ordem trocada e sem dizer qual é a nova, dão média de 3,5 ou mais à forma nova; uma correção é permitida, com juízes novos. Abaixo disso, fica publicado com a nota e o motivo na ficha;
+5. a conta do recuo do eixo (`corrente.ts`, `corrente.py`) e a casca não mudam; testes, tipos, build e `unittest` passam.
+
+**Resultado (01/01/2027):** os cinco passam, o da forma no limite. Caracol: 3,5, 3,5 e 3,5; a gota antiga, 1, 1 e 1, numa rodada só. O pino fica a 27,3 mm do eixo, entre os 25 e os 30 mm das duas fotos que não serviram para pô-lo lá: o lugar sai do contorno. Laudo em `docs/lotes/conferencia-p131.md`.
+
+## P132: altura do guidão, pista e fontes da direção (regra escrita antes de mudar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: o lugar vem da casca da moto e das fotos do giro, que já serviram para montar o modelo.
+
+Passa se:
+1. **guidão:** o de dentro (`referencias()`) e o da casca diferem menos de 10 mm em seis pontos da barra (dos dois lados, a 90, 250 e 400 mm do meio), pela conta do teste, com as medidas de `casca_ug2_pecas.py`;
+2. **uma origem só:** a barra é escrita uma vez, em `freio-d.ts`; guidão, punhos, comandos, manetes, cilindro mestre, interruptores, cabos e mangueira saem dela (teste: mudar a origem leva todos);
+3. **ligados:** a ponta de cada cabo e da mangueira fica a menos de 3 mm da peça em que entra;
+4. **nada novo se atravessa:** a lista de pares que se cruzam na moto inteira só ganha par que é encaixe de verdade (o comando abraça a barra), com o motivo escrito;
+5. **telas:** em `#F5/pinca`, na página da direção, na da injeção (vista do punho), na do freio antiga, no E009 e no E011, o que a vista promete cabe na área livre, em tela larga e em 390 pixels, pela conta da câmera; o corte do cilindro continua passando pelo eixo do pistão;
+6. **pista do rolamento:** três juízes sem contexto dão média de 3,5 ou mais à forma contra as três fotos do anúncio da ChapaMotoParts (as mesmas da P126; a primeira versão desta regra dizia, por engano, "foto do manual de serviço", e foi acertada antes de qualquer juiz), com a de hoje (nota 3,33 na P126) e a nova em ordem trocada e sem dizer qual é qual. Uma correção é permitida, com juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+7. **fontes:** o que for achado entra com endereço, data e versão; o que não for, entra como busca feita, com as palavras usadas. Desenho sem escala não vira medida;
+8. testes, tipos, build e `unittest` passam; a moto inteira fica em até 6 MB e 640 mil triângulos.
+
+O diâmetro, o número de esferas e as medidas das pistas continuam supostos se nenhuma fonte os der: a nota dos juízes é da forma, não da medida.
+
+**Resultado (01/01/2027):** os oito passam; nenhuma tela foi aberta. O guidão de dentro é a barra da casca (menos de 1 mm nos seis pontos), e o cilindro mestre fica a menos de 10 mm do da casca. Pista: 4, 4 e 4, na primeira rodada; a de antes, 2,5, 2,5 e 2,5. Porca com rosca: 4, 4 e 4; a de antes, 3, 3 e 2,5. Nenhuma medida de rolamento, batente, trava, cáster ou trail da UG2 foi achada. Laudo em `docs/lotes/conferencia-p132.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -929,3 +966,4 @@ Sem rodada de correção. Se o item 1 ou o 2 falhar, a parte que falhou volta à
 | 01/01/2027 | P122 · Altura da casca (regra escrita antes, commit d101edd; só verificação) | emenda antes de mexer em malha: as pontas dos eixos entraram no ajuste das câmeras | Lados da casca 10 a 16 mm altos, porque as câmeras da montagem erravam a elevação; topo no lugar. Corrigidos quadro, carcaça e escape. Motor de dentro × carcaça: 20 para 4,6 mm. Silhueta: 0,9126 para 0,9173 |
 | 01/01/2027 | P130 · Cubo e platô da embreagem, acabamento (regra escrita antes, commits aa1b1f3 e 191e5d7; só verificação) | emenda antes de mudar a forma: o cubo passou a ser julgado contra fotos do próprio YJP88009, achadas na busca; nenhum fato mudou | Passou na primeira rodada: cubo 3,67 (dentes 4,0; aba 3,33; anterior 3,33 e 2,5), platô 3,5, no limite (anterior 3,0). Três de três preferem a nova nas quatro vistas. Silhueta do cubo um pouco menor (0,903 contra 0,915) |
 | 01/01/2027 | P113 · Tensor, acabamento (regra escrita antes, commit aa1b1f3; só verificação) | nenhuma | Rodada única. Nova contra P109: boca 4,0 e 3,5, fundo 4,0 e 2,83, de lado 3,67 e 3,33, 3 a 0 nas três. Garras, rebaixo, rasgos e ângulo passaram. **Não passou** o anel de trava: 0 de 3 o dão por limpo. A forma nova ficou, com a falha escrita |
+| 01/01/2027 | P133, rigidez da mola do garfo (sem dado publicado; só verificação) | nenhuma; `garfo.rigidez` fica em 14 N/mm no par de pernas, faixa de 9 a 22, suposto | A Aula 16 usava 28 N/mm, também no par; passa ao fato, com pré-carga suposta de 600 N que mantém o sag em 30 %. Mergulho da aula a 6 m/s²: de 23 para 45 mm. E009, E010 e casos de referência não mudam. Nenhuma fonte dá a constante (`docs/fontes-sites.md`) |

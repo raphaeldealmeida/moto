@@ -71,9 +71,9 @@ export function montarE009(el: HTMLElement) {
   const linhaTrail = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), new THREE.LineBasicMaterial({ color: 0xf0a020, depthTest: false }));
   linhaTrail.renderOrder = 5; cena.add(linhaTrail);
 
-  const alvo0 = v3([L - 0.05, 0, 0.35]);
+  const alvo0 = v3([L - 0.1, 0, 0.53]);
   ctl.target.copy(alvo0);
-  camera.position.copy(alvo0.clone().add(v3([0.5, 2.0, 0.3])));
+  camera.position.copy(alvo0.clone().add(v3([0.65, 2.6, 0.38])));
 
   // ---------- Estado e controles ----------
   const dMax = valor('dir.esterco_max');
@@ -102,10 +102,10 @@ export function montarE009(el: HTMLElement) {
   marca('Isolar a direção (freio e ABS transparentes)', false, (x) => { estado.isolar = x; aplicarVisual(); });
   marca('Nomes das peças', true, (x) => { estado.nomes = x; });
   const VISTAS: Record<string, [V3, V3]> = {
-    lado: [[L - 0.05, 0, 0.35], [0.5, 2.0, 0.3]],
+    lado: [[L - 0.1, 0, 0.53], [0.65, 2.6, 0.38]],
     chao: [[L, 0, 0.06], [-0.05, 1.15, 0.22]],
     cima: [[L - 0.05, 0, 0.2], [0.02, 0.01, 1.4]],
-    frente: [[L, 0, 0.4], [1.5, 0.15, 0.25]],
+    frente: [[L - 0.1, 0, 0.53], [2.7, 0.27, 0.45]],
     mesas: [[L - 0.25, 0, 0.82], [0.2, 0.55, 0.15]],
   };
   const sv = document.createElement('select');

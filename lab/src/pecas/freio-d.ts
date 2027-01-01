@@ -37,6 +37,37 @@ export const unit = (a: V3): V3 => esc(a, 1 / norma(a));
 export const comY = (a: V3, y: number): V3 => [a[0], y, a[2]];
 const Y: V3 = [0, 1, 0];
 
+// ---------- O guidão: uma origem só (P132) ----------
+// A barra é escrita aqui e em mais nenhum lugar. Dela saem punhos, comandos, manetes, cilindro mestre, interruptores, cabos e mangueira, em todas as páginas.
+/** Onde a origem da direção (boca de baixo do tubo do quadro) fica no eixo de direção, a partir do ponto em que ele fura o chão (m). Sai do lugar das mesas na casca da moto (suposto, mais ou menos 20 mm). */
+export const BOCA_DIRECAO = 0.8167;
+/** Eixo de cada lado da barra (mm), nos eixos da direção (pecas/direcao-viva.ts), de onde ela sai do suporte até a ponta. É a barra da casca da moto, lida nas fotos do giro (ref/blender/casca_ug2_pecas.py, `guidao`). */
+const BARRA: [V3, V3] = [[51.5, 90, 322.5], [-24.6, 400, 344.5]];
+/** O referencial da direção na moto: X para a frente, Y para a esquerda, Z ao longo do eixo, para cima. */
+export function eixosDaDirecao(s: Subst = {}): { o: V3; x: V3; y: V3; z: V3 } {
+  const e = valor('dir.caster', s), z: V3 = [-Math.sin(e), 0, Math.cos(e)];
+  return { o: soma([valor('moto.entre_eixos', s) + valor('dir.trail', s), 0, 0], esc(z, BOCA_DIRECAO)), x: [Math.cos(e), 0, Math.sin(e)], y: [0, 1, 0], z };
+}
+/** Ponto dos eixos da direção (mm) na moto (m). */
+export const naDirecao = (p: readonly number[], s: Subst = {}): V3 => { const l = eixosDaDirecao(s); return soma(l.o, soma(esc(l.x, p[0] / 1000), soma(esc(l.y, p[1] / 1000), esc(l.z, p[2] / 1000)))); };
+/** Ponto no eixo da barra, a `y` do meio da moto (m): `y` positivo à esquerda, negativo à direita. */
+export function naBarra(y: number, s: Subst = {}): V3 {
+  const sy = y < 0 ? -1 : 1, [a, b] = BARRA.map((p) => naDirecao([p[0], sy * p[1], p[2]], s)), k = (y - a[1]) / (b[1] - a[1]); return soma(a, esc(sub(b, a), k));
+}
+/** Rumo da barra para fora da moto: `lado` 1, esquerda; −1, direita. */
+export const rumoDaBarra = (lado: number, s: Subst = {}): V3 => unit(sub(naBarra(lado * 0.4, s), naBarra(lado * 0.09, s)));
+/** O centro do furo da braçadeira no arquivo do cilindro mestre (mm): é por ele que a peça se prende à barra. */
+const ABRACA: V3 = [-33, 15, 0];
+/** Os eixos do cilindro mestre na moto: Y ao longo da barra, para dentro; X para a frente, na horizontal; Z para cima. `o`, a origem do arquivo dele. */
+export function eixosDoMestre(s: Subst = {}): { o: V3; x: V3; y: V3; z: V3 } {
+  const y = esc(rumoDaBarra(-1, s), -1), x = unit([y[1], -y[0], 0]), z: V3 = [x[1] * y[2], -x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
+  const doFuro = soma(esc(x, ABRACA[0] / 1000), esc(y, ABRACA[1] / 1000)); return { o: sub(naBarra(Y_MESTRE + doFuro[1], s), doFuro), x, y, z };
+}
+/** De lado a lado, o cilindro mestre fica aqui (m): reservatório e parafuso da mangueira em duas fotos do giro, mais ou menos 7 mm (P112). */
+const Y_MESTRE = -0.178;
+/** Ponto do arquivo do cilindro mestre (mm) na moto (m). */
+export const noMestre = (p: readonly number[], s: Subst = {}): V3 => { const l = eixosDoMestre(s); return soma(l.o, soma(esc(l.x, p[0] / 1000), soma(esc(l.y, p[1] / 1000), esc(l.z, p[2] / 1000)))); };
+
 /** Pontos de referência do conjunto, úteis na cena e nos testes. */
 export interface Referencias {
   eixoRoda: V3; u: V3; atras: V3; c: V3; t: V3;
@@ -63,15 +94,14 @@ export function referencias(s: Subst = {}): Referencias {
   const raioEfetivo = valor('freio.d.raio_efetivo', s);
   const yDisco = lado * (dg / 2 - 0.035);
   const topoGarfo = soma(eixoRoda, esc(u, Lg));
-  const guidao = soma(eixoRoda, esc(u, Lg - 0.07));
   return {
     eixoRoda, u, atras, c, t, yDisco, lado,
     raioDisco: valor('freio.d.disco_diametro', s) / 2,
     raioEfetivo,
     centroPinca: comY(soma(eixoRoda, esc(c, raioEfetivo)), yDisco),
     furosGarfo: [[0.0507, -0.0224], [0.008, -0.0546]],
-    mestre: comY(soma(guidao, [0.005, 0, 0.012]), -(dg / 2 + 0.083)),   // ±7 mm, pelo reservatório e pelo parafuso da mangueira em duas fotos do giro (P112); a altura é a do guidão simples
-    topoGarfo, guidao,
+    mestre: eixosDoMestre(s).o,
+    topoGarfo, guidao: comY(naBarra(0.09, s), 0),   // no meio da moto, à altura em que a barra sai dos suportes
     abs: [valor('abs.x', s), 0, valor('abs.altura', s)], tanque: [0.92, 0, 0.78],
     espessuraDisco: valor('freio.d.disco_espessura', s),
     espessuraPastilha: valor('freio.d.pastilha_espessura', s),
@@ -137,25 +167,27 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     tubos.push({ tipo: 'anel', centro: em, eixo: Y, raioExt: 0.009, raioInt: 0.0047, espessura: 0.0095, furos: 0 }, { tipo: 'caixa', centro: soma(em, esc(e, 0.0085 + (L - 0.0085) / 2)), ex: e, dims: [L - 0.0085, 0.009, 0.016] }); }
   g.push({ id: 'garfo.tubos', cor: '#c9a227', explosao: [0, 0, 0], rotulo: comY(soma(A, esc(u, 0.5)), (lado * dg) / 2 + lado * 0.03), formas: tubos });
 
-  // Semiguidões presos aos tubos, um pouco abaixo da mesa.
-  const H = r.guidao;
+  // Guidão em duas metades, cada uma num suporte alto parafusado na mesa de cima (prancha 38 da UG2 e fotos do giro); punho e peso na ponta.
   g.push({
-    id: 'direcao.guidao', cor: '#555c66', explosao: [0, 0, 0], rotulo: comY(H, 0.3),
-    formas: [1, -1].map((sy) => ({ tipo: 'cilindro', centro: comY(soma(H, [-0.03, 0, -0.01]), sy * (dg / 2 + 0.13)), eixo: unit([-0.12, sy, -0.06]), raio: 0.011, comprimento: 0.26 }) as Forma),
+    id: 'direcao.guidao', cor: '#555c66', explosao: [0, 0, 0], rotulo: naBarra(0.3, s),
+    formas: [1, -1].flatMap((sy) => {
+      const cil = (de: number, ate: number, raio: number): Forma => ({ tipo: 'cilindro', centro: naBarra((sy * (de + ate)) / 2, s), eixo: rumoDaBarra(sy, s), raio, comprimento: norma(sub(naBarra(sy * ate, s), naBarra(sy * de, s))) });
+      return [cil(0.095, 0.4, 0.011), cil(0.088, 0.143, 0.0195), { tipo: 'tubo', raio: 0.013, pontos: [[61, 75, 204], [61, 83, 228], [53, 105, 281], [51, 120, 312]].map(([x, y, z]) => naDirecao([x, sy * y, z], s)) } as Forma, cil(0.252, 0.371, 0.0195), cil(0.371, 0.402, 0.0165)];
+    }),
   });
 
-  // Cilindro mestre com reservatório, no semiguidão direito (y negativo), e a manete na frente da manopla.
-  const M = r.mestre;
+  // Cilindro mestre com reservatório, preso à barra do lado direito, e a manete na frente do punho. Os números são do arquivo detalhado (mm).
+  const M = eixosDoMestre(s), doMestre_ = (x: number, y: number, z: number): V3 => noMestre([x, y, z], s);
   g.push({
-    id: 'freio.d.cilindro_mestre', cor: '#2f6fb5', explosao: [0.04, -0.08, 0.04], rotulo: soma(M, [0, 0, 0.08]),
+    id: 'freio.d.cilindro_mestre', cor: '#2f6fb5', explosao: [0.04, -0.08, 0.04], rotulo: doMestre_(0, 0, 50),
     formas: [
-      { tipo: 'cilindro', centro: M, eixo: Y, raio: rMestre + 0.007, comprimento: 0.075 },
-      { tipo: 'caixa', centro: soma(M, [0.0, 0.0, 0.045]), ex: [1, 0, 0], dims: [0.045, 0.05, 0.035] },
+      { tipo: 'cilindro', centro: doMestre_(0, 10, 0), eixo: M.y, raio: rMestre + 0.007, comprimento: 0.075 },
+      { tipo: 'caixa', centro: doMestre_(1.5, 17, 21), ex: [1, 0, 0], dims: [0.041, 0.056, 0.022] },
     ],
   });
   g.push({
-    id: 'freio.d.manete', cor: '#d0d4da', explosao: [0.1, -0.16, 0], rotulo: soma(M, [0.06, -0.12, 0]),
-    formas: [{ tipo: 'caixa', centro: soma(M, [0.055, -0.095, -0.01]), ex: unit([0.12, -1, 0]), dims: [0.18, 0.016, 0.012] }],
+    id: 'freio.d.manete', cor: '#d0d4da', explosao: [0.1, -0.16, 0], rotulo: doMestre_(36, -100, 0),
+    formas: [{ tipo: 'tubo', raio: 0.006, pontos: [[12, -18, 0], [30, -46, 0], [35, -100, 0], [33, -157, 0]].map(([x, y, z]) => doMestre_(x, y, z)) }],
   });
 
   // Unidade do ABS embaixo do tanque, com as ligações para cima: bloco, caixa eletrônica com a tampa e conector, no tamanho das fotos (abs-unidade.ts, P89).
@@ -271,10 +303,10 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     id: 'freio.d.presilha', cor: '#222', explosao: esc(Yl, 0.06), rotulo: soma(presilha, [0.03, lado * 0.02, 0]),
     formas: [{ tipo: 'caixa', centro: presilha, ex: atras, dims: [0.03, 0.012, 0.03] }],
   });
-  const saidaMestre: V3 = soma(M, [0, lado * 0.0, -0.025]), doMestre = ponta(r.abs, 'mestreD'), aPinca = ponta(r.abs, 'pincaD');
+  const noABS = ponta(r.abs, 'mestreD'), aPinca = ponta(r.abs, 'pincaD');   // a do guidão sai do bocal do cilindro, desce por fora do tubo do garfo e entra embaixo do tanque (caminho suposto)
   g.push({
-    id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: soma(comY(H, -0.05), [-0.06, 0, -0.08]),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), [1.01, -0.104, 0.812], [0.997, -0.104, 0.789], ...doMestre.caminho.reverse()] }, doMestre.olhal],
+    id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: [1.034, -0.138, 0.94],
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [doMestre_(0, 51, -19), doMestre_(4, 51, -33), [1.037, -0.133, 0.98], [1.04, -0.14, 0.935], [1.02, -0.136, 0.89], [1.01, -0.118, 0.845], [1.01, -0.104, 0.812], [0.997, -0.104, 0.789], ...noABS.caminho.reverse()] }, noABS.olhal],
   });
   const fimBanjo: V3 = soma(banjo, esc(t, -0.0045));
   g.push({

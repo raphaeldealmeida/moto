@@ -149,9 +149,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
 | P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
 | P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | feito (01/01/2027) |
-| P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | aberta |
-| P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | aberta |
-| P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | aberta |
+| P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | feito (01/01/2027) |
+| P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | feito (01/01/2027) |
+| P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | feito (01/01/2027) |
 | P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | aberta |
 | P135 | Tampa da embreagem 20 mm para fora, mecanismo de troca rente à cesta, saída do radiador, acabamento da balança | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
@@ -1509,6 +1509,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** achar as câmeras das seis fotos que faltam e trocar na página; tampas laterais (ponta de baixo uns 10 mm baixa, peça uns 8 mm para trás); parafuso lateral da capa (uns 52 mm à frente do lugar); para-lama dianteiro (10 a 14 mm alto) e copo do freio traseiro (uns 10 mm alto).
 **Pronto:** comparação com a foto melhor ou igual em cada uma das 14; cada peça dentro da faixa da medida; notas das formas mantidas, ou julgadas de novo se a malha mudar; testes passam.
 **Da P121 (01/01/2027):** a casca ainda guarda balança, amortecedor e mestre antigos; refazer com o `dados/casca-ug2-encaixes.json` novo.
+**Da P131 e da P132 (01/01/2027), linhas para a casca trocar:** em `casca_ug2_detalhe.esticador`, usar `esticador_corrente` (`ec.contorno(cz)`, `ec.raio`, `ec.ponto(g, r, cz)`, graus `ec.grau(n)` de 10 a 49) e tirar o pino próprio; em `casca_ug2_pecas.py`, `guidao`: `tubo([G(0.088), G(0.143)], 0.0195, 24)`; `mestre`: origem (1,0069; −0,1780; 1,0435), girada com a barra, eixo Y do arquivo (0,2437; 0,9689; 0,0437). A forma do esticador não pode mudar: o dono diz que está certa.
 
 ## P130: cubo e platô da embreagem, acabamento
 
@@ -1519,6 +1520,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Pronto:** juízes às cegas em 3,5 ou mais, ou o motivo na ficha; os testes das rampas e das peças que se atravessam continuam passando; E013 igual.
 
 ## P131: esticador da corrente errado fora da casca
+
+**Feito (01/01/2027):** caracol também na suspensão, no trem de força, no catálogo e nas peças por dentro, com pino no braço e calço por dentro; teste acusa se a forma se separar da casca. Juízes 3,5 (antes 1). Conferido no navegador nos endereços do relato. Falta a casca chamar o módulo único `ref/blender/esticador_corrente.py` (P129). Só verificação; `docs/lotes/conferencia-p131.md`.
 
 **Relato do dono (01/01/2027):** só está certo na moto montada (`#MOTO/p28.9?modo=moto&sep=0&foco=0,-0.063,0.3069&cam=0.089,-0.3486,0.2202&alvo=-0.0026,-0.0741,0.2809`). Está errado em:
 - peças por dentro: `#MOTO?modo=dentro&cam=-0.1773,-0.5943,0.4119&alvo=0.2279,0.3476,0.1156`;
@@ -1539,6 +1542,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P132: direção, o que ficou da P126
 
+**Feito (01/01/2027):** guidão, punhos, manetes, cabos e cilindro mestre por uma origem só (`BARRA`, em `lab/src/pecas/freio-d.ts`), a menos de 1 mm da barra da casca; pista e porca em 4,0. **Não achados:** batente do quadro, pino da trava, medidas dos rolamentos, cáster e trail da UG2. Com o guidão virado, cabos e mangueira não foram conferidos. Só verificação; `docs/lotes/conferencia-p132.md`.
+
 **Origem (01/01/2027):** P126.
 **Fazer:**
 1. Em `#MOTO`, peças por dentro: guidão simples, manete e cilindro mestre ficam uns 15 cm abaixo do guidão da casca; levar o conjunto ao lugar, com a malha `direcao-guidao.glb`. Conferir antes o que a P112 mudou no cilindro mestre.
@@ -1549,6 +1554,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Atenção:** a moto inteira está perto do limite de 640 mil triângulos (638 mil na conta da P126): peça nova precisa aliviar outra que fique escondida.
 
 ## P133: rigidez da mola do garfo, um valor só
+
+**Feito (01/01/2027):** as duas contas usam o par de pernas, e eram suposições diferentes; agora 14 N/mm nas duas (faixa de 9 a 22, suposto), com teste que acusa divergência. Na Aula 16 o mergulho a 6 m/s² vai de 23 para 45 mm; o E009 não muda. Constante publicada não achada.
 
 **Origem (01/01/2027):** P127. A Aula 16 usa 28 N/mm e o E009 usa 14 N/mm, os dois supostos. Um pode ser por perna e o outro o par: conferir antes de mudar.
 **Fazer:** ver o que cada conta entende por esse número; procurar fonte (manuais, anúncio da mola); guardar um fato só, com a faixa, e usá-lo nos dois lugares, no TypeScript e no Python.

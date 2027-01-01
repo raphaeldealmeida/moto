@@ -63,7 +63,7 @@ describe('peças por dentro com as malhas das páginas (P91)', () => {
     const gemeas = (id: string) => catalogo.filter((f) => f.modelo3d.detalhado && (f.modelo3d.mesmaDe === id || f.id === ficha(id)?.modelo3d.mesmaDe)).map((f) => f.id);
     for (const { id } of PECAS) { if (id in SEGUE_SIMPLES) { expect(SEGUE_SIMPLES[id].length, id).toBeGreaterThan(10); continue; } if (ficha(id)?.modelo3d.detalhado || gemeas(id).length) expect(novas.has(id), `${id} tem malha (${gemeas(id).join(', ') || 'na ficha'}) e aparece na forma simples`).toBe(true); }
     for (const id of Object.keys(SEGUE_SIMPLES)) expect(PECAS.some((p) => p.id === id), id).toBe(true);
-    expect([PECAS.length, novas.size]).toEqual([227, 157]);   // mudou a conta: confira se a peça nova tem malha
+    expect([PECAS.length, novas.size]).toEqual([227, 158]);   // mudou a conta: confira se a peça nova tem malha
   });
   it('nenhuma malha está em duas peças, nenhuma peça ficou vazia e nenhuma ocupa o lugar exato de outra', () => {
     const todas = [...FONTES.values()].flatMap((f) => f.partes.map((p) => `${f.arquivo} ${p}`)); expect(new Set(todas).size).toBe(todas.length);
