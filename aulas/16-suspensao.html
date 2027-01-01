@@ -18,11 +18,12 @@ import { corte, mola, parafuso, cota } from './desenho.js';
 // altura livre do solo 168 mm; pneus 100/80-17 e 130/70-17; pressões 25 psi (diant.), 28 psi (tras. só piloto) e 32 psi (com passageiro);
 // óleo, retentor e guarda-pó do garfo trocados juntos a cada 30.000 km; torques da mesa superior/inferior 1,4–1,6 / 1,8–2,2 kgf·m;
 // o manual do ABS proíbe alterar o curso da suspensão. Curso de 130 mm (diant.) e 120 mm (tras.): ficha do manual antigo (garfo convencional).
+// Caster de 26° e trail de 85 mm: manual de serviço da carburada (garfo convencional); o offset sai desses dois e do raio do pneu.
 // ---- Estimativas: massa (158 kg em ordem de marcha + piloto), massa não suspensa (25 kg), taxa das molas, amortecimento, pré-carga por muesca,
-// altura do centro de gravidade (0,62 m), caster (26°) e offset da mesa (30 mm), forma da lomba, faixa de sag recomendada (25–35%),
+// altura do centro de gravidade (0,62 m), forma da lomba, faixa de sag recomendada (25–35%),
 // raio de giração em arfagem, massas não suspensas por eixo e rigidez dos pneus.
 const G = 9.81, MK = 158, MUN = 25, L = 1.363, H = 0.62, TF = 130, TR = 120;
-const KF = 28000, KR = 30000, KSTOP = 300000, PAS = 70, RW = 0.296, OFFS = 0.03;
+const KF = 28000, KR = 30000, KSTOP = 300000, PAS = 70, RW = 0.296, OFFS = 0.0534;
 const KMH = 1 / 3.6;
 const TT = 1.2, NS = 240;
 
@@ -100,7 +101,7 @@ function model(S) {
 const DS = 0.26, XF = 105, GY = 392, RFm = 296, RRm = 307;          // raios dos pneus: 100/80-17 ≈ 296 mm (RW) e 130/70-17 ≈ 307 mm
 const XR = XF + 1363 * DS, YAF = GY - RFm * DS, YAR = GY - RRm * DS;
 const DX = x => XF + x * DS, DY = h => GY - h * DS, f1 = v => (+v).toFixed(1);
-const HC = [DX(289), DY(820)], OFP = OFFS * 1000 * DS;               // centro da coluna de direção e offset da mesa (px)
+const HC = [DX(315), DY(820)], OFP = OFFS * 1000 * DS;               // centro da coluna de direção e offset da mesa (px)
 const PV0 = [DX(850), DY(440)], U0 = [DX(930), DY(712)], FS0 = [DX(800), DY(400)];
 const LS = Math.hypot(XR - PV0[0], YAR - PV0[1]), FLUG = 0.36;      // balança e posição da orelha do amortecedor
 const SAG0F = 40, SAG0R = 35;                                        // sag da pose desenhada
@@ -346,7 +347,7 @@ function quadro(S, M, svg, $, i, play) {
 let tb = -1;
 
 mountLesson({
-  num: 16, title: 'Suspensão e geometria', prev: '15-freios-e-abs.html', kit: true,
+  num: 16, title: 'Suspensão e geometria', prev: '15-freios-e-abs.html', next: '17-quadro-e-direcao.html', kit: true,
   aria: 'Suspensão dianteira (garfo invertido) e traseira (monoamortecedor) respondendo a uma lomba, e geometria da direção',
   state: {},
   inputs: [
@@ -383,7 +384,7 @@ mountLesson({
     body: { name: 'Massa suspensa', desc: (S, M) => `Quadro, motor, piloto e tudo o que a mola sustenta: ${fmt(M.P.mt - MUN, 0)} kg aproximadamente (158 kg em ordem de marcha + piloto${S.pax ? ' + passageiro' : ''} − ~25 kg de massa não suspensa). A distribuição é próxima de 50/50 (manual do fabricante); o passageiro desloca peso para trás.` },
     tyre: { name: 'Pneu e roda (massa não suspensa)', desc: 'Dianteiro 100/80-17 e traseiro 130/70-17, sem câmara. Calibragem do manual: 25 psi na frente, 28 psi atrás só com o piloto e 32 psi com passageiro. Pneu mole ou duro demais muda a aderência e a resposta da suspensão, além de afetar o ABS (o manual manda manter a calibragem).' },
     sag: { name: 'Sag (afundamento estático)', desc: (S, M) => `É quanto a suspensão afunda só com o peso da moto e do piloto. Regra prática (estimativa): entre 25% e 35% do curso. Aqui: frente ${fmt(M.P.sagF, 0)} mm (${fmt(M.P.sagF / TF * 100, 0)}%) e traseira ${fmt(M.P.sagR, 0)} mm (${fmt(M.P.sagR / TR * 100, 0)}%). Sag pequeno: moto dura e perde contato com o piso; sag grande: sobra pouco curso e bate no fim.` },
-    geo: { name: 'Geometria: caster e trail', desc: (S, M) => `<b>Caster</b>: inclinação do eixo de direção em relação à vertical (valor estimado de ${S.caster}°). <b>Trail</b>: distância entre onde o eixo toca o chão e onde o pneu toca, aqui ${fmt(M.trail, 0)} mm. Mais trail dá estabilidade em reta e direção "pesada"; menos trail deixa a moto ágil, porém mais nervosa. Entre-eixos de 1.363 mm e altura livre de 168 mm (manual).` }
+    geo: { name: 'Geometria: caster e trail', desc: (S, M) => `<b>Caster</b>: inclinação do eixo de direção em relação à vertical (agora ${S.caster}°; o manual da versão carburada dá 26° e 85 mm de trail, e a UG2 não publica). <b>Trail</b>: distância entre onde o eixo toca o chão e onde o pneu toca, aqui ${fmt(M.trail, 0)} mm. Mais trail dá estabilidade em reta e direção "pesada"; menos trail deixa a moto ágil, porém mais nervosa. Entre-eixos de 1.363 mm e altura livre de 168 mm (manual).` }
   },
   model,
   tiles: (S, M) => [['Sag dianteiro', `${fmt(M.P.sagF, 0)} mm (${fmt(M.P.sagF / TF * 100, 0)}%)`], ['Sag traseiro', `${fmt(M.P.sagR, 0)} mm (${fmt(M.P.sagR / TR * 100, 0)}%)`],
@@ -446,7 +447,7 @@ mountLesson({
       <p>A moto se inclina ${fmt(M.pitch, 1)}°: o garfo fica mais vertical e o trail diminui, o que torna a direção mais leve na frenagem. Esse movimento também vai para o ABS: o manual proíbe alterar o curso da suspensão.</p>
       <p class="try">Experimente: leve a desaceleração a 9 m/s² e veja o garfo chegar perto do fim.</p>` },
     { title: 'Geometria e manutenção', text: (S, M) => `
-      <p>O <b>caster</b> (${S.caster}°, estimado) e o <b>offset</b> da mesa definem o <b>trail</b>: aqui ${fmt(M.trail, 0)} mm parado e ${fmt(M.trail2, 0)} mm frenando. Mais trail estabiliza em reta; menos trail deixa a moto mais ágil. O entre-eixos do manual é de 1.363 mm.</p>
+      <p>O <b>caster</b> (${S.caster}°; 26° no manual da versão carburada) e o <b>offset</b> da mesa (o quanto o garfo fica à frente da coluna) definem o <b>trail</b>: aqui ${fmt(M.trail, 0)} mm parado e ${fmt(M.trail2, 0)} mm frenando. Mais trail estabiliza em reta; menos trail deixa a moto mais ágil. O entre-eixos do manual é de 1.363 mm. A <a href="17-quadro-e-direcao.html" style="color:var(--acc)">Aula 17</a> mostra o trail no chão e o que ele faz no equilíbrio.</p>
       <p>Manutenção do manual: <b>óleo, retentor e guarda-pó do garfo juntos a cada 30.000 km</b>, com 210 ml de óleo PRF-001 por perna (garfo USD); limpar as hastes; calibragem de 25 psi (frente) e 28 psi (trás, só piloto) ou 32 psi com passageiro; monoamortecedor na 2ª muesca de fábrica.</p>
       <p class="try">Experimente: mude o caster de 22° a 30° e veja o trail variar.</p>` }
   ],
@@ -460,7 +461,7 @@ mountLesson({
     { q: "Por que o manual da NS200 proíbe alterar o curso da suspensão em uma moto com ABS?", opts: [["Porque o ABS foi calibrado para o comportamento original da moto",1],["Porque a suspensão perde a garantia",0],["Porque o curso não tem efeito algum",0]],
       why: "O manual do ABS cita expressamente: alterações no curso da suspensão prejudicam a função do ABS." }
   ] },
-  notes: '<b>Do manual:</b> garfo invertido Ø33 mm, 210 ml de PRF-001 por perna (versão USD brasileira); mola do garfo com 370 mm livres; monoamortecedor com Nitrox; entre-eixos 1.363 mm; altura livre 168 mm; pneus 100/80-17 e 130/70-17; 25 psi (frente), 28 psi (trás) e 32 psi (com passageiro); óleo, retentor e guarda-pó a cada 30.000 km; torques; não alterar o curso da suspensão (ABS); 2ª muesca de fábrica e curso de 130/120 mm (manual antigo, garfo convencional).<br><b>Estimativas:</b> massa e distribuição, taxas das molas (28 e 30 N/mm), amortecimento (ζ), pré-carga por muesca (100 N), centro de gravidade (0,62 m), caster (26°) e offset (30 mm), faixa de sag de 25–35%, raio de giração em arfagem (0,5 m), massas não suspensas (11 kg na frente, 14 kg atrás), rigidez dos pneus (160 e 190 N/mm) e o formato da lomba (senoidal, 1,5 m de comprimento como a lombada tipo A do CONTRAN).',
+  notes: '<b>Do manual:</b> garfo invertido Ø33 mm, 210 ml de PRF-001 por perna (versão USD brasileira); mola do garfo com 370 mm livres; monoamortecedor com Nitrox; entre-eixos 1.363 mm; altura livre 168 mm; pneus 100/80-17 e 130/70-17; 25 psi (frente), 28 psi (trás) e 32 psi (com passageiro); óleo, retentor e guarda-pó a cada 30.000 km; torques; não alterar o curso da suspensão (ABS); 2ª muesca de fábrica, curso de 130/120 mm, caster de 26° e trail de 85 mm (manual antigo, garfo convencional; o offset de 53,4 mm é calculado deles).<br><b>Estimativas:</b> massa e distribuição, taxas das molas (28 e 30 N/mm), amortecimento (ζ), pré-carga por muesca (100 N), centro de gravidade (0,62 m), faixa de sag de 25–35%, raio de giração em arfagem (0,5 m), massas não suspensas (11 kg na frente, 14 kg atrás), rigidez dos pneus (160 e 190 N/mm) e o formato da lomba (senoidal, 1,5 m de comprimento como a lombada tipo A do CONTRAN).',
   frame: (S, M, dts, svg, $, dt) => {
     const m = model(S);
     let i = 0; const play = tb >= 0;
