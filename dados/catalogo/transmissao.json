@@ -7248,7 +7248,8 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "P04: procurar anúncio do protetor da corrente ou da tampa do pinhão com cotas: ajuda a achar a altura do pinhão"
+    "P04: procurar anúncio do protetor da corrente ou da tampa do pinhão com cotas: ajuda a achar a altura do pinhão",
+    "P91: na moto inteira (nível A), nota 3,0 de três juízes, abaixo da meta de 3,5, nas duas rodadas. O que falta: nervuras por baixo, orelhas de fixação com a forma certa e a alça dos dois parafusos mais angulosa. docs/lotes/conferencia-p91.md"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -10512,7 +10513,7 @@
    "id": "u45.4",
    "nome": "Protetor traseiro da corrente (conjunto) (K8)",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 45, Protetor da corrente e quilha); a função ainda não foi descrita.",
+   "funcao": "Para-lama de trás, sobre a roda, preso por dois braços do lado direito (visto montado nas fotos do site da Bajaj).",
    "noGrafo": false,
    "codigos": [
     {
@@ -10535,7 +10536,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "nome original no catálogo UG2: ASSEMBLY REAR HUGGER COMP(K8)"
+    "nome original no catálogo UG2: ASSEMBLY REAR HUGGER COMP(K8)",
+    "P91: na moto inteira (nível A), nota 3,0 de três juízes, abaixo da meta de 3,5, nas duas rodadas. Motivo: não há foto da peça solta, só montada. O que falta: o encaixe rebaixado dos braços e os vincos de trás. docs/lotes/conferencia-p91.md"
    ],
    "catalogoUg2": {
     "prancha": "45",
