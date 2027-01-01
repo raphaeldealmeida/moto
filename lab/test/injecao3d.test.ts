@@ -4,6 +4,8 @@ import { ficha } from '../src/catalogo';
 import { fato } from '../src/fatos';
 import { norma, sub, type Forma, type V3 } from '../src/pecas/freio-d';
 import { anguloBoia, geometriaInjecao, refInjecao } from '../src/pecas/injecao';
+import { noTanque } from '../src/pecas/inj-tanque';
+import { pecasDoGlb } from './glb';
 import { grafo } from '../src/pecas/grafo';
 import { geometriaDe } from '../src/pecas/todas';
 import { refTrem } from '../src/pecas/trem-forca';
@@ -45,7 +47,7 @@ describe('injeção em 3D (P10.5)', () => {
     }
     for (const id of ['injecao.borboleta_diametro', 'injecao.bomba_flange_diametro', 'injecao.bomba_x', 'injecao.caixa_filtro_x']) {
       const f = fato(id);
-      expect(f.metodo, id).toBe('suposicao');
+      expect(f.metodo, id).toBe(id.startsWith('injecao.bomba') ? 'foto-calibrada' : 'suposicao');
       expect(f.faixa[1], id).toBeGreaterThan(f.faixa[0]);
     }
   });
@@ -84,14 +86,15 @@ describe('injeção em 3D (P10.5)', () => {
 
   it('a bomba fica no fundo do tanque (a flange na posição do fato), e a mangueira vai dela ao injetor', () => {
     expect(r.flange[0]).toBeCloseTo(valor('injecao.bomba_x'), 12);
-    // A flange está no plano do fundo da caixa do tanque.
-    const rel = sub(r.flange, r.tanque);
-    expect(rel[0] * r.zTanque[0] + rel[2] * r.zTanque[2]).toBeCloseTo(-0.1, 12);
+    // A flange está na sede da bomba do tanque detalhado (P98): o fato e a malha dão o mesmo lugar.
+    const sede = pecasDoGlb('../public/pecas/detalhado/tanque-interno.glb').get('sede_bomba')!, p: V3[] = []; for (let i = 0; i < sede.length; i += 3) p.push(noTanque([sede[i], sede[i + 1], sede[i + 2]]));
+    const meio = [0, 1, 2].map((k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2000);
+    expect(r.flange[0]).toBeCloseTo(r.corpo[0] + meio[0], 2.5); expect(r.flange[2]).toBeCloseTo(r.corpo[2] + meio[1], 2);
     const corpoBomba = centro(geo('injecao.bomba').formas[1]);
     expect(corpoBomba[2]).toBeGreaterThan(r.flange[2]);                  // a bomba fica para dentro do tanque
     const mg = tubo('injecao.mangueira_combustivel');
     expect(dist(mg[0], r.flange)).toBeLessThan(0.04);
-    expect(dist(mg.at(-1)!, r.injetor)).toBeLessThan(0.04);
+    expect(dist(mg.at(-1)!, r.injetor)).toBeLessThan(0.05);   // a mangueira segue os GLB, em que o corpo de borboleta está deitado; na forma simples ele é inclinado
     // A ECU fica sob o banco, atrás da caixa do filtro; o cabo vai da manopla direita à polia.
     expect(r.ecu[0]).toBeLessThan(r.caixaFiltro[0] - r.dimsCaixa[0] / 2);
     const cabo = tubo('injecao.cabo_acelerador');

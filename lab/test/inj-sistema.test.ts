@@ -5,18 +5,21 @@ import { entradaConsumo } from '../src/parametros';
 import { CILINDRO, INDICE_MOLA_INJ, KMH_MAX, KMH_MIN, movimento, NOMES_INJ, PARTES_INJ, posMolaInj, regime, type Movimento } from '../src/pecas/inj-viva';
 import { A, consumo, DURA, instante, LENTA, PARADA, regimeDe, type Historia } from '../src/ui/inj/conta';
 import { BIELA, EIXO_VIRA, FORA, MANIVELA, PINO } from '../src/ui/inj/pecas';
-import { ehBraco, giroDaBoia, PIVO_BOIA, posta, separar } from '../src/ui/inj/separar';
-import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
+import { DO_TANQUE, giroDoSensor, nivelDe, NO_MODULO, noModulo, noTanque, lisa, MANGUEIRA } from '../src/pecas/inj-tanque';
+import { dentroDaCaixa, DUTO_AR, NOMES_CAIXA, PAPEL } from '../src/pecas/inj-caixa';
+import { posta, separar } from '../src/ui/inj/separar';
+import { dentro, pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
-const bruto = new Map((['injetor', 'corpo', 'bomba', 'motor'] as const).flatMap((a) => [...pecasDoGlb(`../public/pecas/detalhado/inj-${a}.glb`)]));
-const parte = (t: Float64Array, sim: boolean) => { const l: number[] = []; for (let i = 0; i < t.length; i += 9) if (ehBraco((t[i] + t[i + 3] + t[i + 6]) / 3, (t[i + 1] + t[i + 4] + t[i + 7]) / 3) === sim) l.push(...t.subarray(i, i + 9)); return Float64Array.from(l); };
+/** As peças que a página desenha: as de inj-bomba.glb que vão com o módulo, as que ligam a bomba ao tanque e o tanque detalhado, já no referencial dos GLB da injeção. */
+const arq = (a: string) => pecasDoGlb(`../public/pecas/detalhado/${a}.glb`), TANQUE = [...arq('tanque-interno')].map(([n, t]): [string, Float64Array] => { const o = new Float64Array(t.length); for (let i = 0; i < t.length; i += 3) o.set(noTanque([t[i], t[i + 1], t[i + 2]]), i); return [`tanque_${n}`, o]; });
+const bruto = new Map([...['injetor', 'corpo', 'motor'].flatMap((a) => [...arq(`inj-${a}`)]), ...[...arq('inj-bomba')].filter(([n]) => NO_MODULO.has(n)), ...arq('inj-tanque'), ...arq('inj-caixa'), ...TANQUE]);
 const molaEm = (ab: number) => { const v = posMolaInj(ab), t = new Float64Array(INDICE_MOLA_INJ.length * 3); INDICE_MOLA_INJ.forEach((i, k) => { for (let c = 0; c < 3; c++) t[k * 3 + c] = v[i * 3 + c]; }); return t; };
-interface Estado { m: Movimento; u?: number; regulador?: number; erro?: Record<string, P> }
+interface Estado { m: Movimento; u?: number; regulador?: number; litros?: number; erro?: Record<string, P> }
 function triangulos(nome: string, e: Estado): Float64Array {
-  const t = (nome === 'inj_mola' ? molaEm(e.m.agulha) : bruto.get(nome)!).slice(), { a, eixo, centro, o, escala } = posta(nome, e.m, e.u ?? 0, e.m.fase / 40, e.regulador ?? 0), c = Math.cos(a), s = Math.sin(a), erro = e.erro?.[nome] ?? [0, 0, 0];
+  const t = (nome === 'inj_mola' ? molaEm(e.m.agulha) : bruto.get(nome)!).slice(), { a, eixo, centro, o, escala } = posta(nome.startsWith('tanque_') ? 'tanque' : nome, e.m, e.u ?? 0, e.m.fase / 40, e.regulador ?? 0, e.litros), c = Math.cos(a), s = Math.sin(a), erro = e.erro?.[nome] ?? [0, 0, 0];
   for (let i = 0; i < t.length; i += 3) {
     const x = t[i] - centro[0], y = (t[i + 1] - centro[1]) * escala, z = t[i + 2] - centro[2], q = eixo === 'z' ? [c * x - s * y, s * x + c * y, z] : [x, c * y - s * z, s * y + c * z];
-    for (let k = 0; k < 3; k++) t[i + k] = q[k] + centro[k] + o[k] + erro[k];
+    const w = q.map((v, k) => v + centro[k] + o[k]) as P, g = NO_MODULO.has(nome) ? noModulo(w) : w; for (let k = 0; k < 3; k++) t[i + k] = g[k] + erro[k];
   }
   return t;
 }
@@ -27,7 +30,7 @@ function pares(e: Estado, nomes: string[], com = nomes): string[] {
   for (const a of nomes) for (const b of com) { const k = [a, b].sort().join(' × '); if (a === b || vistos.has(k)) continue; vistos.add(k); const n = cruza(S.get(a)!, S.get(b)!); if (n > LASCAS) out.push(`${k}: ${n}`); }
   return out;
 }
-const SOLIDAS = NOMES_INJ.filter((n) => !PARTES_INJ[n].gas && !FORA.has(n)), R = regime(KMH_MAX);
+const SOLIDAS = [...new Set([...NOMES_INJ, ...DO_TANQUE, ...NOMES_CAIXA])].filter((n) => bruto.has(n) && !PARTES_INJ[n]?.gas && n !== 'gasolina' && !FORA.has(n) || n === 'inj_mola'), CASCO = TANQUE.map(([n]) => n), R = regime(KMH_MAX);
 
 describe('injeção no molde: os números são os de antes', () => {
   const e = entradaConsumo();
@@ -51,16 +54,40 @@ describe('injeção no molde: o que passou a se mexer não atravessa nada', () =
   it('o regulador abre e fecha sem furar o corpo dele', () => {
     for (const regulador of [0, 0.5, 1]) expect(pares({ m: movimento(0, R), regulador }, ['regulador_esfera', 'regulador_mola'], ['regulador', 'regulador_esfera', 'regulador_mola'])).toEqual([]);
   });
-  it('o braço da boia desce com o nível sem bater no tanque nem na bomba', () => {
-    const braco = parte(bruto.get('boia')!, true), outras = ['tanque', 'bomba_motor', 'bomba_flange', 'bomba_corpo'].filter((n) => bruto.has(n));
-    expect(braco.length).toBeGreaterThan(0); expect(outras).toContain('tanque');
-    for (const cheio of [1, 0.66, 0.33, 0]) {
-      const t = braco.slice(), a = giroDaBoia(cheio), c = Math.cos(a), s = Math.sin(a);
-      for (let i = 0; i < t.length; i += 3) { const x = t[i] - PIVO_BOIA[0], y = t[i + 1] - PIVO_BOIA[1]; t[i] = PIVO_BOIA[0] + c * x - s * y; t[i + 1] = PIVO_BOIA[1] + s * x + c * y; }
-      const B = solido(t, 0.12, 2);
-      for (const n of outras) expect(cruza(B, solido(bruto.get(n)!, 0.12, 2)), `${n} com o tanque em ${cheio}`).toBeLessThanOrEqual(LASCAS);
+  it('o braço do sensor acompanha o nível sem bater no tanque nem na bomba', () => {
+    const outras = [...CASCO, ...SOLIDAS.filter((n) => NO_MODULO.has(n)), 'sensor_base'];
+    for (const litros of [12, 9, 6, 4, 2, 0]) expect(pares({ m: movimento(0, R), litros }, ['sensor_braco'], outras), `${litros} L`).toEqual([]);
+    for (let l = 0.5; l <= 12; l += 0.5) expect(giroDoSensor(l)).toBeGreaterThanOrEqual(giroDoSensor(l - 0.5));
+  }, 60000);
+  it('a bomba, a placa dela, o sensor e a mangueira não atravessam o tanque (P98)', () => {
+    // As roscas encostam: o parafuso na sede e as porcas nos prisioneiros são o encaixe.
+    const fora = new Set(['parafusos_bomba × tanque_sede_bomba', 'sensor_base × tanque_prisioneiros']);
+    expect(pares({ m: movimento(150, R) }, SOLIDAS, [...CASCO, ...SOLIDAS]).filter((x) => !fora.has(x.split(':')[0]))).toEqual([]);
+  }, 60000);
+  it('a gasolina fica dentro do tanque em todos os níveis, e o nível sobe com os litros', () => {
+    const g = bruto.get('gasolina')!; let v = 0, alto = -Infinity; for (let i = 0; i < g.length; i += 9) { v += (g[i] * (g[i + 4] * g[i + 8] - g[i + 5] * g[i + 7]) - g[i + 1] * (g[i + 3] * g[i + 8] - g[i + 5] * g[i + 6]) + g[i + 2] * (g[i + 3] * g[i + 7] - g[i + 4] * g[i + 6])) / 6; alto = Math.max(alto, g[i + 1], g[i + 4], g[i + 7]); }
+    expect(Math.abs(v) / 1e6).toBeGreaterThan(12.8); expect(Math.abs(v) / 1e6).toBeLessThan(13.8); expect(nivelDe(12)).toBeLessThan(alto);   // o oco desenhado leva os 12 litros e sobra um pouco
+    for (const n of ['tanque_casco_cima', 'tanque_casco_baixo']) { const a = solido(g, 0, 3), b = solido(bruto.get(n)!, 0, 4); expect(cruza(a, b), n).toBe(0); }
+    for (let l = 0.5; l <= 12; l += 0.5) expect(nivelDe(l)).toBeGreaterThan(nivelDe(l - 0.5));
+    // O volume abaixo de cada nível é o dos litros: pontos de 5 mm no oco.
+    const S = solido(g, 0, 9), ys: number[] = [], min = S.min, max = S.max; for (let x = min[0] + 2.5; x < max[0]; x += 5) for (let y = min[1] + 2.5; y < max[1]; y += 5) for (let z = min[2] + 2.5; z < max[2]; z += 5) if (dentro(S, x, y, z)) ys.push(y);
+    for (const l of [3, 6, 9, 12]) expect((ys.filter((y) => y < nivelDe(l)).length * 125) / 1e6, `${l} L`).toBeCloseTo(l, 0);
+  }, 60000);
+  it('o tubo de ligação da caixa do filtro veste a boca do corpo de borboleta (P97)', () => {
+    const lim = (n: string, k: number, f: (p: P) => boolean = () => true) => { const t = bruto.get(n)!; let a = Infinity, b = -Infinity; for (let i = 0; i < t.length; i += 3) { const p: P = [t[i], t[i + 1], t[i + 2]]; if (f(p)) { a = Math.min(a, p[k]); b = Math.max(b, p[k]); } } return [a, b]; };
+    const boca = lim('corpo_borboleta', 0)[0], tubo = lim('tubo_ligacao', 0)[1]; expect(tubo - boca).toBeGreaterThan(2); expect(tubo - boca).toBeLessThan(6);
+    const raio = (n: string, f: (p: P) => boolean, qual: 'min' | 'max') => { const t = bruto.get(n)!; let r = qual === 'min' ? Infinity : 0; for (let i = 0; i < t.length; i += 3) if (f([t[i], t[i + 1], t[i + 2]])) r = Math[qual](r, Math.hypot(t[i + 1], t[i + 2])); return r; };
+    const fora = raio('corpo_borboleta', (p) => p[0] < -31.5, 'max'), dentro_ = raio('tubo_ligacao', (p) => p[0] > -33, 'min'); expect(dentro_ - fora).toBeGreaterThan(0); expect(dentro_ - fora).toBeLessThan(1.5);
+  });
+  it('o ar passa por dentro do duto, atravessa o papel e sai pelo tubo de ligação (P97)', () => {
+    const S = Object.fromEntries(['caixa_baixo', 'tampa', 'duto', 'tubo_ligacao', 'elemento_quadro'].map((n) => [n, solido(bruto.get(n)!, 0, 4)]));
+    for (const lado of [1, -1]) {
+      const pts = lisa([...DUTO_AR.map(([x, y, z]): P => [x, y + 5 * lado, z]), ...dentroDaCaixa(lado)]);
+      for (const q of pts.slice(1)) for (const [n, s] of Object.entries(S)) expect(dentro(s, ...q), `${n} em ${q.map(Math.round).join()}`).toBe(false);
+      const papel = pts.filter((q) => q[1] > PAPEL[0] && q[1] < PAPEL[1] && q[0] < -100); expect(papel.length).toBeGreaterThan(2); for (const q of papel) { expect(Math.abs(q[2])).toBeLessThan(60); expect(Math.abs(q[0] + 142)).toBeLessThan(70); }
     }
-  }, 30000);
+  });
+  it('o que corre na mangueira corre por dentro dela', () => { const S = solido(bruto.get('gas_mangueira')!, 0, 4); for (const q of lisa(MANGUEIRA).slice(1, -1)) expect(dentro(S, ...q), q.join()).toBe(true); });
   it('o virabrequim e a biela desenhados: o pino do pistão fica a uma biela do pino do virabrequim, sem sair do cilindro', () => {
     for (let fase = 0; fase < 720; fase += 3) {
       const a = (fase * Math.PI) / 180, yP = PINO[1] - movimento(fase, R).pistao, px = EIXO_VIRA[0] + MANIVELA * Math.sin(a), py = EIXO_VIRA[1] + MANIVELA * Math.cos(a);
@@ -68,8 +95,11 @@ describe('injeção no molde: o que passou a se mexer não atravessa nada', () =
       expect(yP - 8).toBeGreaterThan(EIXO_VIRA[1] + 33);   // o disco (raio 33) não alcança o pistão
     }
   });
-  it('separando, em três pontos do caminho, nada atravessa nada', () => {
-    for (const u of [0.25, 0.5, 0.75, 1, 0.08, 0.42, 0.67, 0.92]) expect(pares({ m: movimento(150, regime(0)), u }, SOLIDAS), `separar ${u}`).toEqual([]);
+  it('separando, em oito pontos do caminho, nada atravessa nada', () => {
+    // O tanque sobe primeiro (até 0,3): nesse trecho a bomba e a tela passam pela boca do fundo, e o sensor, pela de cima, o que na moto se faz com a peça torta na mão. Só esses pares ficam de fora.
+    const boca = (x: string) => /tanque_/.test(x) && SOLIDAS.some((n) => (NO_MODULO.has(n) || n.startsWith('sensor_b')) && x.includes(n));
+    // A abraçadeira do tubo de ligação sai com o parafuso solto, aberta: passa por cima do ressalto da borracha.
+    for (const u of [0.25, 0.5, 0.75, 1, 0.08, 0.42, 0.67, 0.92]) expect(pares({ m: movimento(150, regime(0)), u }, SOLIDAS, [...SOLIDAS, 'tanque_casco_cima', 'tanque_casco_baixo', 'tanque_sede_bomba', 'tanque_ponte']).filter((x) => (u >= 0.3 || !boca(x)) && !/^abracadeira_tubo_\d × tubo_ligacao/.test(x)), `separar ${u}`).toEqual([]);
   }, 120000);
   it('o teste acusa: uma peça forçada para dentro de outra durante a separação', () => {
     const d = separar('inj_agulha', 0.5), n = separar('inj_sede', 0.5);

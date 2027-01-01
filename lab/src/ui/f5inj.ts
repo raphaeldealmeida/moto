@@ -13,6 +13,7 @@ import { configTeste, entradaAceleracao, entradaConsumo, valor } from '../parame
 import { geometriaEletrica } from '../pecas/eletrica';
 import { esc, geometriaFreioD, soma, sub, unit, type Geometria, type V3 } from '../pecas/freio-d';
 import { anguloBoia, geometriaInjecao, refInjecao } from '../pecas/injecao';
+import { geometriaDaMalha } from '../pecas/simples-da-malha';
 import { bielaEm, geometriaTrem, refTrem } from '../pecas/trem-forca';
 import { peca } from '../pecas/grafo';
 import { ABERTURA_MAX as GRAUS_MAX, CAMINHOS, caminhoCabo, COR_GAS, COTAS_INJ, CURSO, gota, grausPorMs, INDICE_MOLA_INJ, inicioJato, KMH_MAX, KMH_MIN, movimento, noInjetor, PARTES_INJ, posMolaInj, poseInj, regime, tempoDoCiclo, VALVULAS, VAZAO_ABERTO, type ArquivoInj, type P3, type Regime } from '../pecas/inj-viva';
@@ -25,7 +26,7 @@ const PERGUNTAS = [
   'A bomba entrega 110 ml em 10 s. Quantas vezes isso é o que o motor queima em estrada? Para onde vai o resto?',
   'Em cruzeiro a 80 km/h, o cilindro enche quanto do seu volume de ar? A borboleta está mais perto de fechada ou de aberta?',
 ];
-const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim', 'motor.pistao', 'motor.biela', 'quadro.tanque', 'eletrica.bateria', 'eletrica.rotor']);
+const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim', 'motor.pistao', 'motor.biela', 'eletrica.bateria', 'eletrica.rotor']);
 const ABERTURA_MAX = (80 * Math.PI) / 180;           // borboleta toda aberta (desenho)
 
 export function montarF5Inj(el: HTMLElement, arg = '') {
@@ -75,6 +76,7 @@ export function montarF5Inj(el: HTMLElement, arg = '') {
   const ctx = (g: Geometria): Geometria => ({ ...g, contexto: true, explosao: [0, 0, 0] });
   const geos: Geometria[] = [
     ...[...geometriaTrem(), ...geometriaFreioD(), ...geometriaEletrica()].filter((g) => CONTEXTO.has(g.id)).map(ctx),
+    ...geometriaDaMalha().filter((g) => g.id === 'u41.1').map((g) => ctx({ ...g, id: 'quadro.tanque' })),   // as formas simples do tanque da UG2, onde a bomba fica
     ...geometriaInjecao(),
   ];
   for (const g of geos) {
@@ -646,7 +648,7 @@ function montarDentro(el: HTMLElement) {
   convite.addEventListener('click', () => { volta.comecar(); palco.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 
   const base = import.meta.env.BASE_URL, cotas = h('details', { class: 'fatos' });
-  cotas.innerHTML = '<summary>De onde vem cada medida e cada número (e o que é suposto)</summary><table><tbody>' + COTAS_INJ.map((c) => `<tr><td>${c.o}<br><small>${c.fonte}</small></td><td>${c.valor}</td><td><span class="selo ${c.origem === 'manual' ? 'oficial' : 'estimado'}">${c.origem}</span></td></tr>`).join('')
+  cotas.innerHTML = '<summary>De onde vem cada medida e cada número (e o que é suposto)</summary><table><tbody>' + COTAS_INJ.filter((c) => !c.nova).map((c) => `<tr><td>${c.o}<br><small>${c.fonte}</small></td><td>${c.valor}</td><td><span class="selo ${c.origem === 'manual' ? 'oficial' : 'estimado'}">${c.origem}</span></td></tr>`).join('')
     + '</tbody></table><p class="nota">As cores da borboleta, da agulha, da sede, das molas, da roda da bomba e das válvulas são do desenho. As partes pretas, brancas e de alumínio têm a cor das fotos. O cabeçote, o cilindro, o escape e a central têm forma simples.</p>';
   const refs = h('details', { class: 'fatos referencias' }), fig = (a: string, l: string) => `<figure><img loading="lazy" src="${base}pecas/${a}" alt="${l}"><figcaption>${l}</figcaption></figure>`;
   refs.innerHTML = '<summary>Imagens de referência</summary><div class="figs">' + fig('injecao-sensores-atuadores.jpg', 'Manual de serviço da FI ABS, cap. 5: sensores e atuadores') + fig('injecao-bomba-aisan.jpg', 'Nota de treinamento da FI: bomba no tanque e filtro de sucção') + fig('injecao-localizacao.jpg', 'Manual de serviço da FI ABS: onde fica cada peça') + '</div>';

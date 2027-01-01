@@ -17,7 +17,7 @@ import { pagina, trilho, type Agora, type Quadro, type QuadroDaVista } from './s
 
 /** O que a página guarda além do que é do molde. */
 const daInj = () => ({ relogio: 0, corre: 0, kmh: PARADA as number, alvo: PARADA as number, fase: 40, lenta: LENTA as number, litros: TANQUE_L, marcha: 6, kmhConsumo: 80, i: instante('encontro', 0) });
-type Sub = 'tudo' | 'injetor' | 'bomba';
+type Sub = 'tudo' | 'injetor' | 'bomba' | 'caixa';
 
 export function montarF5Injeta(el: HTMLElement, arg = '') {
   const pg = pagina<VerI, Sub, ReturnType<typeof daInj>>(el, DEFINICAO, { inicio: { modo: 'entender', passo: 0 }, palco: { chao: 0, perto: 0.012, longe: 16, pisoFundo: false, sombraMeia: 0.6, sombraCentro: [0, 0.6, -0.75] }, estado: daInj() }), { est, estado, livreDoPasso, poe } = pg;
@@ -72,7 +72,7 @@ export function montarF5Injeta(el: HTMLElement, arg = '') {
 
   // ---------- Desenho ----------
   const LISTA: Record<Historia, Lista> = { encontro: 'tubo', sobra: 'sobra', agulha: 'injetor', punho: 'punho', central: 'central', ciclo: 'ciclo' };
-  const LIVRE: Record<VerI, Lista> = { tudo: 'tudo', ar: 'tudo', gasolina: 'tudo', comando: 'central', evap: 'evap', tubo: 'tubo', corpo: 'corpo', injetor: 'injetor', bomba: 'sobra', ciclo: 'ciclo' };
+  const LIVRE: Record<VerI, Lista> = { tudo: 'tudo', ar: 'ar', gasolina: 'tudo', comando: 'central', evap: 'evap', tubo: 'tubo', corpo: 'corpo', injetor: 'injetor', bomba: 'sobra', ciclo: 'ciclo' };
   const olhar = (): VerI => (livreDoPasso() ? (estado.corte ? (estado.corte as VerI) : estado.ver) : passo().ver!);
   function pintar({ dt, indo, vista }: QuadroDaVista) {
     const lv = livreDoPasso(), o = olhar(), h_ = historia(), x = estado.i, r = regimeDe(x.kmh), mov = movimento(volta(x.fase), r); mov.borboleta = x.borboleta; mov.agulha = x.agulha;
@@ -81,7 +81,7 @@ export function montarF5Injeta(el: HTMLElement, arg = '') {
       dt, quente: estado.quente, olhar: noProc ? 'tudo' : o, abre: estado.sepAlvo, foco: estado.foco, mover: noProc ? estado.mover : {}, selecionada: estado.selecionada, lista, regime: r, mov,
       fase: x.fase, entupido: h_ === 'agulha' && estado.eSe, agulha: x.agulha, comando: x.comando, bobina: x.bobina, jato: h_ === 'agulha' && estado.eSe ? 'nao' : h_ === 'punho' ? 'nao' : h_ === 'agulha' || h_ === 'sobra' || h_ === 'central' ? 'solto' : 'ciclo',
       ar: h_ === 'encontro' || h_ === 'ciclo' || (lv && (o === 'ciclo' || o === 'tubo')) ? 'ciclo' : 'continuo', enche: x.enche, regulador: x.regulador, retorno: x.retorno, sinais: x.sinais, muda: x.muda, ordem: x.ordem, semSobra: (h_ === 'encontro' || h_ === 'ciclo') && x.fase < inicioJato(r), zero: h_ === 'ciclo' ? inicioJato(r) - ANTES_DO_JATO : 0, punho: x.punho, gira: x.gira && estado.tocando && !indo,
-      litros: h_ === 'sobra' ? Math.min(estado.litros, 6) : estado.litros, setas: !indo && vista !== 'lado', relogio: estado.corre,
+      litros: h_ === 'sobra' ? Math.min(estado.litros, 4) : estado.litros, setas: !indo && vista !== 'lado', relogio: estado.corre,
     });
   }
   function porCima({ indo, vista }: QuadroDaVista) {

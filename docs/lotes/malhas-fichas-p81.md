@@ -498,10 +498,7 @@ Sem ficha: fluido_reserva, bracadeira_reserva.
 
 | Malha | Fichas |
 |---|---|
-| boia | p42.6, injecao.boia |
 | bomba_tela | injecao.tela_bomba |
-| mangueira | injecao.mangueira_combustivel, u18.3 |
-| engate | injecao.mangueira_combustivel, u18.3 |
 | bomba_flange | injecao.bomba |
 | bomba_carcaca | injecao.bomba |
 | bomba_motor | injecao.bomba |
@@ -515,10 +512,31 @@ Sem ficha: fluido_reserva, bracadeira_reserva.
 | fio_vermelho | injecao.bomba |
 | fio_preto | injecao.bomba |
 | fio_branco | injecao.bomba |
-| parafusos_bomba | u41.8 |
-| placa_bomba | u41.7 |
 
-Sem ficha: tanque, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
+Sem ficha: placa_bomba, parafusos_bomba, tanque, boia, engate, mangueira, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
+
+## inj-caixa.glb
+
+| Malha | Fichas |
+|---|---|
+| respiro_presilhas | u19.7, injecao.caixa_filtro_ar, u19.5 |
+| dreno_presilha | u19.10, injecao.caixa_filtro_ar |
+| abracadeira_tubo_1 | u19.8, injecao.caixa_filtro_ar |
+| abracadeira_tubo_2 | u19.8, injecao.caixa_filtro_ar |
+| caixa_baixo | injecao.caixa_filtro_ar |
+| caixa_buchas | injecao.caixa_filtro_ar |
+| tampa | injecao.caixa_filtro_ar |
+| duto | injecao.caixa_filtro_ar |
+| parafusos_caixa | injecao.caixa_filtro_ar, u19.2 |
+| junta_cima | injecao.caixa_filtro_ar, u19.4 |
+| elemento_quadro | injecao.caixa_filtro_ar, u19.3 |
+| elemento_papel | injecao.caixa_filtro_ar, u19.3 |
+| junta_baixo | injecao.caixa_filtro_ar, u19.4 |
+| tubo_ligacao | injecao.caixa_filtro_ar, u19.11 |
+| respiro_tubo | injecao.caixa_filtro_ar, u19.6, u19.5 |
+| dreno_tubo | injecao.caixa_filtro_ar, u19.9 |
+
+Sem ficha: nenhuma.
 
 ## inj-corpo.glb
 
@@ -578,6 +596,18 @@ Sem ficha: adaptador, gas_injetor, gas_adaptador.
 | sonda | u20.14 |
 
 Sem ficha: cabecote, valvula_admissao, valvula_escape, cilindro, pistao, tubo_escape, rotor, sensor_virabrequim, central.
+
+## inj-tanque.glb
+
+| Malha | Fichas |
+|---|---|
+| sensor_base | p42.6, injecao.boia |
+| sensor_braco | p42.6, injecao.boia |
+| mangueira | injecao.mangueira_combustivel, u18.3 |
+| parafusos_bomba | u41.8 |
+| placa_bomba | u41.7 |
+
+Sem ficha: gasolina, gas_mangueira.
 
 ## oleo-bomba.glb
 

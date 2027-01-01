@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { PECAS_EMBREAGEM } from '../src/pecas/embreagem';
+import { refInjecao } from '../src/pecas/injecao';
 import { todasGeometrias } from '../src/pecas/todas';
 import { valor } from '../src/parametros';
 import { aoSepararNaMoto, malha, v3 } from '../src/ui/tres';
@@ -37,5 +38,9 @@ describe('separar as peças na moto inteira', () => {
     const alto = (id: string, f: number) => { const p = pecas.get(id)!; return [p.caixa.min.y + p.dir.y * f, p.caixa.max.y + p.dir.y * f]; };
     for (const f of [0.25, 0.5, 1]) { expect(alto('p42.2', f)[1]).toBeGreaterThan(alto('u41.1', f)[1]); expect(alto('injecao.bomba', f)[0]).toBeLessThan(alto('u41.1', f)[0]); }
     expect(alto('p42.2', 1)[0]).toBeGreaterThan(alto('u41.1', 1)[1]); expect(alto('injecao.bomba', 1)[1]).toBeLessThan(alto('u41.1', 1)[0]);
+  });
+  it('a boia sai pela abertura de cima do tanque: vista do tanque, anda no eixo da abertura e acaba acima dele (P98)', () => {
+    const boia = pecas.get('injecao.boia')!, tanque = pecas.get('u41.1')!, anda = boia.dir.clone().sub(tanque.dir), eixo = v3(refInjecao().zTanque);
+    expect(anda.clone().normalize().dot(eixo)).toBeGreaterThan(0.9995); expect(boia.caixa.min.y + boia.dir.y).toBeGreaterThan(tanque.caixa.max.y + tanque.dir.y);
   });
 });

@@ -83,7 +83,7 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
     id: 'abs.sensor_t', cor: '#2a2a2a', explosao: soma(esc(Yl, 0.1), [0.04, 0, -0.06]), rotulo: soma(pSensor, [0.03, 0, -0.04]),
     formas: [
       { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.0045, comprimento: 0.02 },
-      { tipo: 'tubo', raio: 0.0025, pontos: [saida, naBalanca(0.2, 0.05, 0.1), naBalanca(0.6, 0.045, 0.085), naBalanca(0.95, 0.05, 0.08), [0.6, -0.1, 0.53], [0.7, -0.088, 0.612], [0.765, -0.05, 0.69], [0.805, 0, 0.697], ...naBoca(r.abs, -6)] },
+      { tipo: 'tubo', raio: 0.0025, pontos: [saida, naBalanca(0.2, 0.05, 0.1), naBalanca(0.6, 0.045, 0.085), naBalanca(0.95, 0.05, 0.08), [0.6, -0.1, 0.53], [0.7, -0.088, 0.612], [0.757, -0.092, 0.655], [0.812, -0.088, 0.676], [0.842, -0.06, 0.68], [0.845, -0.02, 0.68], [0.845, 0.02, 0.679], ...naBoca(r.abs, -6)] },
     ],
   });
 

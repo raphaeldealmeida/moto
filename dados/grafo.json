@@ -1414,9 +1414,12 @@
       "sistema": "sis.injecao",
       "nivel": "L1",
       "fatos": [
-        "injecao.caixa_filtro_x"
+        "injecao.caixa_filtro_x",
+        "injecao.elemento_filtro_comprimento",
+        "injecao.elemento_filtro_largura",
+        "injecao.elemento_filtro_altura"
       ],
-      "funcao": "Caixa com o elemento de papel: o ar entra pelo snorkel, passa pelo filtro e sai pelo duto até o corpo de borboleta."
+      "funcao": "Caixa com o elemento de papel: o ar entra pelo duto da tampa, atravessa o filtro de cima para baixo e sai pelo tubo de ligação até o corpo de borboleta."
     },
     {
       "id": "injecao.ecu",

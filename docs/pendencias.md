@@ -115,8 +115,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
 | P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | aberta |
 | P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | feito (31/12/2026) |
-| P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | aberta |
-| P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | aberta |
+| P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | feito (01/01/2027); duto curto, ver P99 |
+| P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | feito (01/01/2027) |
+| P99 | Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar, que disputam o mesmo espaço | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1093,6 +1094,9 @@ As duas entraram na moto inteira em 31/12/2026 (abaixo).
 
 ## P97: caixa do filtro de ar em 3D detalhado
 
+**Feito (01/01/2027), com ressalva:** caixa DT581064 em 16 malhas (`ref/blender/caixa_ar_ug2.py`, `inj-caixa.glb`) em `#F5-INJ`, em `#MOTO` e nas fichas, com vista explodida na ordem da prancha 19 e o ar passando pelo duto, pelo elemento e pelo tubo. 17 fotos registradas; escala por elementos paralelos (BMC e K&N, 175 × 160 mm). Juízes às cegas: 3,6 no geral; caixa 3,9, elemento 3,8 e **tampa com duto 3,0, abaixo da meta**, porque o duto foi encurtado uns 25 % para não atravessar a unidade do ABS (P99). Só verificação. Teste `lab/test/inj-vizinhos.test.ts`.
+**Sem conferir:** a folga com o quadro, que não existe como peça; cabos elétricos do modelo simples que passavam pela caixa. Os anúncios não citam o código DT581064; a forma bate com a prancha 19.
+
 **Pedido do dono (31/12/2026):** modelo 3D da DT581064.
 **Ler:** prancha 19 da UG2 (`lab/public/catalogo/fotos/ug2-19.jpg`); ficha `injecao.caixa_filtro_ar`; `lab/src/pecas/injecao.ts` (`caixaFiltro`); `SOLTAS` em `lab/src/ui/inj/cena.ts`; `ref/blender/solidos.py` e `inj_ug2.py`; `docs/lotes/regua-juizes.md`; skills `referencias` e `mecanismo-vivo`.
 **Situação:** na página da injeção, na moto inteira e na ficha ela é uma caixa de 200 × 180 × 160 mm com outra menor, de tamanho, forma e lugar supostos (`injecao.caixa_filtro_x`). A ficha só tem desenho.
@@ -1121,6 +1125,9 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P98: tanque detalhado na página da injeção
 
+**Feito (01/01/2027):** o tanque da UG2 está em todas as vistas de `#F5-INJ` (`inj-tanque.glb`, `ref/blender/inj_tanque.py`), com a bomba na sede, o sensor na abertura, a mangueira nova e a gasolina na forma de dentro (aproximada, como a página diz). Dois juízes às cegas preferiram o novo, 4 a 2 e 4 a 1. `injecao.bomba_x` foi de 0,72 (suposto) a 0,848 m, pela sede do tanque. Em `#MOTO` a boia sai pela abertura de cima. Só verificação.
+**Sobra conhecida:** a placa da bomba entra até uns 7 mm nos parafusos das mangueiras do ABS (P99).
+
 **Pedido do dono (31/12/2026):** em `#F5-INJ`, com "O que ver" em "O caminho do ar e da gasolina", o tanque transparente não parece um modelo 3D detalhado.
 **Ler:** `lab/src/ui/inj/cena.ts` (opacidade do `tanque`, gasolina `nivel`), `pecas.ts` e `separar.ts`; `ref/blender/inj_ug2.py` (malha `tanque` e a bomba) e `tanque_ug2.py`; a entrada `tanque-interno` em `lab/src/ui/pecas-soltas.ts`; a parte do tanque na P92.
 **Situação:** o tanque da página é uma caixa de cantos redondos, aberta em cima, de 218 × 118 × 86 mm, feita só para o corte da bomba. O tanque detalhado da UG2 já existe (`tanque-interno.glb`, ficha `u41.1`), com uns 440 × 296 × 259 mm, e não é usado aqui. Não é só trocar o arquivo: bomba, boia, mangueira e gasolina foram postas para a caixa pequena.
@@ -1134,3 +1141,17 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 **Pronto:** visto de lado, o tanque é reconhecível como o da ficha `u41.1` e cabe sob a capa; bomba e sensor nas aberturas dele; nada atravessa o casco; a gasolina não sai do tanque em nenhum nível; conferido nas seis perguntas, em "Separar" e no celular; dois juízes às cegas preferem o novo ao atual; testes passam e console sem erros.
 **Não fazer:** mudar a forma do tanque da ficha; mudar a conta do consumo; chamar de medida.
+
+## P99: debaixo do tanque, unidade do ABS, bomba e duto de ar
+
+**Origem (01/01/2027):** as P89, P97 e P98 puseram no mesmo lugar três peças detalhadas cujo lugar é estimado, e elas não cabem todas.
+**Situação:** a placa da bomba entra até uns 7 mm nos parafusos e olhais das mangueiras da unidade do ABS e um pouco na guia delas (exceção escrita em `lab/test/inj-vizinhos.test.ts`); o duto de ar está uns 25 % mais curto que na foto, em S, para não atravessar a unidade, e a tampa dele tirou 3,0 dos juízes; a unidade está em `abs.x` 0,89, mas o desenho da nota de treinamento dá uns 0,94, onde o suporte bate no radiador, que também tem lugar suposto. Só baixar a unidade não resolve: a 0,700 m o suporte já bate no radiador e na ventoinha.
+**Ler:** P89, P97 e P98; `docs/lotes/conferencia-p89.md`; nota de treinamento da FI USD, p. 126 e 127; `lab/test/abs3d.test.ts` e `inj-vizinhos.test.ts`; `arref.` em `dados/fatos.json`.
+**Fazer:**
+1. Procurar fotos da moto com o tanque fora (skill `referencias`) que mostrem a ordem e a distância entre radiador, unidade, duto e corpo de borboleta.
+2. Acertar juntos radiador, `abs.x`, `abs.altura`, inclinação da unidade e altura da bomba, dentro das faixas dos fatos.
+3. Devolver ao duto o comprimento da foto e julgar de novo só a tampa.
+4. Conferir o sensor de temperatura e os cabos elétricos contra a unidade e a caixa de ar.
+
+**Pronto:** nenhuma exceção em `inj-vizinhos.test.ts`; duto com o comprimento da foto (±10 %) e tampa com média ≥ 3,5, ou o motivo na ficha; cada lugar mudado com a fonte; testes passam.
+**Não fazer:** encolher peça para caber; mudar a conta do ABS (E007) ou do consumo (E019); chamar de medida.

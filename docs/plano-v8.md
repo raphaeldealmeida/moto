@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 298 (31/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 299 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -690,8 +690,9 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P94 · Capa do tanque, terceira rodada: vincos do topo, peça preta de trás e os pontos em que o tanque encosta nela.
 - [ ] P95 · Moto inteira em 3D: trocar as tampas laterais antigas pelas novas e testar o encaixe (era parte do lote 4 da P91).
 - [x] P96 · Moto inteira em 3D: ao separar as peças, a tampa da embreagem sai por fora de todas, com o mesmo espaço que há entre as outras, e a câmera acompanha a peça em destaque (31/12/2026). Só verificação.
-- [ ] P97 · Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos achadas em 31/12/2026, com tampa, duto e elemento; hoje é uma caixa.
-- [ ] P98 · Injeção: trocar o tanque em forma de caixa de `#F5-INJ` pelo tanque interno detalhado, com a bomba, o sensor e a gasolina no lugar.
+- [x] P97 · Caixa do filtro de ar (DT581064) em 3D detalhado na injeção, na moto inteira e nas fichas, com vista explodida (01/01/2027). Forma 3,6; a tampa com duto ficou em 3,0, com o duto encurtado (P99). Só verificação.
+- [x] P98 · Injeção: tanque detalhado da UG2 em todas as vistas, com bomba, sensor e gasolina no lugar (01/01/2027). Só verificação.
+- [ ] P99 · Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar; a bomba entra até 7 mm nos parafusos das mangueiras, e o duto está curto.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [ ] P82 · Câmbio: refazer o pinhão da corrente com o passo da 520 (15,875 mm); hoje está com 12,7 mm.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

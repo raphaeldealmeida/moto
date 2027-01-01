@@ -14,6 +14,8 @@
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
 import { esc, referencias, soma, sub, unit, type Geometria, type V3 } from './freio-d';
+import { DUTO_AR } from './inj-caixa';
+import { BRACO, INCLINA, MANGUEIRA, nivelDe, noTanque, PIVO_SENSOR, SEDE, type P3 } from './inj-tanque';
 import { refTrem } from './trem-forca';
 
 const Y: V3 = [0, 1, 0];
@@ -26,7 +28,6 @@ const COMPRIMENTO_LUVA = 0.035;   // luva de borracha entre o cabeçote e o corp
 const COMPRIMENTO_CORPO = 0.06;
 const DEPOIS_DO_DISCO = 0.0215;   // o injetor fura o corpo de borboleta esta distância depois do disco (foto da p. 57, escala suposta)
 const PONTA_INJETOR = 0.036;      // do meio do injetor até a ponta do bico
-const ALTURA_TANQUE = 0.2;        // a caixa que o freio dianteiro desenha como tanque (contexto)
 
 export interface RefInjecao {
   /** Janela de admissão no cabeçote e direção da admissão (do cabeçote para fora, para trás e para cima). */
@@ -36,12 +37,15 @@ export interface RefInjecao {
   /** Ponta do injetor (na parede do corpo de borboleta, depois do disco), meio dele e o rumo do jato. */
   pontaInjetor: V3; injetor: V3; eixoInjetor: V3;
   caixaFiltro: V3; dimsCaixa: V3;
-  /** Tanque (a caixa do contexto): centro, eixo longitudinal, normal do fundo para cima. */
-  tanque: V3; exTanque: V3; zTanque: V3;
+  /** Tanque detalhado (ficha u41.1, inclinado como na P92): eixo longitudinal e normal do fundo para cima. */
+  exTanque: V3; zTanque: V3;
   flange: V3; raioFlange: number; pivoBoia: V3; bracoBoia: number;
   ecu: V3; canister: V3; purga: V3; manopla: V3;
   cabecote: V3; e: V3; f: V3;
 }
+
+/** Do referencial dos GLB da injeção (mm, no eixo da borboleta) para a moto (m). */
+const daInjecao = (corpo: V3, [x, y, z]: P3): V3 => [corpo[0] + x / 1000, corpo[1] - z / 1000, corpo[2] + y / 1000];
 
 export function refInjecao(s: Subst = {}): RefInjecao {
   const tr = refTrem(s);
@@ -57,19 +61,16 @@ export function refInjecao(s: Subst = {}): RefInjecao {
   const pontaInjetor = soma(soma(corpo, esc(d, -DEPOIS_DO_DISCO)), esc(cima, raioFuro));
   const eixoInjetor = unit(esc(soma(d, cima), -1));                     // jato a 45°: para baixo e para o cabeçote
   const injetor = soma(pontaInjetor, esc(eixoInjetor, -PONTA_INJETOR));
-  const dimsCaixa: V3 = [0.2, 0.18, 0.16];
-  const caixaFiltro: V3 = [valor('injecao.caixa_filtro_x', s), 0, 0.68];
-  // Tanque: a mesma caixa inclinada que o freio dianteiro desenha (contexto), para pôr a bomba no fundo dele.
-  const tanque = soma(fr.tanque, [-0.12, 0, 0.17]);
-  const exTanque = unit([1, 0, 0.25]);
-  const zTanque: V3 = [-exTanque[2], 0, exTanque[0]];
-  const fundo = soma(tanque, esc(zTanque, -ALTURA_TANQUE / 2));
-  const xb = valor('injecao.bomba_x', s);
-  const flange = soma(fundo, esc(exTanque, (xb - fundo[0]) / exTanque[0]));
-  const pivoBoia: V3 = soma(soma(fundo, esc(exTanque, 0.06)), [0, ESQUERDA * 0.07, 0.02]);
+  // Caixa do filtro (prancha 19): a boca acompanha o elemento por fora; o eixo do tubo de saída, 59 mm abaixo dela, é o do corpo de borboleta dos GLB (P97).
+  const dimsCaixa: V3 = [valor('injecao.elemento_filtro_comprimento', s) - 0.015, valor('injecao.elemento_filtro_largura', s) - 0.013, 0.19];
+  const caixaFiltro: V3 = [valor('injecao.caixa_filtro_x', s), 0, corpo[2] + 0.059 - dimsCaixa[2] / 2];
+  // Tanque: o detalhado, no lugar dele na moto (P92). A bomba fica na sede, no fundo; o sensor de nível, na abertura de cima (P98).
+  const exTanque: V3 = [Math.cos(INCLINA), 0, -Math.sin(INCLINA)], zTanque: V3 = [-exTanque[2], 0, exTanque[0]], sede = daInjecao(corpo, SEDE);
+  const flange = soma(sede, esc(exTanque, (valor('injecao.bomba_x', s) - sede[0]) / exTanque[0]));
+  const pivoBoia = daInjecao(corpo, PIVO_SENSOR);
   return {
     janela, d, cima, corpo, raioFuro, pontaInjetor, injetor, eixoInjetor, caixaFiltro, dimsCaixa,
-    tanque, exTanque, zTanque, flange, raioFlange: valor('injecao.bomba_flange_diametro', s) / 2, pivoBoia, bracoBoia: 0.14,
+    exTanque, zTanque, flange, raioFlange: valor('injecao.bomba_flange_diametro', s) / 2, pivoBoia, bracoBoia: BRACO / 1000,
     // ECU em pé, presa no lado esquerdo da caixa da bateria; cânister deitado, atravessado na moto, logo atrás da bateria (figuras do chicote da nota
     // de treinamento da FI, p. 31 e 33 impressas; foto do dono).
     ecu: [0.365, 0.06, 0.768],
@@ -82,9 +83,8 @@ export function refInjecao(s: Subst = {}): RefInjecao {
 
 /** Ângulo do braço da boia (em volta do y da moto, convenção de girarEmYMoto) para uma fração do tanque cheio. */
 export function anguloBoia(r: RefInjecao, fracao: number): number {
-  // Altura da boia acima do pivô (que fica 2 cm acima do fundo): de 1,5 cm do fundo (vazio) a 14 cm (cheio; o tanque
-  // tem 20 cm na caixa do desenho e é mais baixo nas pontas).
-  const alturaBoia = Math.min(1, Math.max(0, fracao)) * 0.125 - 0.005;
+  // A boia acompanha a altura da gasolina no tanque desenhado; perto do vazio o braço chega ao fim do curso (uns 70°).
+  const alturaBoia = Math.max(-0.94 * r.bracoBoia, (nivelDe(Math.min(1, Math.max(0, fracao)) * 12) - PIVO_SENSOR[1]) / 1000);
   return -Math.asin(Math.max(-1, Math.min(1, alturaBoia / r.bracoBoia)));
 }
 
@@ -96,17 +96,17 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   const R = r.raioFuro;
 
   // ---------- Caminho do ar ----------
-  // Caixa do filtro (prancha 20): caixa alta com o elemento de papel; a entrada (snorkel) em cima e o duto de saída na frente.
-  const C = r.caixaFiltro, [cx, cy, cz] = r.dimsCaixa;
-  const saidaCaixa: V3 = [C[0] + cx / 2, 0, C[2] - 0.01];
-  const fimCorpo = soma(corpo, esc(d, COMPRIMENTO_CORPO / 2));
+  // Caixa do filtro (prancha 19 da UG2): a caixa de baixo, com o elemento na boca, a tampa com o duto de entrada e, na frente, o tubo de ligação.
+  const C = r.caixaFiltro, [cx, cy, cz] = r.dimsCaixa, hElemento = valor('injecao.elemento_filtro_altura', s), boca = C[2] + cz / 2;
+  const saidaCaixa: V3 = [C[0] + cx / 2, 0, corpo[2]], fimCorpo = soma(corpo, esc(d, COMPRIMENTO_CORPO / 2));
   g.push({
     id: 'injecao.caixa_filtro_ar', cor: '#3b6fb6', explosao: [-0.2, 0, 0.04], rotulo: soma(C, [0, 0, cz / 2 + 0.05]),
     formas: [
       { tipo: 'caixa', centro: C, ex: [1, 0, 0], dims: [cx, cy, cz] },
-      { tipo: 'caixa', centro: soma(C, [0, 0, 0.01]), ex: [1, 0, 0], dims: [cx * 0.85, cy + 0.004, 0.025] },          // elemento (borda)
-      { tipo: 'tubo', raio: R + 0.004, pontos: [saidaCaixa, soma(saidaCaixa, [0.015, 0, 0.0]), soma(fimCorpo, esc(d, 0.02)), soma(fimCorpo, esc(d, 0.004))] },
-      { tipo: 'tubo', raio: 0.018, pontos: [soma(C, [0.04, 0, cz / 2]), soma(C, [0.07, 0, cz / 2 + 0.05]), soma(C, [0.12, 0, cz / 2 + 0.07])] },   // snorkel
+      { tipo: 'caixa', centro: [C[0], 0, boca + 0.0075 - hElemento / 2], ex: [1, 0, 0], dims: [cx + 0.015, cy + 0.013, hElemento] },          // elemento
+      { tipo: 'tubo', raio: R + 0.01, pontos: [saidaCaixa, soma(saidaCaixa, [0.012, 0, 0.0]), soma(fimCorpo, esc(d, 0.008)), soma(fimCorpo, esc(d, 0.004))] },
+      { tipo: 'caixa', centro: [C[0], 0, boca + 0.036], ex: [1, 0, 0], dims: [cx, cy - 0.01, 0.052] },          // tampa
+      { tipo: 'tubo', raio: 0.019, pontos: DUTO_AR.map((p) => daInjecao(corpo, p)).reverse() },          // duto de entrada, a partir da tampa
     ],
   });
   // Corpo de borboleta: furo de R, eixo da borboleta paralelo ao y; a polia do cabo fica do lado esquerdo, longe do furo (a mola de retorno vai no meio).
@@ -152,13 +152,13 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   // ---------- Caminho da gasolina ----------
   // Módulo da bomba Aisan no fundo do tanque: flange com a junta, corpo da bomba (de rolos) para dentro e o regulador.
   const F = r.flange, zt = r.zTanque, xt = r.exTanque;
-  const corpoBomba = soma(F, esc(zt, 0.06));
+  const corpoBomba = soma(F, esc(zt, 0.05));
   g.push({
     id: 'injecao.bomba', cor: '#e8e4d8', explosao: esc(zt, -0.16), rotulo: soma(F, esc(zt, -0.05)),
     formas: [
       { tipo: 'cilindro', centro: F, eixo: zt, raio: r.raioFlange, comprimento: 0.008 },
-      { tipo: 'cilindro', centro: corpoBomba, eixo: zt, raio: 0.019, comprimento: 0.09 },
-      { tipo: 'cilindro', centro: soma(soma(F, esc(zt, 0.03)), esc(xt, 0.03)), eixo: zt, raio: 0.011, comprimento: 0.04 },   // regulador de pressão
+      { tipo: 'cilindro', centro: corpoBomba, eixo: zt, raio: 0.0136, comprimento: 0.08 },
+      { tipo: 'cilindro', centro: soma(soma(F, esc(zt, 0.03)), esc(xt, 0.018)), eixo: zt, raio: 0.008, comprimento: 0.04 },   // regulador de pressão
       { tipo: 'cilindro', centro: soma(soma(F, esc(zt, -0.012)), [0, DIREITA * 0.02, 0]), eixo: zt, raio: 0.004, comprimento: 0.016 },   // saída
       { tipo: 'caixa', centro: soma(soma(F, esc(zt, -0.012)), [0.0, ESQUERDA * 0.022, 0]), ex: xt, dims: [0.022, 0.012, 0.016] },          // conector
     ],
@@ -169,23 +169,23 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.tela_bomba', cor: '#f4f4f4', explosao: soma(esc(zt, -0.1), esc(xt, -0.12)), rotulo: soma(tela, [-0.04, 0, 0.04]),
     formas: [{ tipo: 'caixa', centro: tela, ex: xt, dims: [0.075, 0.05, 0.012] }],
   });
-  // Boia do medidor de combustível: base no fundo, braço e boia (a página gira o braço com o nível).
+  // Sensor de nível: haste, braço e boia (a página gira o braço com o nível).
   const P = r.pivoBoia;
-  const pontaBraco = soma(P, esc([1, 0, 0], r.bracoBoia));
+  const pontaBraco = soma(P, [r.bracoBoia, 0, 0]);
   g.push({
-    id: 'injecao.boia', cor: '#c9a640', explosao: [0, ESQUERDA * 0.2, 0.1], rotulo: soma(P, [0.04, ESQUERDA * 0.02, 0.06]),
+    id: 'injecao.boia', cor: '#c9a640', explosao: [0.0265, 0.0025, 0.243],   // em #MOTO, sobe mais que o tanque e sai pela abertura de cima, na direção dela
+    rotulo: soma(P, esc(zt, 0.09)),
     formas: [
-      { tipo: 'caixa', centro: soma(P, [0, 0, -0.012]), ex: xt, dims: [0.03, 0.025, 0.02] },
+      { tipo: 'caixa', centro: soma(P, esc(zt, 0.035)), ex: xt, dims: [0.016, 0.01, 0.085] },          // haste, pendurada na abertura de cima do tanque
       { tipo: 'cilindro', centro: soma(P, [r.bracoBoia / 2, 0, 0]), eixo: [1, 0, 0], raio: 0.002, comprimento: r.bracoBoia },
-      { tipo: 'caixa', centro: pontaBraco, ex: [1, 0, 0], dims: [0.035, 0.022, 0.014] },
+      { tipo: 'caixa', centro: pontaBraco, ex: [1, 0, 0], dims: [0.027, 0.024, 0.017] },
     ],
   });
   // Mangueira de alta pressão: saída do módulo → por baixo do tanque → topo do injetor (presilha de engate rápido).
-  const saidaBomba = soma(soma(F, esc(zt, -0.02)), [0, DIREITA * 0.02, 0]);
-  const topoInjetor = soma(r.injetor, esc(r.eixoInjetor, -0.03));
+  const linha = MANGUEIRA.map((p) => daInjecao(corpo, p));
   g.push({
-    id: 'injecao.mangueira_combustivel', cor: '#24272c', explosao: [0, DIREITA * 0.16, 0.04], rotulo: soma(esc(soma(saidaBomba, topoInjetor), 0.5), [0, DIREITA * 0.07, 0.02]),
-    formas: [{ tipo: 'tubo', raio: 0.004, pontos: [saidaBomba, soma(saidaBomba, [0.01, DIREITA * 0.02, -0.03]), soma(soma(topoInjetor, esc(r.eixoInjetor, -0.045)), [0.01, DIREITA * 0.025, 0.02]), soma(topoInjetor, esc(r.eixoInjetor, -0.02)), topoInjetor] }],
+    id: 'injecao.mangueira_combustivel', cor: '#24272c', explosao: [0, ESQUERDA * 0.16, 0.04], rotulo: soma(linha[7], [0, ESQUERDA * 0.03, 0]),
+    formas: [{ tipo: 'tubo', raio: 0.004, pontos: linha }],
   });
   // Injetor: solenoide com filtro na entrada; preso no corpo de borboleta, depois do disco; o bico aponta para o cabeçote.
   const ei = r.eixoInjetor;
@@ -218,12 +218,13 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   // ---------- EVAP ----------
   // Cânister: carvão ativado; recebe o vapor do tanque pelo conector Y (com o dreno) e o devolve pela válvula de purga.
   const Ca = r.canister;
-  const respiro = soma(soma(r.tanque, esc(zt, -ALTURA_TANQUE / 2)), soma(esc(xt, -0.17), [0, DIREITA * 0.08, 0]));
+  const respiro = daInjecao(corpo, noTanque([-198, -68, -70]));   // no ombro de trás do tanque, à direita (suposto: a prancha 41 não mostra o bico)
   g.push({
     id: 'injecao.canister', cor: '#2c2f33', explosao: [-0.14, 0, 0.1], rotulo: soma(Ca, [0, 0, 0.09]),
     formas: [
       { tipo: 'cilindro', centro: Ca, eixo: [0, 1, 0], raio: 0.045, comprimento: 0.12 },
-      { tipo: 'tubo', raio: 0.003, pontos: [respiro, soma(respiro, [0, 0, -0.06]), [0.45, DIREITA * 0.1, 0.74], soma(Ca, [0.05, DIREITA * 0.09, 0.02]), soma(Ca, [0, DIREITA * 0.06, 0.02])] },   // tanque → Y → cânister
+      { tipo: 'tubo', raio: 0.003, pontos: [respiro, soma(respiro, [-0.02, DIREITA * 0.014, -0.02]), [0.48, DIREITA * 0.09, 0.84], soma(Ca, [0.05, DIREITA * 0.09, 0.02]), soma(Ca, [0, DIREITA * 0.06, 0.02])] },   // tanque → Y → cânister
+      { tipo: 'cilindro', centro: soma(respiro, [0, DIREITA * 0.002, 0]), eixo: [-0.35, DIREITA * 0.85, -0.35], raio: 0.006, comprimento: 0.022 },   // bico no tanque (suposto)
     ],
   });
   // Válvula de purga (unidirecional) e a mangueira até o corpo de borboleta, depois da borboleta (vácuo da admissão).
@@ -233,7 +234,7 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.valvula_purga', cor: '#5b4a8a', explosao: [0, DIREITA * 0.14, 0.04], rotulo: soma(Pu, [0, DIREITA * 0.03, -0.04]),
     formas: [
       { tipo: 'cilindro', centro: Pu, eixo: [1, 0, 0], raio: 0.009, comprimento: 0.03 },
-      { tipo: 'tubo', raio: 0.003, pontos: [soma(Ca, [0, 0, 0.06]), soma(Ca, [0.03, 0.01, 0.08]), soma(Pu, [-0.02, 0, 0]), soma(Pu, [-0.015, 0, 0])] },
+      { tipo: 'tubo', raio: 0.003, pontos: [soma(Ca, [0, 0, 0.06]), soma(Ca, [0.03, 0.01, 0.08]), [0.36, DIREITA * 0.085, 0.82], [0.45, DIREITA * 0.103, 0.72], [0.6, DIREITA * 0.103, 0.615], soma(Pu, [-0.02, 0, 0]), soma(Pu, [-0.015, 0, 0])] },
       { tipo: 'tubo', raio: 0.003, pontos: [soma(Pu, [0.015, 0, 0]), soma(Pu, [0.03, 0, 0.01]), soma(tomada, [0, DIREITA * 0.01, -0.01]), tomada] },
     ],
   });
@@ -242,4 +243,4 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
 
 /** Trechos do caminho do ar e da gasolina (a página anima por eles). */
 export const CAMINHO_GASOLINA = ['injecao.mangueira_combustivel'];
-export { DIREITA as LADO_ACELERADOR, ESQUERDA as LADO_BOIA, ALTURA_TANQUE, COMPRIMENTO_LUVA, COMPRIMENTO_CORPO };
+export { DIREITA as LADO_ACELERADOR, ESQUERDA as LADO_BOIA, COMPRIMENTO_LUVA, COMPRIMENTO_CORPO };
