@@ -339,7 +339,7 @@
     "nivel": "L1",
     "detalhe": "L0",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos; na página F5-SUSPT, forma aproximada a partir das fotos JL122013 e das pranchas (ref/blender/susp_t_ug2.py), com larguras supostas",
+    "nota": "geometria paramétrica a partir dos fatos; na página F5-SUSPT, forma aproximada a partir das fotos JL122013 e das pranchas (ref/blender/susp_t_ug2.py), com a largura e a abertura dos braços pela foto de cima da JL122013 (P111); o braço direito é o espelho do esquerdo, suposto; três juízes às cegas: 3,7 de 5 (a anterior, 2,7)",
     "detalhado": {
      "arquivo": "pecas/detalhado/susp-t-balanca.glb",
      "partes": [
@@ -1718,7 +1718,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Fica por fora, encostado no braço da balança. Os dois espaçadores do lado do disco repartem o vão na proporção do desenho da prancha (1 para 1,4); o vão é suposto. Nada medido.",
+     "nota": "Fica por fora, encostado no braço da balança. Os dois espaçadores do lado do disco enchem o que sobra entre o cubo, o suporte da pinça e o braço; com a balança mais larga da P111, eles não seguem mais a proporção do desenho da prancha (1 para 1,4). Comprimentos supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1817,7 +1817,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Fica junto do cubo, por dentro do espaçador I. Os dois repartem o vão na proporção do desenho da prancha (1 para 1,4); o vão é suposto. Nada medido.",
+     "nota": "Fica junto do cubo, por dentro do espaçador I. Os dois enchem o que sobra entre o cubo, o suporte da pinça e o braço da balança, e não seguem mais a proporção do desenho da prancha, 1 para 1,4 (P111). Comprimentos supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"

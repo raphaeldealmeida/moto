@@ -28,7 +28,7 @@ export function geometriaLote01(s: Subst = {}): Geometria[] {
   const cil = (y: number, raio: number, comp: number, c: [number, number, number]): Forma => ({ tipo: 'cilindro', centro: comY(c, y), eixo: Y, raio, comprimento: comp });
 
   // Cubo traseiro, lado da corrente: cubo da coroa e borrachas do amortecedor entre ele e a roda.
-  const yC = r.yCorrente - lc * 0.03;
+  const yC = r.yCorrente - lc * 0.026;   // no cubo da roda, que não andou com a linha da corrente (P111)
   g.push({ id: 'p36.7', cor: '#8c6bb1', explosao: [0, lc * 0.22, 0], rotulo: comY(A, yC),
     formas: [cil(yC, 0.07, 0.03, A), { tipo: 'anel', centro: comY(A, yC + lc * 0.018), eixo: Y, raioExt: 0.07, raioInt: 0.03, espessura: 0.006, furos: 6 }] });
   // Borracha JL131232, modelo simples (o do lugar, na moto): os 6 segmentos em V extrudados do contorno traçado sobre a foto

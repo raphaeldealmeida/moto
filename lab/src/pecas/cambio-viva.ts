@@ -4,6 +4,7 @@
 // Origem no eixo de saída. Giro positivo em X: o alto vai para a frente, como a roda andando. O eixo de entrada gira ao contrário.
 import { fato } from '../fatos';
 import { valor } from '../parametros';
+import { ANG_CAMBIO } from './trem-forca';
 
 export type P3 = [number, number, number];
 type P2 = [number, number];
@@ -16,15 +17,27 @@ export type AndaCambio = 'parada' | 'entrada' | 'saida' | Desliza | 'solta1' | '
 export interface ParteCambio { arquivo: ArquivoCambio; anda: AndaCambio; cor: string; ex: P3; fixa?: true }
 
 const RAD = Math.PI / 180;
-/** Distância entre os eixos (suposta no projeto): dá a escala da cena toda. */
+/** Distância entre os eixos (mm), lida no câmbio aberto do manual da FI ABS (P121). */
 export const DIST = valor('trans.distancia_eixos_cambio') * 1000;
-const U: P2 = [Math.sin(0.75), Math.cos(0.75)], N: P2 = [-U[1], U[0]];
-const noP = (p: number, q: number): P2 => [p * U[0] + q * N[0], p * U[1] + q * N[1]];
+/** As rodas e os eixos foram desenhados com 62 mm entre os eixos: quanto encolheram para a distância lida (igual ao script Blender). */
+export const ESCALA = DIST / 62;
+const plano = (a: number) => { const U: P2 = [Math.sin(a), Math.cos(a)], N: P2 = [-U[1], U[0]]; return { de: (p: number, q: number): P2 => [p * U[0] + q * N[0], p * U[1] + q * N[1]], para: ([y, z]: P2): P2 => [y * U[0] + z * U[1], y * N[0] + z * N[1]] }; };
+const EIXOS = plano(ANG_CAMBIO), TELA = plano(0.5);
 const d2 = (a: P2, b: P2) => Math.hypot(a[0] - b[0], a[1] - b[1]), ang = (de: P2, a: P2) => Math.atan2(a[1] - de[1], a[0] - de[0]);
-export const EIXO_S: P2 = [0, 0], EIXO_E: P2 = noP(DIST, 0), TAMBOR: P2 = noP(26, 67.5);
-export const EIXO_T: P2 = [TAMBOR[0] - 0.9 * 44, TAMBOR[1] - Math.sqrt(0.19) * 44], PINO_T: P2 = [TAMBOR[0] - 26.52, TAMBOR[1] + 18.02], PEDAL: P2 = [EIXO_T[0], EIXO_T[1] - 92];
-/** Direção [x, para cima na tela, para o fundo] da vista por trás e por cima, em que os dois eixos aparecem lado a lado. */
-export const naVista = (x: number, p: number, q: number): P3 => [x, ...noP(p, q)];
+export const EIXO_S: P2 = [0, 0], EIXO_E: P2 = EIXOS.de(DIST, 0), TAMBOR: P2 = EIXOS.de(35, 47);
+/** Eixo da troca: lido na carcaça da p. 89 impressa do manual da FI ABS. */
+export const EIXO_T: P2 = [-115, -29.8], PEDAL: P2 = [EIXO_T[0], EIXO_T[1] - 92];
+/** A chapa e a unha foram desenhadas com 44 mm do eixo da troca ao tambor: esticam, e os dentes guardam a largura. */
+const L_T = d2(TAMBOR, EIXO_T), ALONGA = L_T - 44, APERTA = 33.5 / (33.5 + ALONGA), DO_TAMBOR = ang(TAMBOR, EIXO_T);
+/** Pino do braço do trinco. */
+export const PINO_T: P2 = [TAMBOR[0] + 32.06 * Math.cos(DO_TAMBOR - 60 * RAD), TAMBOR[1] + 32.06 * Math.sin(DO_TAMBOR - 60 * RAD)];
+/** Ponta da unha, contada do eixo da troca: raio (mm) e ângulo (rad) para cada lado da linha até o tambor. */
+export const UNHA = { raio: 36.25 + ALONGA, meia: 12.1 * RAD * APERTA, meio: ang(EIXO_T, TAMBOR) };
+/** Ponto no plano dos dois eixos: [x, do eixo de saída para o de entrada, para baixo e para trás]. */
+export const noEixos = (x: number, p: number, q: number): P3 => [x, ...EIXOS.de(p, q)];
+/** Direção [x, para cima na tela, para o fundo] da vista de cima, com a frente da moto no alto: os dois eixos aparecem um acima do outro. */
+export const naVista = (x: number, p: number, q: number): P3 => [x, ...TELA.de(p, q)];
+export const daVista = ([x, y, z]: P3): P3 => [x, ...TELA.para([y, z])];
 
 export const DENTES: Record<Par, [number, number]> = Object.fromEntries(([1, 2, 3, 4, 5, 6] as Par[]).map((k) => [k, [valor(`trans.marcha${k}_z_entrada`), valor(`trans.marcha${k}_z_saida`)]])) as Record<Par, [number, number]>;
 /** Voltas do eixo de entrada para uma volta do eixo de saída. */
@@ -72,15 +85,15 @@ const daEntrada = (k: Par, A: number, carga: number, n: number): number => {
 };
 
 // ---------- Eixo da troca, garra que empurra a estrela, trinco ----------
-const L_T = d2(TAMBOR, EIXO_T), R_PINO = 10.5, r_PINO = 2.1;
+const R_PINO = 10.5, r_PINO = 2.1;
 const pinoVisto = (fl: number) => { const a = (fl - 30) * RAD, y = L_T - R_PINO * Math.cos(a), x = R_PINO * Math.sin(a), d = Math.hypot(x, y); return Math.atan2(x, y) - Math.asin(r_PINO / d); };
 /** Giro do eixo da troca (rad) que leva o pino da estrela até `fl` graus de uma troca de 60. */
-const giroTroca = (fl: number) => pinoVisto(fl) + 12.15 * RAD;
+const giroTroca = (fl: number) => pinoVisto(fl) + 12.15 * RAD * APERTA;
 export const DESCE_GARRA = 4;
 const R_ROL = 5.6, R_PONTA = 2.2, C_PONTA = 17.1, R_VALE = 12.9, VA = R_VALE * Math.cos(30 * RAD) - C_PONTA, VB = R_VALE * Math.sin(30 * RAD);
 /** Lado reto da ponta da estrela: ângulo da normal e distância ao centro. */
 const T_LADO = Math.atan2(VB, VA) - Math.acos(R_PONTA / Math.hypot(VA, VB)), C_LADO = R_VALE * Math.cos(30 * RAD - T_LADO);
-const REP = Math.atan2(-Math.sqrt(1 - 0.77 ** 2), -0.77), RO0 = (C_LADO + R_ROL) / Math.cos(T_LADO - 30 * RAD), Q0: P2 = [TAMBOR[0] + RO0 * Math.cos(REP), TAMBOR[1] + RO0 * Math.sin(REP)];
+const REP = DO_TAMBOR + 13.8 * RAD, RO0 = (C_LADO + R_ROL) / Math.cos(T_LADO - 30 * RAD), Q0: P2 = [TAMBOR[0] + RO0 * Math.cos(REP), TAMBOR[1] + RO0 * Math.sin(REP)];
 /** O rolete rola por cima de seis pontas iguais, quase triangulares; o neutro fica numa covinha rasa no alto da primeira. Igual ao script Blender. */
 const roRolete = (g: number) => {
   const b = ((g % 360) + 360) % 360, t = (b % 60) - 30, q = Math.abs(t) * RAD; let ro = C_PONTA * Math.cos(q) + Math.sqrt(Math.max(0, (R_ROL + R_PONTA) ** 2 - (C_PONTA * Math.sin(q)) ** 2));
@@ -169,7 +182,7 @@ export class Caixa {
 /** Quanto cada garfo fica longe do centro da engrenagem dele, e do tambor (mm): o lugar dos dois eixos dos garfos, igual ao script Blender. */
 const encontro = (c0: P2, r0: number, longe: P2): P2 => { const c1 = TAMBOR, r1 = 34.5, L = d2(c0, c1), x = (r0 * r0 - r1 * r1 + L * L) / (2 * L), h = Math.sqrt(r0 * r0 - x * x), e: P2 = [(c1[0] - c0[0]) / L, (c1[1] - c0[1]) / L], q = [1, -1].map((s): P2 => [c0[0] + x * e[0] - s * h * e[1], c0[1] + x * e[1] + s * h * e[0]]); return d2(q[0], longe) > d2(q[1], longe) ? q[0] : q[1]; };
 /** Eixo (Y, Z) do garfo que move cada peça, e o meio do canal dela (X). */
-export const VARAO: Record<Desliza, P2> = { s6: encontro(EIXO_S, 56, EIXO_E), s5: encontro(EIXO_S, 56, EIXO_E), e34: encontro(EIXO_E, 46, EIXO_S) };
+export const VARAO: Record<Desliza, P2> = { s6: encontro(EIXO_S, 43.5, EIXO_E), s5: encontro(EIXO_S, 43.5, EIXO_E), e34: encontro(EIXO_E, 36.5, EIXO_S) };
 export const CANAL: Record<Desliza, number> = { s6: 33.565, e34: 56.565, s5: 84.565 };
 
 // ---------- Peças ----------
@@ -191,17 +204,20 @@ export const PARTES: Record<string, ParteCambio> = {
 export const NOMES = Object.keys(PARTES);
 // Vista explodida: cada fila mantém a ordem de montagem; os eixos saem de dentro das engrenagens. [peças, começo, fim] em X (mm).
 type Fila = [string[], number, number][];
-const abrir = (fila: Fila, sobe: number, vao: number, meio: number) => {
+/** Aonde cada conjunto vai na vista explodida (mm): [para cima na tela, para o fundo]. O deslocamento sai do lugar em que ele está montado. */
+const ate = (lugar: P2, [p, q]: P2): P2 => { const l = TELA.para(lugar); return [p - l[0], q - l[1]]; };
+export const SOBE = { entrada: ate(EIXO_E, [138, 0]), saida: ate(EIXO_S, [12, 0]) };
+const abrir = (fila: Fila, sobe: P2, vao: number, meio: number) => {
   const larg = fila.reduce((s, [, a, b]) => s + b - a, 0) + vao * (fila.length - 1); let x = meio - larg / 2;
-  for (const [nomes, a, b] of fila) { for (const n of nomes) PARTES[n].ex = naVista(x - a, sobe, 0); x += b - a + vao; }
+  for (const [nomes, a, b] of fila) { for (const n of nomes) PARTES[n].ex = naVista(x - a, ...sobe); x += b - a + vao; }
 };
-abrir([[['arruela_e1'], 14.1, 15.1], [['e6', 'garras_e6'], 15.2, 36], [['bucha_e6'], 15.2, 30.95], [['arr_e6'], 31.1, 32.15], [['trava_e6'], 32.3, 33.5], [['e34', 'garras_e4', 'garras_e3'], 37, 77], [['trava_e5'], 80.2, 81.3], [['arr_e5'], 81.4, 82.4], [['e5'], 78, 98], [['e2'], 98.4, 114], [['arruela_e2'], 114.2, 115.2]], 76, 9, 55);
-abrir([[['arruela_s1'], -1.3, -0.1], [['s1'], 0, 13], [['bucha_s1'], 0, 13], [['s6', 'garras_s6d', 'garras_s6e'], 14, 46], [['trava_s4'], 46.7, 47.7], [['arr_s4'], 47.8, 48.9], [['s4'], 42.5, 57.6], [['arr_s3'], 57.7, 58.9], [['s3'], 59.1, 75], [['arr_s3b'], 69.1, 70.2], [['trava_s3'], 70.3, 71.3], [['s5', 'garras_s5d', 'garras_s5e'], 72, 104], [['trava_s2'], 104.4, 105.2], [['bucha_s2'], 105.3, 117], [['s2'], 105.3, 117], [['arruela_s2'], 117.1, 118.1], [['trava_s2b'], 118.3, 119.2]], 12, 7, 55);
-const poe = (nomes: string[], x: number, s: number, q: number) => { for (const n of nomes) PARTES[n].ex = naVista(x, s, q); };
-poe(['eixo_entrada'], 25, 20, 0); poe(['eixo_saida'], -20, -58, 0); poe(['colar'], 32, -58, 0); poe(['anel_o'], 40, -58, 0); poe(['pinhao'], 46, -58, 0); poe(['placa_pinhao'], 54, -58, 0); poe(['parafusos_pinhao'], 72, -58, 0);
+abrir([[['arruela_e1'], 14.1, 15.1], [['e6', 'garras_e6'], 15.2, 36], [['bucha_e6'], 15.2, 30.95], [['arr_e6'], 31.1, 32.15], [['trava_e6'], 32.3, 33.5], [['e34', 'garras_e4', 'garras_e3'], 37, 77], [['trava_e5'], 80.2, 81.3], [['arr_e5'], 81.4, 82.4], [['e5'], 78, 98], [['e2'], 98.4, 114], [['arruela_e2'], 114.2, 115.2]], SOBE.entrada, 9, 55);
+abrir([[['arruela_s1'], -1.3, -0.1], [['s1'], 0, 13], [['bucha_s1'], 0, 13], [['s6', 'garras_s6d', 'garras_s6e'], 14, 46], [['trava_s4'], 46.7, 47.7], [['arr_s4'], 47.8, 48.9], [['s4'], 42.5, 57.6], [['arr_s3'], 57.7, 58.9], [['s3'], 59.1, 75], [['arr_s3b'], 69.1, 70.2], [['trava_s3'], 70.3, 71.3], [['s5', 'garras_s5d', 'garras_s5e'], 72, 104], [['trava_s2'], 104.4, 105.2], [['bucha_s2'], 105.3, 117], [['s2'], 105.3, 117], [['arruela_s2'], 117.1, 118.1], [['trava_s2b'], 118.3, 119.2]], SOBE.saida, 7, 55);
+const poe = (nomes: string[], x: number, lugar: P2, p: number, q = 0) => { for (const n of nomes) PARTES[n].ex = naVista(x, ...ate(lugar, [p, q])); };
+poe(['eixo_entrada'], 25, EIXO_E, 82); for (const [n, x] of [['eixo_saida', -20], ['colar', 32], ['anel_o', 40], ['pinhao', 46], ['placa_pinhao', 54], ['parafusos_pinhao', 72]] as const) poe([n], x, EIXO_S, -58);
 const LADO = -245;
-poe(['varao_entrada', 'garfo_34'], LADO, 82, -45); poe(['tambor', 'luva_tambor'], LADO, 60, -57); poe(['estrela'], LADO - 22, 60, -57); poe(['parafuso_estrela'], LADO - 46, 60, -57); poe(['varao_saida', 'garfo_6', 'garfo_5'], LADO, 34, -56); poe(['mola_varao_1'], LADO - 16, 34, -56); poe(['mola_varao_2'], LADO + 16, 34, -56);
-poe(['eixo_troca', 'chapa_troca', 'garra', 'mola_garra', 'mola_retorno', 'perna_1', 'perna_2', 'pino_retorno'], LADO, -42, -73); poe(['braco_trinco', 'rolete', 'pino_trinco', 'mola_trinco'], LADO + 60, -42, -73); poe(['braco_externo', 'tirante', 'pedal', 'borracha_pedal', 'pino_pedal'], LADO - 55, -95, -73);
+poe(['varao_entrada', 'garfo_34'], LADO, VARAO.e34, 134); poe(['tambor', 'luva_tambor'], LADO, TAMBOR, 86, 10); poe(['estrela'], LADO - 22, TAMBOR, 86, 10); poe(['parafuso_estrela'], LADO - 46, TAMBOR, 86, 10); poe(['varao_saida', 'garfo_6', 'garfo_5'], LADO, VARAO.s6, 28); poe(['mola_varao_1'], LADO - 16, VARAO.s6, 28); poe(['mola_varao_2'], LADO + 16, VARAO.s6, 28);
+poe(['eixo_troca', 'chapa_troca', 'garra', 'mola_garra', 'mola_retorno', 'perna_1', 'perna_2', 'pino_retorno'], LADO, EIXO_T, -57, 10); poe(['braco_trinco', 'rolete', 'pino_trinco', 'mola_trinco'], LADO + 60, PINO_T, -21, 26); poe(['braco_externo', 'tirante', 'pedal', 'borracha_pedal', 'pino_pedal'], LADO - 14, EIXO_T, -122, 10);
 
 /** Giro (rad) em volta da linha paralela a X que passa por `c` (Y, Z), e deslocamento (mm). */
 export interface Pose { a: number; c: P2; o: P3 }
@@ -246,7 +262,7 @@ export const CAMINHO: Record<Par, string[]> = {
   4: ['eixo_entrada', 'e34', 's4', 's6', 'eixo_saida', 'pinhao'], 5: ['eixo_entrada', 'e34', 'e5', 's5', 'eixo_saida', 'pinhao'], 6: ['eixo_entrada', 'e34', 'e6', 's6', 'eixo_saida', 'pinhao'],
 };
 /** Linha da força: entra pela direita, desce no par preso, sai pelo pinhão. Quatro cantos; a página arredonda as duas curvas. */
-export const linhaForca = (k: Par): P3[] => [[-108, ...EIXO_E], [PAR_X[k], ...EIXO_E], [PAR_X[k], ...EIXO_S], [188, ...EIXO_S]];
+export const linhaForca = (k: Par): P3[] => [[-108, ...EIXO_E], [PAR_X[k], ...EIXO_E], [PAR_X[k], ...EIXO_S], [181, ...EIXO_S]];
 
 // ---------- Números da tela ----------
 const RAIO_RODA = valor('pneu.t.raio');
@@ -267,12 +283,14 @@ export const COTAS: Cota[] = [
   { o: 'Pino do garfo e sulco do tambor', valor: '4,46 a 4,49 mm; 4,60 a 4,70 mm', origem: 'manual', fonte: 'p. 9-30; no desenho, 4,47 e 4,65 mm, com as quinas do sulco quebradas (supostas)' },
   { o: 'Furo do garfo e eixo do garfo', valor: '12,000 a 12,027 mm; 11,966 a 11,984 mm', origem: 'manual', fonte: 'p. 9-30' },
   { o: 'Estrela do tambor', valor: '6 pontas e 6 pinos', origem: 'pela foto', fonte: 'p. 9-25 e 9-28; o vale do neutro, entre a 1ª e a 2ª, é suposto' },
-  { o: 'Distância entre os dois eixos', valor: `${br(DIST, 0)} mm`, origem: 'suposto', fonte: 'dá a escala do desenho inteiro. As somas de dentes vão de 45 a 47, então cada par tem o raio calculado para caber nessa distância' },
+  { o: 'Distância entre os dois eixos', valor: `${br(DIST, 0)} mm`, origem: 'pela foto', fonte: 'câmbio aberto do manual da FI ABS, p. 90, com a distância da primária como escala (45 a 50 mm). As somas de dentes vão de 45 a 47, então cada par tem o raio calculado para caber nessa distância' },
+  { o: 'Lugar de um eixo em relação ao outro', valor: 'a entrada à frente e 27° abaixo da saída', origem: 'pela foto', fonte: 'mesma foto, girada pelo fundo do cárter; o lugar na moto vem da corrente, nas fotos do giro' },
   { o: 'Largura das engrenagens, altura das garras e curso', valor: `cada engrenagem anda ${br(CURSO, 0)} mm`, origem: 'suposto', fonte: 'proporções das fotos, sem escala' },
   { o: 'Folga da garra na janela', valor: 'cerca de 10 graus para cada lado', origem: 'suposto', fonte: 'a janela da foto é bem maior que a garra; o ângulo não é publicado' },
   { o: 'Proporções do tambor, da estrela e da engrenagem dupla', valor: 'comprimento do tambor de 2,35 diâmetros', origem: 'pela foto', fonte: 'medidas em pixels nas fotos do manual, sem escala em milímetros; as luvas lisas que levam o tambor até os mancais são supostas' },
   { o: 'Desenho dos sulcos do tambor', valor: '60 graus por marcha', origem: 'suposto', fonte: 'as fotos mostram três sulcos, mas não o caminho inteiro. O desenho dá a sequência certa: 1, neutro, 2, 3, 4, 5, 6' },
-  { o: 'Lugar do tambor, dos garfos, do trinco e do eixo da troca', valor: 'aproximado', origem: 'suposto', fonte: 'arranjo das fotos das p. 9-24 a 9-26, sem medidas' },
+  { o: 'Lugar do tambor e do eixo da troca', valor: 'abaixo dos dois eixos, o da troca mais atrás', origem: 'pela foto', fonte: 'p. 89 e 90 do manual da FI ABS; o tambor ficou a 7 mm do ponto lido, para os garfos caberem' },
+  { o: 'Lugar dos eixos dos garfos e do trinco', valor: 'aproximado', origem: 'suposto', fonte: 'arranjo das fotos das p. 9-24 a 9-26, sem medidas' },
   { o: 'Pedal, braço e tirante', valor: 'forma e comprimento', origem: 'suposto', fonte: 'prancha 9 da UG2, sem medidas; a sequência do pedal (1ª para baixo, as outras para cima) é a comum em motos' },
   { o: 'Forma dos eixos, estrias e travas', valor: '6 estrias', origem: 'pela foto', fonte: 'desenho da p. 9-26 e fotos dos eixos' },
   { o: 'Perdas', valor: 'não entram', origem: 'suposto', fonte: 'a força de giro é a do motor vezes a relação; na moto, uma parte se perde no atrito' },

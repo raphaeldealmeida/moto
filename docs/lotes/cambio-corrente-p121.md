@@ -102,3 +102,36 @@ O pivô antigo veio de uma foto só, com a câmera ajustada nos pneus e no disco
 | Malhas aliviadas da moto inteira | `lab/public/pecas/moto/*.glb` (GERAR=1) |
 
 **3. Muda resultado de experimento** (a conta não muda): E010 e E011 (ângulo da corrente e pivô), E015 (folga da corrente). E004 e E005 não leem o ângulo. Os números novos vão para o caderno e para a página de cada um.
+
+## Etapa 2: o que se moveu (01/01/2027; só verificação)
+
+**P121 e P111 andam juntas.** O pinhão é o eixo de saída do câmbio e a ponta da linha da corrente. Mover um sem o outro deixaria a corrente fora da roda dentada, por isso as duas entram no mesmo commit.
+
+| O quê | Antes | Agora | Como |
+|---|---|---|---|
+| Pinhão (à frente, altura) | 643, 345 mm | 636, 406 mm | `trans.angulo_balanca` 0,155 |
+| Eixo de entrada (e a embreagem) | 688, 388 mm | 678, 385 mm | `ANG_CAMBIO` −0,47 rad e `trans.distancia_eixos_cambio` 47 mm |
+| Pivô da balança | 548, 381 mm | 563, 401 mm | `balanca.comprimento` 571 mm e `balanca.angulo_pivo` 0,166 |
+| Linha da corrente | 105 mm do meio | 101 mm | `refTrem().yCorrente` |
+| Pinhão à coroa | 643,8 mm | 643,8 mm | não muda: corrente de 108 elos |
+
+- **Câmbio:** rodas e eixos encolhem por 47/62, o que dá módulo 2. Garfos, sulcos, tambor, estrela e pinhão ficam no tamanho que tinham. O tambor e o eixo da troca mudam de lado, para baixo dos eixos, como na foto do manual.
+- **Balança:** braços que saem rentes à corrente e abrem até passar por fora dela e da coroa; travessa em cintura, pela foto de cima da JL122013. Por essa cintura passa a torre do silencioso.
+- **Refeitos pelo mesmo lugar:** tampa do magneto, mangueiras do arrefecimento, tanque, caixa de ar, suporte do quadro.
+- **Deslocados por falta de espaço, com lugar suposto antes e depois:** mestre e pedal do freio traseiro (8 mm), interruptor do cavalete (32 mm), pedaleiras do piloto (4 mm).
+
+**Experimentos.** Nenhuma conta mudou. E010, E011 e E015 são as únicas que leem os fatos novos; E004 e E005 não leem. Os números de antes e de agora estão em cada caderno e, em E010 e E015, na página.
+
+**Juízes, uma a uma (nova | anterior):**
+
+| Juiz | Balança | Câmbio |
+|---|---|---|
+| 1 | 3,5 \| 2,5 | 3,5 \| 2,5 |
+| 2 | 4 \| 3 | 3,5 \| 2,5 |
+| 3 | 3,5 \| 2,5 | 3,5 \| 2,5 |
+
+O que eles apontam de errado, e fica: reforços da balança em bico reto, curva dos braços marcada demais, suporte do amortecedor alto, orelhas pequenas e iguais; no câmbio, topo do tambor alto e liso (na foto é baixo e em degraus), borda na engrenagem grande e mola curta. Os juízes lembram que parte da diferença no câmbio pode vir do ângulo de vista; a câmera é a mesma para as duas versões.
+
+**Suposto:** eixos dos garfos e trinco; o tambor fica a ~7 mm do ponto lido na foto; braço direito (espelho do esquerdo); quadro em volta do pivô; espaçadores da roda, que não seguem mais a proporção do desenho da prancha (1 para 1,4).
+
+**Ainda errado:** a chapa de troca entra 5,9 mm na cesta da embreagem e o trinco encosta nela e na bomba de óleo. Falta a medida de lado a lado da moto dessas peças.

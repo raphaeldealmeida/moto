@@ -9,7 +9,9 @@ As duas pranchas mostram a ponta dourada, a do reservatório, embaixo, presa à 
 O reservatório fica para o lado do eixo do olhal (o parafuso é transversal), do lado direito da moto: na foto deitada o furo aponta para quem olha
 e o reservatório está atrás do corpo; nas duas pranchas ele aparece do lado das peças 18 e 19, oposto ao da corrente.
 Nada foi extrudado de contorno traçado de foto: são cilindros, cascos e seções com as proporções lidas nas fotos.
-Supostos: todo o interior do amortecedor, larguras e espessuras da balança e o quadro (formas simples).
+Larguras da balança (P111, docs/lotes/cambio-corrente-p121.md): face de fora do braço esquerdo nas fotos 09 a 12 do giro (138,6 mm do meio a 250 mm do eixo da roda; 149 a 152 mm perto dele),
+pontas do eixo (167,5 e 170) e proporções da foto de cima da peça solta (JL122013-balanca-ml-1, simétrica).
+Supostos: todo o interior do amortecedor, espessuras da balança, o braço direito (espelho do esquerdo), os espaçadores e o quadro (formas simples).
 Referenciais (mm). Amortecedor: Z do olhal de baixo para o de cima, X para a frente, Y para a esquerda, origem no olhal de baixo.
 Balança: origem no pivô, X para a frente (do eixo da roda para o pivô), Z para cima. Quadro: origem no pivô, X para a frente, Z para cima (moto).
 """
@@ -19,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from solidos import *  # noqa: E402,F403
+import lugar_motor as lugar  # noqa: E402
 
 QUAL, SAIDA, REL = sys.argv[sys.argv.index("--") + 1:][:3]
 limpar()
@@ -88,45 +91,60 @@ if QUAL == "amortecedor":
 
 elif QUAL == "balanca":
     OX, OZ = -222, 83                                             # fatos monoshock.dist_pivo e altura_balanca
-    LB = 553                                                      # fato balanca.comprimento
+    LB = lugar.FATOS["balanca.comprimento"] * 1000
+    # Meio do braço, do meio da moto (mm), ao longo dele: sai do pivô rente à corrente e abre, para passar por fora dela e da coroa.
+    LARGO = [(-700, 136), (-LB + 73, 136), (-LB + 250, 123.6), (-200, 109), (-90, 99.5), (-30, 97.2), (0, 97), (50, 97)]
+    def reta(x):
+        x = max(LARGO[0][0], min(LARGO[-1][0], x))
+        for (a, ya), (b, yb) in zip(LARGO, LARGO[1:]):
+            if x <= b: return ya + (yb - ya) * (x - a) / (b - a)
+    yc = lambda x: sum(reta(x + 10 * k) for k in range(-5, 6)) / 11       # sem quina: média de 100 mm
+    AB = 28.0                                                     # quanto a ponta do braço fica mais para fora que no primeiro desenho (108 mm)
     ret = lambda y, z, l, a, r: anel([(y - l + r, z - a + r, r), (y + l - r, z - a + r, r), (y + l - r, z + a - r, r), (y - l + r, z + a - r, r)], 64)
     b = None
     for s in (-1, 1):
         # Tubo retangular em seções [x, y do centro, z do centro, meia largura, meia altura], de trás para a frente.
-        SEC = [(-603, 108, 2, 15, 26), (-480, 108, 2, 15, 27), (-330, 106, 1, 15, 29), (-200, 101, 0, 15, 30), (-90, 95, 0, 14.5, 26), (-30, 92.5, 0, 14, 21), (0, 92, 0, 14, 18)]
-        viga = solido([(ret(s * y, z, l, a, 5), x) for x, y, z, l, a in SEC], "x"); mais(viga, cil(23, *sorted((s * 77, s * 107)), eixo="y"))
+        SEC = [(x, yc(x), z, l, a) for x, z, l, a in ((-LB - 50, 2, 15, 26), (-LB + 73, 2, 15, 27), (-460, 1.8, 15, 27.5), (-420, 1.5, 15, 28.1), (-380, 1.3, 15, 28.6), (-LB + 250, 1, 15, 29), (-280, .8, 15, 29.4), (-240, .4, 15, 29.8), (-200, 0, 15, 30), (-150, 0, 14.8, 28.4), (-90, 0, 14.5, 26), (-30, 0, 14, 21), (0, 0, 14, 18))]
+        viga = solido([(ret(s * y, z, l, a, 5), x) for x, y, z, l, a in SEC], "x"); mais(viga, cil(23, *sorted((s * 79, s * 112)), eixo="y"))
         b = mais(b, viga) if b else viga
+    # Lugar e contorno da travessa pela foto de cima (JL122013-balanca-ml-1): entre 190 e 247 mm atrás do pivô no meio, uma janela de cantos redondos na frente dela, por onde passa a torre do
+    # silencioso, e a borda de trás que abre até a face de dentro dos braços.
     # Travessa de chapa dobrada entre os braços: em cima, uma chapa que sobe até os braços; atrás, uma parede alta em U para o pneu; por baixo, oca.
-    fr = lambda y: -130 + 104 * (abs(y) / 92) ** 2.2; tr = lambda y: -226 - 160 * max(0.0, (abs(y) - 30) / 62) ** 2.6
+    no_braco = lambda y: next(-x for x in range(0, 400, 2) if yc(-x) >= y)            # de onde o meio do braço passa de `y`
+    def fr(y):
+        u = abs(y); return -190 + 42 * (u / 70) ** 5 if u <= 70 else -148 + 16 * (u - 70) if u < 72 else -116 + 5.2 * (u - 72) if u < 86 else -40 if u < 97 else no_braco(u) - 20
+    tr = lambda y: -247 - 0.56 * max(0.0, (abs(y) - 37) / 1.08) ** 1.29
     def topo(y):
-        u = min(1.0, max(0.0, (abs(y) - 34) / 34)); return 4.5 + 17 * u * u * (3 - 2 * u)
-    Y = [-92 + 4 * k for k in range(47)]
+        u = min(1.0, max(0.0, (abs(y) - 34) / 42)); return 4.5 + 17 * u * u * (3 - 2 * u)
+    Y = [-114 + 4 * k for k in range(58)]
+    baixo = lambda y: -29 + 8 * min(1.0, max(0.0, (abs(y) - 66) / 8))            # perto do pivô o braço é mais baixo
     faixa = lambda x0, x1, z0, z1: [(z0, x0), (z1 - 4, x0), (z1 - 1.2, x0 + 1.2), (z1, x0 + 4), (z1, x1 - 4), (z0, x1)]
-    t = solido([(faixa(tr(y), fr(y), -29, topo(y)), y) for y in Y], "y")
-    menos(t, solido([(faixa(tr(y) + 5, fr(y) - 5, -40, topo(y) - 5), y) for y in Y if abs(y) < 66], "y")); mais(b, t)
-    mais(b, solido([([(-6, tr(y) - 1.6), (-1, tr(y) - 1.6), (-1, tr(y) + 3), (-6, tr(y) + 3)], y) for y in Y if abs(y) < 74], "y"))          # vinco da parede
+    t = solido([(faixa(tr(y), fr(y), baixo(y), topo(y)), y) for y in Y], "y")
+    menos(t, solido([(faixa(tr(y) + 5, fr(y) - 5, -40, topo(y) - 5), y) for y in Y if abs(y) < 68], "y")); mais(b, t)
+    mais(b, solido([([(-6, tr(y) - 1.6), (-1, tr(y) - 1.6), (-1, tr(y) + 3), (-6, tr(y) + 3)], y) for y in Y if abs(y) < 80], "y"))          # vinco da parede
     # Orelhas soldadas de lado e em cima (paralama, protetor da corrente, freio) e a chapa em L sobre a borda da travessa.
-    for x, y, z, a in ((-330, 106, 29, 16), (-425, 108, 27, 20), (-300, -105, 29, 18), (-400, -107, 28, 22), (-560, -100, 27, 16), (-500, -116, 27, 13)):
+    ORELHAS = [(x, l * (yc(x) + d), z, a) for x, l, d, z, a in ((-330, 1, 0, 29, 16), (-425, 1, 0, 27, 20), (-300, -1, 0, 29, 18), (-400, -1, 0, 28, 22), (-LB - 7, -1, -8, 27, 16), (-LB + 53, -1, 8, 27, 13))]
+    for x, y, z, a in ORELHAS:
         mais(b, prisma(casco([(z - 3, x - 5, 5), (z - 3, x + 5, 5), (z + a, x, 7.5)]), y - 2.2, y + 2.2, "y"))
-    mais(b, prisma(casco([(-22, -480, 9), (-46, -486, 8)]), 98, 103, "y"), caixa(-222, -196, 60, 84, 17, 23))
+    mais(b, prisma(casco([(-22, -LB + 73, 9), (-46, -LB + 67, 8)]), yc(-LB) - 10, yc(-LB) - 5, "y"), caixa(-243, -217, 62, 86, 17, 23))
     fundido(b, 1.1, 4, 13000)
     for s in (-1, 1):
-        menos(b, caixa(-620, -594.9, *sorted((s * 97, s * 119)), -20, 24)); furo(b, 16, *sorted((s * 60, s * 120)), eixo="y")
-        menos(b, prisma(casco([(0, -LB + 14, 9), (0, -LB - 14, 9)]), *sorted((s * 60, s * 140)), "y"))    # rasgo do eixo
-        menos(b, caixa(-620, -503, *sorted((s * 121.6, s * 140)), -40, 25.5))
+        menos(b, caixa(-LB - 90, -LB - 41.9, *sorted((s * (97 + AB), s * (119 + AB))), -20, 24)); furo(b, 16, *sorted((s * 60, s * 125)), eixo="y")
+        menos(b, prisma(casco([(0, -LB + 14, 9), (0, -LB - 14, 9)]), *sorted((s * 60, s * 190)), "y"))    # rasgo do eixo
+        menos(b, caixa(-LB - 90, -LB + 50, *sorted((s * (121.6 + AB), s * 190)), -40, 25.5))
     PF = [(0, 0, 27), (-90, 0, 32)]; larg = lambda d: casco([(z, x, r + d) for x, z, r in PF] + [(0, -190, 36 + d)])
-    menos(b, menos(prisma(larg(0.8), 80.4, 104.6, "y"), prisma(larg(-4.8), 60, 130, "y"), caixa(-320, -196, 60, 130, -80, 80)))      # vão da guia da corrente
-    menos(b, caixa(-224, -146, -26, 26, 3.9, 60), caixa(-252, -225, -26, 26, -40, 30))
-    for x, y, z in ((-330, 106, 45), (-425, 108, 47), (-300, -105, 47), (-400, -107, 50), (-560, -100, 43), (-500, -116, 40), (-486, 100, -46)):
+    menos(b, menos(prisma(larg(0.8), 86.4, 125, "y"), prisma(larg(-4.8), 60, 130, "y"), caixa(-320, -196, 60, 130, -80, 80)))      # vão da guia da corrente
+    menos(b, caixa(-245, -184, -26, 26, 3.9, 60), caixa(-273, -246, -26, 26, -40, 30))
+    for x, y, z in [(x, y, z + a) for x, y, z, a in ORELHAS] + [(-LB + 67, yc(-LB) - 7.5, -46)]:
         furo(b, 3.2, y - 9, y + 9, (z, x), "y", 24)
     pronta(b, "balanca")
     # Suporte do amortecedor: base, duas orelhas altas de chapa e as abas que descem pela parede da travessa, do lado do pneu.
-    sp = mais(prisma(casco([(-222, 21, 3), (-222, -21, 3), (-152, 21, 3), (-152, -21, 3)]), 4, 8), caixa(-229.5, -222, -24, 24, -9, 8), caixa(-229.5, -225.1, -24, -8, -25, 0))
+    sp = mais(prisma(casco([(-243, 21, 3), (-243, -21, 3), (-194, 21, 3), (-194, -21, 3)]), 4, 8), caixa(-250.5, -243, -24, 24, -9, 8), caixa(-250.5, -246.1, -24, -8, -25, 0))
     for y in (-16.5, 16.5):
-        mais(sp, prisma(casco([(OZ, OX, 15), (6, -220, 3), (6, -154, 3)]), y - 3, y + 3, "y"))
-    menos(sp, caixa(-225, -142, -40, 40, -40, 4)); furo(sp, 5.15, -30, 30, (OZ, OX), "y")
+        mais(sp, prisma(casco([(OZ, OX, 15), (6, -241, 3), (6, -194, 3)]), y - 3, y + 3, "y"))
+    menos(sp, caixa(-246, -180, -40, 40, -40, 4)); furo(sp, 5.15, -30, 30, (OZ, OX), "y")
     for y in (-16.5, 16.5):
-        furo(sp, 5, y - 5, y + 5, (30, -200), "y", 24)            # alívio da chapa
+        furo(sp, 5, y - 5, y + 5, (30, -218), "y", 24)            # alívio da chapa
     pronta(sp, "suporte_amortecedor", 0.6)
     q = mais(cil(5, -24, 22, (OZ, OX), "y"), cil(8, -30, -23.9, (OZ, OX), "y")); furo(q, 4, -31, -26, (OZ, OX), "y", 6); mais(q, cil(8, 19.6, 27, (OZ, OX), "y", 6)); pronta(q, "parafuso_baixo", 0.4)
     # Pivô: eixo, luvas, rolamentos e espaçador central.
@@ -139,26 +157,26 @@ elif QUAL == "balanca":
         pronta(menos(cil(15.95, *y(80, 104), eixo="y"), cil(12, -140, 140, eixo="y")), f"rolamento_{n}", 0.4)
         pronta(menos(solido([(circ(17), y(134.2, 144)[0]), (circ(17), y(134.2, 144)[1])], "y"), cil(13.6, *y(120, 141), eixo="y")), f"tampa_pivo_{n}", 1.2)
         # Chapa da ponta com o rasgo, esticador em gota com furos de tamanhos diferentes e o calço em losango.
-        ch = menos(prisma(casco([(-20, -599, 2), (20, -599, 2), (-20, -508, 2), (20, -508, 2)]), *y(121.75, 123.85), "y"), prisma(casco([(0, -LB + 14, 9), (0, -LB - 14, 9)]), *y(110, 140), "y"),
-                   *[prisma(casco([(z, x, 4) for x in (-LB - 7, -LB + 7)]), *y(110, 140), "y") for z in (-22.5, 22.5)]); pronta(ch, f"chapa_ponta_{n}", 0.3)
-        e = prisma(casco([(2, -LB, 36), (-34, -LB + 42, 9)]), *y(124, 128), "y")
+        ch = menos(prisma(casco([(-20, -LB - 46, 2), (20, -LB - 46, 2), (-20, -LB + 45, 2), (20, -LB + 45, 2)]), *y(121.75 + AB, 123.85 + AB), "y"), prisma(casco([(0, -LB + 14, 9), (0, -LB - 14, 9)]), *y(110, 190), "y"),
+                   *[prisma(casco([(z, x, 4) for x in (-LB - 7, -LB + 7)]), *y(110, 190), "y") for z in (-22.5, 22.5)]); pronta(ch, f"chapa_ponta_{n}", 0.3)
+        e = prisma(casco([(2, -LB, 36), (-34, -LB + 42, 9)]), *y(124 + AB, 128 + AB), "y")
         for g, rf in enumerate((8.5, 7.5, 6.2, 5)):
-            u = 0.75 - g * 0.85; furo(e, rf, *y(110, 140), (2 + 24.5 * math.cos(u), -LB + 24.5 * math.sin(u)), "y", 28)
-        furo(e, 4, *y(110, 140), (-34, -LB + 42), "y", 24); furo(e, 8.6, *y(110, 140), (0, -LB), "y"); pronta(e, f"esticador_{n}", 0.5)
-        pronta(menos(prisma(casco([(0, -LB, 12.5), (-11, -LB + 13, 3), (11, -LB - 13, 3)]), *y(128.1, 133), "y"), cil(8.6, *y(100, 140), (0, -LB), "y")), f"calco_esticador_{n}", 0.6)
+            u = 0.75 - g * 0.85; furo(e, rf, *y(110, 190), (2 + 24.5 * math.cos(u), -LB + 24.5 * math.sin(u)), "y", 28)
+        furo(e, 4, *y(110, 190), (-34, -LB + 42), "y", 24); furo(e, 8.6, *y(110, 190), (0, -LB), "y"); pronta(e, f"esticador_{n}", 0.5)
+        pronta(menos(prisma(casco([(0, -LB, 12.5), (-11, -LB + 13, 3), (11, -LB - 13, 3)]), *y(128.1 + AB, 133 + AB), "y"), cil(8.6, *y(100, 190), (0, -LB), "y")), f"calco_esticador_{n}", 0.6)
         # Eixo de 15 mm: é o furo dos rolamentos 6202 e 6302 da prancha 34. Entre os dois espaçadores da direita e o braço da balança fica o olhal do suporte da pinça.
-        # Do lado do disco são dois (prancha 34 da UG2, itens 22 e 23): o curto junto do cubo e o comprido por fora, na proporção do desenho (1 para 1,4).
-        for nome, r0, h0, h1 in (((f"espacador_roda_{n}", 13, 66, 92.6),) if n == "e" else (("espacador_roda_d2", 12.6, 66.1, 69.1), ("espacador_roda_d", 13, 69.2, 73.9))):
-            pronta(menos(cil(r0, *y(h0, h1), (0, -LB), "y"), cil(7.6, -140, 140, (0, -LB), "y")), nome, 0.5)
-        pronta(menos(prisma([(-16, -597), (20, -597), (20, -606), (-16, -606)], *y(98.5, 117.5), "y")), f"tampa_ponta_{n}", 0.8)
-    pronta(mais(cil(7.5, -142, 142, (0, -LB), "y"), cil(12, 133.2, 142, (0, -LB), "y", 6), cil(12, -142, -133.2, (0, -LB), "y", 6)), "eixo_roda", 0.6)
-    # Protetor da corrente: fita dobrada em volta da ponta do braço esquerdo.
-    PF = [(0, 0, 27), (-90, 0, 32)]; f = prisma(casco([(z, x, r) for x, z, r in PF] + [(0, -190, 36)]), 81, 104, "y"); menos(f, prisma(casco([(z, x, r - 4) for x, z, r in PF] + [(0, -190, 32)]), 60, 130, "y"), caixa(-300, -175, 60, 130, -80, 80))
+        # Do lado do disco são dois (prancha 34 da UG2, itens 22 e 23): o curto entre o cubo e o suporte da pinça e o comprido por fora dele, até o braço. Comprimentos: o que sobra entre as peças (supostos).
+        for nome, r0, h0, h1 in (((f"espacador_roda_{n}", 13, 66, 92.6 + AB),) if n == "e" else (("espacador_roda_d2", 12.6, 66.1, 73.9), ("espacador_roda_d", 13, 93, 92.6 + AB))):
+            pronta(menos(cil(r0, *y(h0, h1), (0, -LB), "y"), cil(7.6, -190, 190, (0, -LB), "y")), nome, 0.5)
+        pronta(menos(prisma([(-16, -LB - 44), (20, -LB - 44), (20, -LB - 53), (-16, -LB - 53)], *y(98.5 + AB, 117.5 + AB), "y")), f"tampa_ponta_{n}", 0.8)
+    pronta(mais(cil(7.5, -142 - AB, 142 + AB, (0, -LB), "y"), cil(12, 133.2 + AB, 142 + AB, (0, -LB), "y", 6), cil(12, -142 - AB, -133.2 - AB, (0, -LB), "y", 6)), "eixo_roda", 0.6)
+    # Protetor da corrente: fita dobrada em volta da ponta do braço esquerdo, com a corrente (101 mm do meio) em cima dela.
+    PF = [(0, 0, 27), (-90, 0, 32)]; f = prisma(casco([(z, x, r) for x, z, r in PF] + [(0, -190, 36)]), 87, 110.5, "y"); menos(f, prisma(casco([(z, x, r - 4) for x, z, r in PF] + [(0, -190, 32)]), 60, 130, "y"), caixa(-300, -175, 60, 130, -80, 80))
     pronta(f, "protetor_corrente", 0.8)
-    exportar(SAIDA, REL, ["larguras, alturas e espessuras da balança", "vão entre os braços, pelo pneu de 130 mm", "posição do suporte do amortecedor (fatos monoshock.dist_pivo e altura_balanca, medidos no desenho da peça, confiança baixa)", "rolamentos, luvas e eixo"])
+    exportar(SAIDA, REL, ["espessuras da balança e o braço direito, espelho do esquerdo", "comprimento dos espaçadores da roda", "posição do suporte do amortecedor (fatos monoshock.dist_pivo e altura_balanca, medidos no desenho da peça, confiança baixa)", "rolamentos, luvas e eixo"])
 
 elif QUAL == "quadro":
-    U = (-56.01, 296.29)                                         # olhal de cima, em relação ao pivô (modelo monoshock)
+    U = (-63.90, 293.20)                                         # olhal de cima, em relação ao pivô (modelo monoshock)
     d = Vector((math.cos(math.radians(54.3)), 0, math.sin(math.radians(54.3)))); T = (U[0] + 48 * d.x, U[1] + 48 * d.z)
     CAM = [(0, 0, 34), (22, 70, 30), (36, 150, 27), (34, 232, 26), (10, 292, 26), (T[0] - 5, T[1] + 2, 27)]
     for _ in range(2):                                             # curva suave
@@ -173,7 +191,7 @@ elif QUAL == "quadro":
     mais(q, cil(16, -118, 118, (T[1], T[0]), "y"))
     for y in (-16.5, 16.5):
         mais(q, prisma(casco([(U[1], U[0], 13.5), (T[1], T[0], 17)]), y - 3, y + 3, "y"))
-    fundido(q, 1.0, 4, 8500)
+    fundido(q, 1.03, 4, 8500)
     menos(q, cil(23, -13.2, 13.2, (U[1], U[0]), "y")); furo(q, 5.15, -40, 40, (U[1], U[0]), "y"); furo(q, 8.1, -140, 140, eixo="y")
     menos(q, cil(20, -30, -19.4, (U[1], U[0]), "y"), cil(20, 19.4, 30, (U[1], U[0]), "y"))
     menos(q, cil(26, 110, 113.05, eixo="y"), cil(26, -113.05, -110, eixo="y"), cil(20, 124.9, 130, eixo="y"), cil(20, -130, -124.9, eixo="y")); pronta(q, "quadro")

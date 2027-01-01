@@ -1008,16 +1008,12 @@
      "modelo": "balanca.pivo",
      "sigma_px": 3,
      "metodo": "à mão: centro da porca grande na chapa do quadro, atrás do motor",
-     "suposicao": "essa porca é a do pivô da balança",
+     "suposicao": "essa porca é a do pivô da balança; até a P111 esta marca calibrava balanca.comprimento e balanca.angulo_pivo, que agora vêm das fotos do giro",
      "pontos": [
       [
        497,
        441
       ]
-     ],
-     "calibra": [
-      "balanca.comprimento",
-      "balanca.angulo_pivo"
      ]
     },
     {

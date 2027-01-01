@@ -86,10 +86,11 @@ describe('E015 corrente (só verificação)', () => {
     expect(Math.abs(naLinha.excessoMin - naLinha.excessoInicial)).toBeLessThan(0.0005);
   });
 
-  it('com a geometria da E010, a corrente teria de esticar ao comprimir a suspensão', () => {
+  it('com o pinhão e o pivô das fotos do giro, falta menos de 2 mm de corrente ao comprimir; com o pinhão de antes da P121 (0,06 rad), faltavam mais de 10', () => {
     const r = CO.resumo(entradaCorrente());
     expect(r.estica).toBe(true);
-    expect(r.excessoMin).toBeLessThan(-0.01);
+    expect(r.excessoMin).toBeGreaterThan(-0.002);
+    expect(CO.resumo(entradaCorrente({ 'trans.angulo_balanca': 0.06, 'balanca.comprimento': 0.553, 'balanca.angulo_pivo': 0.134 })).excessoMin).toBeLessThan(-0.01);
   });
 });
 

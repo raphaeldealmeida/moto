@@ -1,5 +1,6 @@
 // P86: a roda traseira de liga pelas fotos. Forma geral, raios em Y, furos e janelas do cubo, e o que passa perto dela na moto.
 import { describe, expect, it } from 'vitest';
+import { valor } from '../src/parametros';
 import { dentro, pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const dir = '../public/pecas/detalhado/', bruto = pecasDoGlb(`${dir}susp-t-roda.glb`), O: P = [0, 0, 0];
@@ -51,7 +52,7 @@ describe('roda traseira de liga (P86)', () => {
     for (let k = 0; k < 6; k++) { const a = (k * Math.PI) / 3; expect(dentro(aro, 61 * Math.sin(a), -58, 61 * Math.cos(a))).toBe(false); }
   });
   it('nada da balança encosta na roda: eixo, espaçadores, braços e esticadores', () => {
-    const b: [string, Solido][] = [...pecasDoGlb(`${dir}susp-t-balanca.glb`)].map(([n, t]) => [n, solido(t, 0.15, 4)]), d: P = [553, 0, 0], out: string[] = [];
+    const b: [string, Solido][] = [...pecasDoGlb(`${dir}susp-t-balanca.glb`)].map(([n, t]) => [n, solido(t, 0.15, 4)]), d: P = [1000 * valor('balanca.comprimento'), 0, 0], out: string[] = [];
     for (const [n, s] of b) for (const [m, r] of S) { const q = penetra(s, d, r, O) + penetra(r, O, s, d); if (q > 5) out.push(`${n} × ${m}: ${q}`); }
     expect(out).toEqual([]);
   });

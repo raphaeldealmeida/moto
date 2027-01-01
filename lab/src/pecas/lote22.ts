@@ -19,13 +19,13 @@ export const COTAS_LOTE22: Record<string, string> = {
   'p13.7': `engrenagem movida do balanceador: 40 dentes, raio primitivo 32 mm e largura 8 mm (suposição: nenhuma fonte dá o número de dentes), no eixo do balanceador`,
   'p12.7': `interruptor do indicador de ponto morto: cilindro Ø 16 × 20 mm (${SUP}) na lateral do cárter, no lado da corrente, na ponta do tambor seletor (suposição de posição)`,
   'p11.17': `trinco do tambor: caixa 30 × 10 × 30 mm (${SUP}) na ponta do tambor seletor, do lado oposto à corrente (suposição de posição); a mola e o rolete não foram desenhados`,
-  'p28.17': `eixo do pivô da balança: cilindro Ø 18 × 260 mm (${SUP}), no pivô do modelo (fato balanca.comprimento e balanca.angulo_pivo, foto-calibrados); diâmetro e comprimento são suposição`,
-  'p28.5': `rolamentos de agulhas do pivô (quantidade 2): anéis de 22 × 16 × 16 mm (${SUP}; o catálogo não dá a medida do DG171018) a ±100 mm do plano médio, no eixo do pivô (suposição de posição)`,
+  'p28.17': `eixo do pivô da balança: cilindro Ø 16 × 268 mm, como na página da suspensão (${SUP}), no pivô lido nas fotos do giro (fatos balanca.comprimento e balanca.angulo_pivo)`,
+  'p28.5': `rolamentos de agulhas do pivô (quantidade 2): anéis de 22 × 16 × 16 mm (${SUP}; o catálogo não dá a medida do DG171018) a ±92 mm do plano médio, dentro dos tubos da balança, no eixo do pivô (suposição de posição)`,
 };
 
 export function geometriaLote22(s: Subst = {}): Geometria[] {
   const r = refTrem(s);
-  const K = r.virabrequim, e = r.cilindro, I = r.eixoEntrada, O = r.pinhao, lc = r.ladoCorrente;
+  const K = r.virabrequim, e = r.cilindro, O = r.pinhao, lc = r.ladoCorrente;
   const f: V3 = [e[2], 0, -e[0]];                              // para a frente, perpendicular ao cilindro
   const deck = r.manivela + r.biela;
   const cab = (t: number, fy = 0, y = 0): V3 => comY(soma(soma(K, esc(e, deck + t)), esc(f, fy)), y);
@@ -56,15 +56,15 @@ export function geometriaLote22(s: Subst = {}): Geometria[] {
     formas: [{ tipo: 'engrenagem', centro: comY(B, -lc * 0.05), eixo: Y, raio: 0.032, dentes: 40, largura: 0.008, furo: 0.015 }] });
 
   // Tambor seletor (mesmo ponto do lote 21): interruptor de neutro e trinco.
-  const zT = Math.min(I[2], O[2]) - 0.065, xT = (I[0] + O[0]) / 2, tN: V3 = [O[0] + TAMBOR[1] / 1000, 0, O[2] + TAMBOR[0] / 1000];   // o interruptor fica na ponta do tambor, no lugar em que a página do câmbio o desenha
+  const tN: V3 = [O[0] + TAMBOR[1] / 1000, 0, O[2] + TAMBOR[0] / 1000];   // o interruptor fica na ponta do tambor, no lugar em que a página do câmbio o desenha
   g.push({ id: 'p12.7', cor: '#8c6bb1', explosao: [0, lc * 0.1, 0], rotulo: comY(tN, lc * 0.098),
     formas: [{ tipo: 'cilindro', centro: comY(tN, lc * 0.098), eixo: Y, raio: 0.008, comprimento: 0.02 }] });
-  g.push({ id: 'p11.17', cor: '#8c6bb1', explosao: [0, -lc * 0.1, -0.03], rotulo: [xT + 0.02, -lc * 0.07, zT + 0.02], formas: [cx([xT + 0.02, -lc * 0.07, zT + 0.02], [0.03, 0.01, 0.03])] });
+  g.push({ id: 'p11.17', cor: '#8c6bb1', explosao: [0, -lc * 0.1, -0.03], rotulo: soma(comY(tN, -lc * 0.07), [0.02, 0, 0.02]), formas: [cx(soma(comY(tN, -lc * 0.07), [0.02, 0, 0.02]), [0.03, 0.01, 0.03])] });
 
   // Pivô da balança: eixo e dois rolamentos de agulhas.
   const P = r.pivo;
-  g.push({ id: 'p28.17', cor: '#9aa3ad', explosao: [-0.0333, 0.0, -0.0802], rotulo: soma(P, [0, 0.14, 0]), formas: [{ tipo: 'cilindro', centro: P, eixo: Y, raio: 0.009, comprimento: 0.26 }] });
-  g.push({ id: 'p28.5', cor: '#c0c4ca', explosao: [-0.0333, 0.0, -0.0402], rotulo: comY(P, 0.1),
-    formas: [0.1, -0.1].map((y): Forma => ({ tipo: 'anel', centro: comY(P, y), eixo: Y, raioExt: 0.011, raioInt: 0.008, espessura: 0.016 })) });
+  g.push({ id: 'p28.17', cor: '#9aa3ad', explosao: [-0.0375, 0.0, -0.0802], rotulo: soma(P, [0, 0.14, 0]), formas: [{ tipo: 'cilindro', centro: P, eixo: Y, raio: 0.008, comprimento: 0.268 }] });
+  g.push({ id: 'p28.5', cor: '#c0c4ca', explosao: [-0.0375, 0.0, -0.0402], rotulo: comY(P, 0.092),
+    formas: [0.092, -0.092].map((y): Forma => ({ tipo: 'anel', centro: comY(P, y), eixo: Y, raioExt: 0.011, raioInt: 0.008, espessura: 0.016 })) });
   return g;
 }

@@ -3,7 +3,8 @@
 Uso: python3 ref/olhal_desenho.py   (só biblioteca padrão; imprime mediana e faixa de 90 %)
 
 Desenho: as bordas paralelas continuam paralelas (o vetor entre os dois pivôs e o vetor entre os dois rasgos do eixo têm a
-mesma inclinação), então a projeção é ortográfica e basta conhecer um comprimento: balanca.comprimento (0,553 m).
+mesma inclinação), então a projeção é ortográfica e basta conhecer um comprimento: o da balança (0,553 m
+na época da P05; a P111 o pôs em 0,571, 3 % a mais, o que mudaria o olhal em 3 %, bem dentro da faixa dele).
 Hipóteses: a vertical da moto é a vertical do desenho; a linha pivô-eixo desce de 0 a 0,15 rad para trás; o suporte fica no
 meio da moto, com até 20 mm de desvio. As três figuras parecem o mesmo modelo de computador: não são fontes independentes.
 

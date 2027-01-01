@@ -704,6 +704,8 @@ Passa se:
 
 **Expectativa, escrita antes:** na E010 a traseira passa a afundar mais na arrancada, porque o pinhão sobe mais que o pivô; na E015 a corrente fica mais folgada na linha do piloto, perto da ponta da faixa antiga.
 
+**Resultado (01/01/2027; só verificação):** o lugar mudou, tudo de uma vez, e as duas coisas esperadas aconteceram. E010: de subir 9,2 mm para abaixar 0,7 mm na largada (anti-agachamento de 130 para 99 %). E015: de faltarem 16 mm de corrente para faltar 1,4 mm. Os 10 pares da P111 saíram da lista. Entraram dois pares de folga entre lugares supostos (trinco × cesta, 0,9 mm; trinco × bomba de óleo, 2,0 mm), e a chapa de troca passou a entrar mais na cesta (de 2,7 para 5,9 mm): motivo escrito na lista. **Juízes (três, sem contexto, ordem trocada):** balança 3,5, 4 e 3,5, média 3,7, contra 2,5, 3 e 2,5 da anterior; câmbio 3,5, 3,5 e 3,5 contra 2,5, 2,5 e 2,5. Passa nas duas, sem usar a correção. Conferência que não entrou na conta: na foto do manual do proprietário, o emblema da tampa da embreagem errava 19,4 mm e erra 12,8.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |

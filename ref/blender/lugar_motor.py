@@ -8,7 +8,7 @@ import pathlib
 
 FATOS = {f["id"]: f["valor"] for f in json.load(open(pathlib.Path(__file__).resolve().parents[2] / "dados/fatos.json", encoding="utf-8"))["fatos"]}
 _no = lambda p, a, d: (p[0] + d * math.cos(a), p[1] + d * math.sin(a))
-ANG_CAMBIO = .75                                                           # o mesmo de trem-forca.ts (suposto)
+ANG_CAMBIO = -.47                                                          # o mesmo de trem-forca.ts: a entrada fica à frente e 27° abaixo da saída (P121)
 PINHAO = _no((0, FATOS["pneu.t.raio"] * 1000), FATOS["trans.angulo_balanca"], FATOS["trans.distancia_pinhao_coroa"] * 1000)
 ENTRADA = _no(PINHAO, ANG_CAMBIO, FATOS["trans.distancia_eixos_cambio"] * 1000)
 _dp = FATOS["trans.distancia_primaria"] * 1000

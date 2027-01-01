@@ -15,6 +15,7 @@ export function montarE010(alvo: HTMLElement) {
     'O que decide se a traseira abaixa ou levanta: a mola, o amortecedor ou a geometria da balança e da corrente?',
   ]);
   const { visual, lado, dl, graficos } = layout(alvo);
+  visual.append(h('p', { class: 'selo selo-peq' }, 'Em 01/01/2027 o lugar do pinhão e o do pivô passaram a vir das fotos do giro. A conta é a mesma, mas o resultado mudou: na largada, a traseira subia 9,2 mm (anti-agachamento de 130 %) e agora quase não se mexe: abaixa 0,7 mm (99 %). A faixa vai de subir 5,6 a abaixar 7,8 mm: o sentido não está garantido.'));
   const cena = h('div', { class: 'cena-arfagem' });
   const tempo = h('div', { class: 'controles-foto' });
   tempo.innerHTML = '<label>Instante <input type="range" min="0" max="1" step="0.001" value="0.6" data-k="t"> <span data-k="tv"></span></label>'
