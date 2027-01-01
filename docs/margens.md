@@ -963,6 +963,8 @@ Passa se:
 4. o rebaixo e o tubo curto: medida do desvio e motivo na ficha, sem apresentar como forma da peça;
 5. moto inteira em até 6 MB e 640 mil triângulos; testes, tipos, build e `unittest` passam.
 
+**Resultado (01/01/2027):** passa. Tampa com duto: 3,7, 3,75 e 3,6, média 3,68; a de antes, 3,45, 3,4 e 3,45, média 3,43. São três juízes novos, depois da primeira rodada (médias perto de 3,5, sem diferença clara entre as versões) e da única correção. Nenhum dos quatro pontos é mais o maior desvio: agora é o recorte do canto, visto por dentro. Testes da injeção e `atravessam` sem exceção nova. O rebaixo e o tubo curto ficam, com o motivo na ficha (P137).
+
 ## P125: traseira do tanque interno (regra escrita antes de mudar a forma, 01/01/2027)
 
 **Só verificação.** As fotos e o volume publicado entram na conta; nada é previsto.
@@ -981,6 +983,8 @@ Passa se:
 4. nenhum juiz: a mudança tem de 1 a 10 mm em três detalhes, e a nota da peça é a da P92. O gancho de antes e de agora aparece ao lado da foto no laudo;
 5. testes, tipos, build e `unittest` passam.
 
+**Resultado (01/01/2027):** passa, menos um par. Gancho com 4,6 mm de folga (entrava 4,9) e prisioneiro com 0,3 (entrava 1,0). **As orelhas da ponte ainda entram 1,2 mm nas presilhas da capa:** elas cruzam o plano da presilha inclinadas 29°, na janela em que as duas se prendem; estreitá-las não mudou nada, então voltaram à largura de antes. Só sairiam endireitando a orelha, e a inclinação é a da foto. Volume até a boca: 12,16 L.
+
 ## P134: anel de trava do tensor e lado da aba do cubo (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
 
 **Só verificação.** As fotos são as da P113 (JC101034) e da P130 (YJP88009), pelas mesmas câmeras.
@@ -997,6 +1001,8 @@ Passa se:
 2. **lado da aba:** os mesmos juízes dão nota de 1 a 5 à semelhança com a foto 4: média de 3,5 ou mais, sem arredondar, e não pior que a de antes na mesma rodada; o lado dos dentes também recebe nota, e não pode cair abaixo da de antes. Uma correção é permitida, com três juízes novos; abaixo de 3,5, publica com a nota e o motivo na ficha;
 3. `embreagem-rampas.test.ts` e `tensor3d.test.ts` passam sem mudar uma linha; `embreagem3d.test.ts` e `atravessam.test.ts` passam sem exceção nova;
 4. moto inteira em até 6 MB e 640 mil triângulos, sem aliviar a embreagem; testes, tipos, build e `unittest` passam.
+
+**Resultado (01/01/2027):** anel limpo para três de três (o de antes, para nenhum): passa. Lado da aba: primeira rodada 2,5, 3,0 e 3,0 (a de antes, 3,1, 2,8 e 2,8), por pontas agudas ao lado dos copos; depois da única correção, três juízes novos deram 3,1, 3,2 e 3,0, média 3,1 (a de antes, 2,6, 2,6 e 2,5): **não passa nos 3,5**, mas é melhor que a de antes. Dentes: 3,6, 3,5 e 3,4, iguais aos de antes. Rampas e tensor sem mudar uma linha de teste.
 
 ## Histórico
 

@@ -108,8 +108,8 @@ function setorRedondo(r0: number, r1: number, meio: number, meia: number, canto:
 }
 /** A parede do copo `k` na altura `s`: começa rente ao ressalto do meio e sobe para fora, até a coroa de dentes. Contorno em volta do meio furo do copo. */
 function paredeDoCopo(ang: number, s: number): { contorno: P2[]; furo: boolean } {
-  const c0 = 0.028, rf = 0.0099, u0 = 0.0155 + ((s - 0.035) / (S_PAREDE_COPO - 0.035)) * 0.0232, A = 23.6 * (Math.PI / 180), roda = ([u, v]: P2): P2 => [u * Math.cos(ang) - v * Math.sin(ang), u * Math.sin(ang) + v * Math.cos(ang)];
-  const volta: P2[] = [...Array.from({ length: 25 }, (_, i): P2 => pol(0.03888, -A + (2 * A * i) / 24)), ...Array.from({ length: 53 }, (_, i): P2 => { const q = pol(0.0126, (Math.PI * (14 + i)) / 40); return [c0 + q[0], q[1]]; })];
+  const c0 = 0.028, rf = 0.0099, u0 = 0.0155 + ((s - 0.035) / (S_PAREDE_COPO - 0.035)) * 0.0232, A = 24.6 * (Math.PI / 180), roda = ([u, v]: P2): P2 => [u * Math.cos(ang) - v * Math.sin(ang), u * Math.sin(ang) + v * Math.cos(ang)];
+  const volta: P2[] = [...Array.from({ length: 25 }, (_, i): P2 => pol(0.03888, -A + (2 * A * i) / 24)), ...Array.from({ length: 41 }, (_, i): P2 => { const q = pol(0.0126, (Math.PI * (20 + i)) / 40); return [c0 + q[0], q[1]]; })];
   const corta = volta.flatMap((p, i): P2[] => { const q = volta[(i + 1) % volta.length], dentro = p[0] >= u0, r: P2[] = dentro ? [p] : []; if (dentro !== q[0] >= u0) { const t = (u0 - p[0]) / (q[0] - p[0]); r.push([u0, p[1] + t * (q[1] - p[1])]); } return r; });
   if (u0 <= c0 - rf || u0 >= c0 + rf) return { contorno: corta.map(roda), furo: u0 < c0 };
   const h = Math.sqrt(rf * rf - (u0 - c0) ** 2), a = Math.atan2(h, u0 - c0), arco = Array.from({ length: 25 }, (_, i): P2 => { const q = pol(rf, a - (2 * a * i) / 24); return [c0 + q[0], q[1]]; });      // do lado de cima para o de baixo, por fora

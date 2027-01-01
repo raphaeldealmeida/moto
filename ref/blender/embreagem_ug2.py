@@ -96,9 +96,9 @@ mais(ob, cone(18.6, 19.5 + E, 19.3 - E, 24 - E))                                
 mais(ob, cone(17.5 - E, 23.5, 16.0, 35.0))                                                # e do lado da aba: a alma, e o anel usinado onde a porca encosta
 mais(ob, cone(13.0, 34.5, 12.7, 36.5 - E))
 def parede(k):
-    """A parede de cada copo, do lado da aba (foto 4; P134): nasce rente à tela junto do ressalto, sobe para fora e se junta à coroa, abrindo para os lados. A altura é suposta."""
-    c, s = math.cos(braco(k)), math.sin(braco(k)); roda = lambda u, v: (u * c - v * s, u * s + v * c); t = [(RCOL + 12.3 * math.cos(q), 12.3 * math.sin(q)) for q in [math.pi * i / 40 for i in range(14, 67)]]
-    f = [(39.3 * math.cos(q * G), 39.3 * math.sin(q * G)) for q in [-23 + 46 * i / 24 for i in range(25)]]
+    """A parede de cada copo, do lado da aba (foto 4; P134): nasce rente à tela junto do ressalto, sobe para fora e se junta à coroa, abrindo para os lados em linha reta, sem pontas (correção depois dos juízes). A altura é suposta."""
+    c, s = math.cos(braco(k)), math.sin(braco(k)); roda = lambda u, v: (u * c - v * s, u * s + v * c); t = [(RCOL + 12.3 * math.cos(q), 12.3 * math.sin(q)) for q in [math.pi * i / 40 for i in range(21, 60)]]
+    f = [(39.3 * math.cos(q * G), 39.3 * math.sin(q * G)) for q in [-24 + 48 * i / 24 for i in range(25)]]
     p = prisma([roda(*q) for q in f + t], TELA[1] - 1.5, TOPO_COPO + .5); lado = lambda u: [roda(*q) for q in ((-6, -32), (u, -32), (u, 32), (-6, 32))]
     menos(p, solido([(lado(15.8), TELA[1] - .13), (lado(38.9 + 23.1 * 4 / (TOPO_COPO - TELA[1])), TOPO_COPO + 4)])); return p
 
