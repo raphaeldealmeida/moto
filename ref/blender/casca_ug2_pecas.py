@@ -164,10 +164,11 @@ def tudo(por, SAIDA, ENC):
     import casca_ug2_detalhe as d
     import casca_ug2_mecanica as m
     import casca_ug2_corpo as corpo
+    import casca_ug2_meio as meio
     import casca_ug2_traseira as tras
     corpo.tudo(P, dois, SAIDA)
     pneus(P, L, RT, RD); garfo(P, L, RD); guidao(P, dois); d.farol(P, dois); d.paralama(P, dois, L, RD); traseira(P, dois); d.lanterna(P, SAIDA)
-    d.amortecedor(P, ENC); m.tudo(P, RT); tras.tudo(P); d.esticador(P, SAIDA, ENC); d.tampa_tanque(P, SAIDA); faixas(P, SAIDA, L, RT, RD)
+    d.amortecedor(P, ENC); m.tudo(P, RT); meio.tudo(P); tras.tudo(P); d.esticador(P, SAIDA, ENC); d.tampa_tanque(P, SAIDA); faixas(P, SAIDA, L, RT, RD)
     mestre(ENC)
 
 

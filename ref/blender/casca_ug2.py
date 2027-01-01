@@ -81,7 +81,8 @@ INTEIROS = {
 
 
 SAIU = {"Plane.065", "Cylinder.012", "Plane.006", "Plane.063", "Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023", "Cylinder.009", "Cylinder.011",   # os dois últimos: aros, trocados pelos da P86 (rodas())
-        "Cube.010", "Cube.013"}   # P91, lote 3: para-lamas de trás, refeitos em casca_ug2_traseira.py
+        "Cube.010", "Cube.013",   # P91, lote 3: para-lamas de trás, refeitos em casca_ug2_traseira.py
+        "Plane.005", "Plane.002"}   # P91, lote 4: chapa preta sob a tampa do tanque e o parafuso, refeitos em casca_ug2_meio.py
 
 
 def fica(nome, lo, hi, n):
@@ -190,8 +191,8 @@ def casca():
                 continue                                                # parafuso e presilha da tampa lateral antiga (P95)
             if nome == "Cube.003" and V[:, 0].min() < .70 and V[:, 0].max() > 1.10 and V[:, 2].min() > .68:
                 continue                                                # caixa dobrada da moto antiga no lugar da tampa central do tanque (P92)
-            if nome == "Plane.005":
-                V[:, 2] += .004; V[:, 1] += .002 * np.sign(V[:, 1])     # a aba da frente da tampa lateral entra por baixo desta chapa (P95)
+            if nome == "Cube.003" and V[:, 0].min() > .66 and V[:, 1].min() < -.10 and V[:, 1].max() > .10:
+                continue                                                # caixa sob o tanque e os dois tubos atrás do radiador: não aparecem em foto nem prancha da UG2 (P91, lote 4)
             if 0.19 < V[:, 0].min() and V[:, 0].max() < .48 and V[:, 2].min() > .455 and V[:, 2].max() < .63 and np.abs(V[:, 1]).min() > .11:
                 V = bacalhau(V)
             if acab == "fosco" and V[:, 0].min() < -.15 and V[:, 0].max() < .02 and V[:, 2].min() > .885 and np.ptp(V[:, 0]) > .1:

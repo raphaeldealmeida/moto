@@ -52,3 +52,19 @@ Os seis preferiram a nova nas três peças. Na primeira rodada as letras X e Y e
 **Encontros.** Nada cruza roda, pneu, disco, coroa ou corrente. Menores folgas: capa e corrente, 0,6 mm; capa e pneu, 0,9 mm; para-lama de trás e pneu, 2,6 mm; capa e aro, 11,6 mm. A versão que os juízes viram tinha um defeito: o pé da frente da capa, do lado da corrente, entrava no pneu (82 faces). Foi levado de 6 a 21 mm à frente **depois** da rodada e das silhuetas, sem novo julgamento.
 
 **Suposto:** espessuras, fundo dos relevos, largura no nariz e tudo o que fica por dentro.
+
+## Lote 4: meio
+
+A chapa preta em losango com o parafuso, logo abaixo do tanque, dos dois lados (`ref/blender/casca_ug2_meio.py`). É a cauda preta da tampa lateral do tanque (fichas u54.2b e u54.3b), e não uma peça separada. Imagem: `conferencia-p91-meio.jpg` (foto, depois, antes).
+
+**Saíram sem substituto** a caixa sob o tanque e os dois tubos atrás do radiador: não aparecem em nenhuma foto do giro nem em prancha da UG2.
+
+**Inventário**, por um agente sem contexto e, de novo, depois do script. Na peça: o losango, a borda de cima com a quebra, o parafuso pequeno num rebaixo redondo e o vinco que separa a faixa de baixo. Fora dela: o logotipo, de propósito; o furo e os suportes do verso, escondidos. O canto com textura à frente já existia na casca.
+
+**Juízes** (nova / antiga, ordem trocada): 4 / 2, 4 / 2 e 4 / 2. **Média 4,0: passa**, na primeira rodada. Os três apontam o mesmo que falta: um vão entre a borda de cima e o tanque, maior que a fresta fina da foto; a ponta de trás termina cortada, antes do banco; a faixa de baixo é mais estreita que a real.
+
+**Silhueta:** a chapa não tem foto solta que a mostre inteira, e no giro fica dentro da silhueta. Nas 14 fotos, a média vai de 0,9184 para 0,9182; nas quatro guardadas, de 0,9267 para 0,9268. Passa. A câmera é reajustada a cada medida, e uma foto sozinha varia até 0,004 sem que a silhueta mude.
+
+**Encontros:** longe de roda e pneu.
+
+**Suposto:** a profundidade (y) da chapa. O parafuso saiu do cruzamento de três fotos (erro de 0,5 pixel ou menos).

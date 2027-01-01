@@ -17,12 +17,13 @@ PARAFUSO = (.7624, .8186)
 
 def y_chapa(x, z):
     c = float(np.clip(dentro_de(np.array([x]), np.array([z]), LOSANGO)[0] / .018, 0, 1))
-    return float(np.interp(x, [.655, .70, .762, .82, .90], [.1040, .1175, .1320, .1465, .1670])) + .004 * c
+    return float(np.interp(x, [.655, .70, .762, .82, .90], [.1040, .1175, .1320, .1530, .1760])) + .004 * c
+
 
 
 def tudo(P):
-    faixa = lambda a, b: .0030 * np.clip((np.interp(a, *zip(*VINCO)) - b) / .004, 0, 1)
+    faixa = lambda a, b: .0018 * np.clip((np.interp(a, *zip(*VINCO)) - b) / .004, 0, 1)
     for s in (1, -1):
-        P("fosco", painel(LOSANGO, lado(y_chapa, s), 0, .003, .0010, .007, relevo=faixa, tampa=True, linhas=[VINCO, [(x, z - .004) for x, z in VINCO]]))
+        P("fosco", painel(LOSANGO, lado(y_chapa, s), 0, .003, .0018, .006, relevo=faixa, tampa=True, linhas=[VINCO, [(x, z - .004) for x, z in VINCO]]))
         x, z = PARAFUSO; y = y_chapa(x, z)
         P("fosco", tubo([(x, s * (y - .001), z), (x, s * (y + .0018), z)], .0098, 28)); P("prata", tubo([(x, s * (y + .001), z), (x, s * (y + .0062), z)], [.0062, .0052], 24)); P("sulco", tubo([(x, s * (y + .0060), z), (x, s * (y + .0066), z)], .0026, 6))
