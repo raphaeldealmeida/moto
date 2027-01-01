@@ -1,5 +1,5 @@
 {
- "descricao": "P68 a P72: câmera de cada foto do giro da Bajaj, ajustada pela silhueta da casca nova, e o IoU (ref/casca/camera_fotos.py). P90: câmeras paradas, só o IoU refeito com as rodas da P86. P95: o mesmo, com as tampas laterais novas. c = azimute, elevação, rolagem (graus), distância (m), escala (px/m) e centro (px) na foto de 1059 × 706.",
+ "descricao": "P68 a P72: câmera de cada foto do giro da Bajaj, ajustada pela silhueta da casca nova, e o IoU (ref/casca/camera_fotos.py). P90: câmeras paradas, só o IoU refeito com as rodas da P86. P95: o mesmo, com as tampas laterais novas. P122: o mesmo, com os lados da moto no lugar; estas câmeras erram a elevação das fotos de lado em até 5 graus (docs/lotes/altura-casca-p122.md) e não servem para ler altura. c = azimute, elevação, rolagem (graus), distância (m), escala (px/m) e centro (px) na foto de 1059 × 706.",
  "conferencia": [
   "giro-03",
   "giro-07",
@@ -23,7 +23,7 @@
     531.714,
     347.126
    ],
-   "iou": 0.8912
+   "iou": 0.8943
   },
   "giro-02": {
    "c": [
@@ -35,7 +35,7 @@
     503.7648,
     345.8328
    ],
-   "iou": 0.9173
+   "iou": 0.9191
   },
   "giro-03": {
    "c": [
@@ -47,7 +47,7 @@
     509.3811,
     355.1522
    ],
-   "iou": 0.9099
+   "iou": 0.9145
   },
   "giro-04": {
    "c": [
@@ -59,7 +59,7 @@
     514.9835,
     353.0777
    ],
-   "iou": 0.9145
+   "iou": 0.9196
   },
   "giro-05": {
    "c": [
@@ -71,7 +71,7 @@
     544.8754,
     347.6018
    ],
-   "iou": 0.9085
+   "iou": 0.9089
   },
   "giro-06": {
    "c": [
@@ -83,7 +83,7 @@
     579.189,
     362.3847
    ],
-   "iou": 0.914
+   "iou": 0.9181
   },
   "giro-07": {
    "c": [
@@ -95,7 +95,7 @@
     562.8901,
     367.0717
    ],
-   "iou": 0.9239
+   "iou": 0.9228
   },
   "giro-08": {
    "c": [
@@ -107,7 +107,7 @@
     548.4153,
     353.1483
    ],
-   "iou": 0.882
+   "iou": 0.8842
   },
   "giro-09": {
    "c": [
@@ -119,7 +119,7 @@
     502.5687,
     354.7596
    ],
-   "iou": 0.9286
+   "iou": 0.9335
   },
   "giro-10": {
    "c": [
@@ -131,7 +131,7 @@
     499.7157,
     363.508
    ],
-   "iou": 0.9107
+   "iou": 0.9143
   },
   "giro-11": {
    "c": [
@@ -143,7 +143,7 @@
     503.9251,
     362.5887
    ],
-   "iou": 0.8812
+   "iou": 0.882
   },
   "giro-12": {
    "c": [
@@ -155,7 +155,7 @@
     532.9226,
     364.2439
    ],
-   "iou": 0.9061
+   "iou": 0.912
   },
   "giro-13": {
    "c": [
@@ -167,7 +167,7 @@
     525.8512,
     363.2269
    ],
-   "iou": 0.9303
+   "iou": 0.934
   },
   "giro-14": {
    "c": [
@@ -179,7 +179,7 @@
     572.9205,
     364.3049
    ],
-   "iou": 0.9191
+   "iou": 0.9237
   }
  }
 }

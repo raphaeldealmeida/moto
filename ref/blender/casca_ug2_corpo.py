@@ -12,6 +12,7 @@ from mathutils import Vector
 from casca_ug2_pecas import R, bvh, decalque, dentro_de, dobra, espelha_linha, grade, loft, tubo
 from casca_ug2_detalhe import arredonda, face_rabeta, inflar, painel
 from casca_ug2_mecanica import lado
+import casca_lugar as lugar
 
 
 # ---------- capa do tanque: centro, meio, ombro, vinco do ombro, meio do lado, vinco baixo, borda ----------
@@ -63,6 +64,7 @@ def chifre():
         a, d, e = R(*a), R(*d), R(*e); k = min(1, max(0, (d[0] - .985) / .060))          # 0: solta; 1: encostada na aba
         if k:
             z = alto(d[0]) + .001; d = d * (1 - k) + R(d[0], aba_y(d[0], z) + .0012, z) * k; e = e * (1 - k) + (d + R(-.002, -.007, -.012)) * k
+        a, d, e = lugar.chifre(a, d, e)                                       # P122
         n = R(.10, .62, .78); w = np.linalg.norm(d - a)
         dentro = a + R(-.016, -.020, -.022) * float(np.interp(a[0], [1.09, 1.16], [1, .08])); G.append([dentro, a, a + (d - a) * .33 + n * w * (.10 + .05 * k), a + (d - a) * .70 + n * w * (.115 + .125 * k), d, e, e + R(-.002, -.022 + .015 * k, -.002)])
     return dobra(G, 73, 61, qv=(1, 5))
@@ -70,7 +72,9 @@ def chifre():
 
 def tanque(P, dois, SAIDA):
     # a capa, a faixa dela e a peça preta de trás são a peça detalhada da P92: capa_tanque(), em casca_ug2.py
-    V, F = chifre(); P("pintura", *dois((V, F)))
+    V, F = chifre()
+    with lugar.corpo(None):                                               # já no lugar
+        P("pintura", *dois((V, F)))
     for s in (1, -1):
         P("pintura", painel(arredonda(ABA, .004), lado(aba_y, s), .0010, .006, .0026, .006, linhas=[VINCO]))
         P("fosco", painel([(1.0 + (x - 1.0) * .955, .725 + (z - .725) * .92) for x, z in ABA], lado(lambda x, z: aba_y(x, z) - .0075, s), 0, .002, .0005, .016, tampa=True))          # avesso escuro
@@ -101,6 +105,7 @@ PILOTO = [   # P95: borda de baixo lida de novo nas fotos giro-05 e giro-11 (mé
     [(.566, 0, .882), (.566, .044, .878), (.582, .096, .848), (.594, .128, .802), (.595, .130, .7755)],
     [(.590, 0, .880), (.592, .050, .874), (.632, .114, .826), (.640, .126, .815), (.640, .127, .801)],
 ]
+PILOTO = lugar.saia_banco(PILOTO)                                        # P122
 GARUPA = [   # vista de cima, alarga até um terço da frente e afina no nariz (anúncio JL191004)
     [(-.078, 0, .949), (-.078, .034, .949), (-.074, .058, .943), (-.071, .066, .929), (-.069, .076, .910)],
     [(-.040, 0, .945), (-.040, .046, .948), (-.040, .080, .941), (-.040, .090, .924), (-.040, .101, .902)],
@@ -179,4 +184,6 @@ def grade_radiador(P, q):
 
 
 def tudo(P, dois, SAIDA):
-    tanque(P, dois, SAIDA); bancos(P); rabeta(P, dois)
+    with lugar.corpo("abas"):
+        tanque(P, dois, SAIDA)
+    bancos(P); rabeta(P, dois)

@@ -304,11 +304,12 @@ FAIXAS = {   # (x, z) lidos na foto do lado direito; os nomes seguem o que muda 
 
 
 def faixas(P, SAIDA, L, RT, RD):
+    from casca_lugar import leva_xz
     pint = bvh(SAIDA["pintura"]); todos = bvh(SAIDA["pintura"] + SAIDA["fosco"] + SAIDA["mascara"])
     for nome, ps in FAIXAS.items():
         for pol in ps:
             for s in (1, -1):
-                P(nome, decalque(pol, pint, de_lado(s), 0.0013, 0.0034))
+                P(nome, decalque(pol if nome == "faixa_rabeta" else leva_xz(pol, "faixa do bico" if nome == "faixa_bico" else "abas"), pint, de_lado(s), 0.0013, 0.0034))
     # filete na borda do aro, dos dois lados: acompanha a face da aba do aro da P86 (perfil_aro, em rodas_base.py), 0,5 mm para fora; raios lidos na giro-05
     for cx, r, g0, g1, w in ((0, RT, 60, 125, .04445), (L, RD, -20, 40, .03175)):
         for s in (1, -1):

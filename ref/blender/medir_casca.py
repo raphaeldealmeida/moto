@@ -1,6 +1,6 @@
 """P122: quanto cada parte da casca está fora do lugar em relação às rodas, medido nas fotos do giro. Só leitura: não muda peça nenhuma.
 
-Uso: blender -b --python ref/blender/medir_casca.py -- <saida.json> [--sorteio 24] [--casca casca.glb]
+Uso: blender -b --python ref/blender/medir_casca.py -- <saida.json> [--sorteio 24] [--casca casca.glb] [--antes]
 Referencial da moto, em metros: x para a frente a partir do contato do pneu traseiro, y para a esquerda, z para cima; câmera de ref/casca/camera_fotos.py.
 
 Por que não servem as câmeras de dados/casca-ug2-cameras.json: foram ajustadas pela silhueta da própria casca, e numa foto de lado a silhueta quase não prende a elevação.
@@ -19,7 +19,8 @@ for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
 
 import numpy as np
 
-AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(AQUI, "../casca"))
+AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(AQUI, "../casca"), AQUI]
+import casca_lugar as lugar  # noqa: E402
 from camera_fotos import ler_alfa, projetar  # noqa: E402
 
 RAIZ = os.path.join(AQUI, "../..")
@@ -166,7 +167,8 @@ CASCA = {
     # estes cinco foram lidos na casca de antes da P122, renderizada pelas câmeras daqui, nas duas fotos de lado (média dos dois)
     "abas do tanque": dict(abaT=(0.8105, 0.7539)), "tampas laterais": dict(telaB=(0.4946, 0.6299), telaF=(0.5799, 0.6751), tampaC=(0.5366, 0.7381)), "rabeta, ponta da frente": dict(rabetaF=(0.3250, 0.7366)),
 }
-DESCE = {}                                                             # parte -> (dx, dz) em m que a P122 somou ao lugar dela na casca
+DESCE = {                                                               # parte -> (dx, dz) em m que a P122 somou ao lugar dela na casca; com --antes, compara com a casca de antes
+    **dict.fromkeys(("quadro", "quilha", "radiador e defletores", "abas do tanque", "tampas laterais"), (0, lugar.QUADRO)), "carcaça, esquerda": lugar.MAGNETO, "carcaça, direita": lugar.EMBREAGEM}
 
 
 def parafusos_embreagem():
@@ -217,7 +219,7 @@ def sorteia(i):
 
 
 if __name__ == "__main__":
-    a = sys.argv[sys.argv.index("--") + 1:]; AL = [(ler_alfa(os.path.join(RAIZ, f"lab/public/pecas/ug2/{n}.png"))[..., 3], DENTRO.get(n)) for n in FOTOS]
+    a = sys.argv[sys.argv.index("--") + 1:]; "--antes" in a and DESCE.clear(); AL = [(ler_alfa(os.path.join(RAIZ, f"lab/public/pecas/ug2/{n}.png"))[..., 3], DENTRO.get(n)) for n in FOTOS]
     M0 = np.array([(.6, .15, .5)] * len(PONTOS)); C0 = np.array([CAM[n] for n in FOTOS])
     for _ in range(6):                                                   # começo: pontos pelas câmeras da P68
         for j in range(len(PONTOS)):
