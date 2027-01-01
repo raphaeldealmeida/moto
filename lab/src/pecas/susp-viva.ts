@@ -26,7 +26,7 @@ export const PARTES: Record<string, Parte> = {
   eixo_pivo: p('balanca', 'quadro', AMARRA, [150, 0, 0]), porca_pivo: p('balanca', 'quadro', AMARRA, [150, -40, 0]), espacador_central: p('balanca', 'quadro', ACO, [150, 0, 0]),
   luva_e: p('balanca', 'quadro', ACO, [150, 0, 0]), luva_d: p('balanca', 'quadro', ACO, [150, 0, 0]), rolamento_e: p('balanca', 'balanca', '#58b58f', [0, 0, 0]), rolamento_d: p('balanca', 'balanca', '#58b58f', [0, 0, 0]),
   tampa_pivo_e: p('balanca', 'quadro', PRETO, [150, 60, 0]), tampa_pivo_d: p('balanca', 'quadro', PRETO, [150, -80, 0]),
-  chapa_ponta_e: p('balanca', 'balanca', AZUL2, [0, 0, 0]), chapa_ponta_d: p('balanca', 'balanca', AZUL2, [0, 0, 0]), calco_esticador_e: p('balanca', 'balanca', '#d9b43c', [0, 110, 0]), calco_esticador_d: p('balanca', 'balanca', '#d9b43c', [0, -110, 0]),
+  chapa_ponta_e: p('balanca', 'balanca', AZUL2, [0, 0, 0]), chapa_ponta_d: p('balanca', 'balanca', AZUL2, [0, 0, 0]), calco_esticador_e: p('balanca', 'balanca', '#d9b43c', [0, -32, 0]), calco_esticador_d: p('balanca', 'balanca', '#d9b43c', [0, 32, 0]),
   esticador_e: p('balanca', 'balanca', '#58b58f', [0, 70, 0]), esticador_d: p('balanca', 'balanca', '#58b58f', [0, -70, 0]), espacador_roda_e: p('balanca', 'balanca', ACO, [0, 0, -78]), espacador_roda_d: p('balanca', 'balanca', ACO, [0, 0, -78]), espacador_roda_d2: p('balanca', 'balanca', '#a9b4c4', [0, 0, -78]),
   tampa_ponta_e: p('balanca', 'balanca', PRETO, [-30, 0, 0]), tampa_ponta_d: p('balanca', 'balanca', PRETO, [-30, 0, 0]), eixo_roda: p('balanca', 'balanca', AMARRA, [0, 0, -78]), protetor_corrente: p('balanca', 'balanca', PRETO, [265, 60, 0]),
   quadro: p('quadro', 'quadro', QUADRO, [150, 0, 330]), parafuso_cima: p('quadro', 'quadro', AMARRA, [150, 0, 330]),

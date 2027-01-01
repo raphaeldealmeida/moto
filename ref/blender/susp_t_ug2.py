@@ -11,6 +11,8 @@ e o reservatório está atrás do corpo; nas duas pranchas ele aparece do lado d
 Nada foi extrudado de contorno traçado de foto: são cilindros, cascos e seções com as proporções lidas nas fotos.
 Larguras da balança (P111, docs/lotes/cambio-corrente-p121.md): face de fora do braço esquerdo nas fotos 09 a 12 do giro (138,6 mm do meio a 250 mm do eixo da roda; 149 a 152 mm perto dele),
 pontas do eixo (167,5 e 170) e proporções da foto de cima da peça solta (JL122013-balanca-ml-1, simétrica).
+Esticadores (P131): o caracol de esticador_corrente.py, o mesmo da casca. Rasgo do eixo e pino do encosto pela foto JL122013-balanca-ml-2: o pino fica um comprimento de rasgo à frente do meio dele;
+o eixo está perto da frente do rasgo, como com corrente nova. Calço na janela da parede de dentro, como na prancha 26.
 Supostos: todo o interior do amortecedor, espessuras da balança, o braço direito (espelho do esquerdo), os espaçadores e o quadro (formas simples).
 Referenciais (mm). Amortecedor: Z do olhal de baixo para o de cima, X para a frente, Y para a esquerda, origem no olhal de baixo.
 Balança: origem no pivô, X para a frente (do eixo da roda para o pivô), Z para cima. Quadro: origem no pivô, X para a frente, Z para cima (moto).
@@ -22,6 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from solidos import *  # noqa: E402,F403
 import lugar_motor as lugar  # noqa: E402
+import esticador_solido as caracol  # noqa: E402
 
 QUAL, SAIDA, REL = sys.argv[sys.argv.index("--") + 1:][:3]
 limpar()
@@ -99,6 +102,8 @@ elif QUAL == "balanca":
         for (a, ya), (b, yb) in zip(LARGO, LARGO[1:]):
             if x <= b: return ya + (yb - ya) * (x - a) / (b - a)
     yc = lambda x: sum(reta(x + 10 * k) for k in range(-5, 6)) / 11       # sem quina: média de 100 mm
+    # Rasgo do eixo (o eixo perto da frente dele: sobra para recuar) e janela do calço na parede de dentro do braço.
+    RASGO = casco([(0, -LB + .6, 8.2), (0, -LB - 23.4, 8.2)]); JANELA = casco([(z, x, 3) for z in (-11.8, 11.8) for x in (-LB - 43, -LB + 19)])
     AB = 28.0                                                     # quanto a ponta do braço fica mais para fora que no primeiro desenho (108 mm)
     ret = lambda y, z, l, a, r: anel([(y - l + r, z - a + r, r), (y + l - r, z - a + r, r), (y + l - r, z + a - r, r), (y - l + r, z + a - r, r)], 64)
     b = None
@@ -129,8 +134,8 @@ elif QUAL == "balanca":
     mais(b, prisma(casco([(-22, -LB + 73, 9), (-46, -LB + 67, 8)]), yc(-LB) - 10, yc(-LB) - 5, "y"), caixa(-243, -217, 62, 86, 17, 23))
     fundido(b, 1.1, 4, 13000)
     for s in (-1, 1):
-        menos(b, caixa(-LB - 90, -LB - 41.9, *sorted((s * (97 + AB), s * (119 + AB))), -20, 24)); furo(b, 16, *sorted((s * 60, s * 125)), eixo="y")
-        menos(b, prisma(casco([(0, -LB + 14, 9), (0, -LB - 14, 9)]), *sorted((s * 60, s * 190)), "y"))    # rasgo do eixo
+        menos(b, caixa(-LB - 90, -LB - 41.9, *sorted((s * (97 + AB), s * (119 + AB))), -20, 24)); furo(b, 16.1, *sorted((s * 60, s * 125)), eixo="y")
+        menos(b, prisma(RASGO, *sorted((s * 60, s * 190)), "y"), prisma(JANELA, *sorted((s * 100, s * 126.2)), "y"))
         menos(b, caixa(-LB - 90, -LB + 50, *sorted((s * (121.6 + AB), s * 190)), -40, 25.5))
     PF = [(0, 0, 27), (-90, 0, 32)]; larg = lambda d: casco([(z, x, r + d) for x, z, r in PF] + [(0, -190, 36 + d)])
     menos(b, menos(prisma(larg(0.8), 86.4, 125, "y"), prisma(larg(-4.8), 60, 130, "y"), caixa(-320, -196, 60, 130, -80, 80)))      # vão da guia da corrente
@@ -151,29 +156,31 @@ elif QUAL == "balanca":
     ex = mais(cil(8, -134, 134, eixo="y"), cil(12.5, 125.2, 134, eixo="y", n=6)); pronta(ex, "eixo_pivo", 0.6)
     pronta(cil(12.5, -133, -125.2, eixo="y", n=6), "porca_pivo", 0.6); menos(PECAS[-1], cil(8.05, -140, -120, eixo="y"))
     pronta(menos(cil(12, -75.5, 75.5, eixo="y"), cil(8.1, -90, 90, eixo="y")), "espacador_central", 0.4)
+    # Caracol (esticador_solido.py): a chapa encosta na do braço e a borda, no pino.
+    ESP, Y0, RP = 3.5, 124 + AB, 3.6
+    PINO = caracol.pino(RP)
     for n, s in (("e", 1), ("d", -1)):
         y = lambda a, c: sorted((s * a, s * c))
         pronta(menos(cil(11.9, *y(75.6, 112.5), eixo="y"), cil(8.1, -140, 140, eixo="y")), f"luva_{n}", 0.3)
         pronta(menos(cil(15.95, *y(80, 104), eixo="y"), cil(12, -140, 140, eixo="y")), f"rolamento_{n}", 0.4)
         pronta(menos(solido([(circ(17), y(134.2, 144)[0]), (circ(17), y(134.2, 144)[1])], "y"), cil(13.6, *y(120, 141), eixo="y")), f"tampa_pivo_{n}", 1.2)
-        # Chapa da ponta com o rasgo, esticador em gota com furos de tamanhos diferentes e o calço em losango.
-        ch = menos(prisma(casco([(-20, -LB - 46, 2), (20, -LB - 46, 2), (-20, -LB + 45, 2), (20, -LB + 45, 2)]), *y(121.75 + AB, 123.85 + AB), "y"), prisma(casco([(0, -LB + 14, 9), (0, -LB - 14, 9)]), *y(110, 190), "y"),
-                   *[prisma(casco([(z, x, 4) for x in (-LB - 7, -LB + 7)]), *y(110, 190), "y") for z in (-22.5, 22.5)]); pronta(ch, f"chapa_ponta_{n}", 0.3)
-        e = prisma(casco([(2, -LB, 36), (-34, -LB + 42, 9)]), *y(124 + AB, 128 + AB), "y")
-        for g, rf in enumerate((8.5, 7.5, 6.2, 5)):
-            u = 0.75 - g * 0.85; furo(e, rf, *y(110, 190), (2 + 24.5 * math.cos(u), -LB + 24.5 * math.sin(u)), "y", 28)
-        furo(e, 4, *y(110, 190), (-34, -LB + 42), "y", 24); furo(e, 8.6, *y(110, 190), (0, -LB), "y"); pronta(e, f"esticador_{n}", 0.5)
-        pronta(menos(prisma(casco([(0, -LB, 12.5), (-11, -LB + 13, 3), (11, -LB - 13, 3)]), *y(128.1 + AB, 133 + AB), "y"), cil(8.6, *y(100, 190), (0, -LB), "y")), f"calco_esticador_{n}", 0.6)
+        # Chapa da ponta com o rasgo e o pino em que o caracol encosta.
+        ch = menos(prisma(casco([(-20, -LB - 46, 2), (20, -LB - 46, 2), (-20, -LB + 45, 2), (20, -LB + 45, 2)]), *y(121.75 + AB, 123.85 + AB), "y"), prisma(RASGO, *y(110, 190), "y"))
+        aplicar(ch, "TRIANGULATE", ngon_method="BEAUTY"); pronta(caracol.junta([ch, cil(RP, *y(122.3 + AB, 128.3 + AB), (0, -LB + PINO), "y", 32)]), f"chapa_ponta_{n}", 0.3)
+        pronta(caracol.peca(s, -LB, Y0, ESP), f"esticador_{n}")
+        # Calço: barra com o miolo redondo, na janela da parede de dentro; o espaçador da roda encosta nele. Anda com o eixo.
+        pronta(menos(mais(prisma(casco([(z, x, 2.5) for z in (-4.5, 4.5) for x in (-LB - 17.5, -LB + 15.5)]), *y(120.7, 126), "y"), cil(13.6, *y(120.7, 126), (0, -LB), "y", 64)), cil(7.7, *y(100, 190), (0, -LB), "y")), f"calco_esticador_{n}", 0.5)
         # Eixo de 15 mm: é o furo dos rolamentos 6202 e 6302 da prancha 34. Entre os dois espaçadores da direita e o braço da balança fica o olhal do suporte da pinça.
         # Do lado do disco são dois (prancha 34 da UG2, itens 22 e 23): o curto entre o cubo e o suporte da pinça e o comprido por fora dele, até o braço. Comprimentos: o que sobra entre as peças (supostos).
         for nome, r0, h0, h1 in (((f"espacador_roda_{n}", 13, 66, 92.6 + AB),) if n == "e" else (("espacador_roda_d2", 12.6, 66.1, 73.9), ("espacador_roda_d", 13, 93, 92.6 + AB))):
             pronta(menos(cil(r0, *y(h0, h1), (0, -LB), "y"), cil(7.6, -190, 190, (0, -LB), "y")), nome, 0.5)
         pronta(menos(prisma([(-16, -LB - 44), (20, -LB - 44), (20, -LB - 53), (-16, -LB - 53)], *y(98.5 + AB, 117.5 + AB), "y")), f"tampa_ponta_{n}", 0.8)
-    pronta(mais(cil(7.5, -142 - AB, 142 + AB, (0, -LB), "y"), cil(12, 133.2 + AB, 142 + AB, (0, -LB), "y", 6), cil(12, -142 - AB, -133.2 - AB, (0, -LB), "y", 6)), "eixo_roda", 0.6)
+    pronta(mais(cil(7.5, -142 - AB, 142 + AB, (0, -LB), "y"), cil(12, 133.2 + AB, 142 + AB, (0, -LB), "y", 6), cil(12, -142 - AB, -133.2 - AB, (0, -LB), "y", 6),
+                *[cil(15, *sorted((s * (Y0 + ESP + .5), s * (133.3 + AB))), (0, -LB), "y") for s in (-1, 1)]), "eixo_roda", 0.6)          # com as duas arruelas redondas que as fotos mostram sob a porca e a cabeça
     # Protetor da corrente: fita dobrada em volta da ponta do braço esquerdo, com a corrente (101 mm do meio) em cima dela.
     PF = [(0, 0, 27), (-90, 0, 32)]; f = prisma(casco([(z, x, r) for x, z, r in PF] + [(0, -190, 36)]), 87, 110.5, "y"); menos(f, prisma(casco([(z, x, r - 4) for x, z, r in PF] + [(0, -190, 32)]), 60, 130, "y"), caixa(-300, -175, 60, 130, -80, 80))
     pronta(f, "protetor_corrente", 0.8)
-    exportar(SAIDA, REL, ["espessuras da balança e o braço direito, espelho do esquerdo", "comprimento dos espaçadores da roda", "posição do suporte do amortecedor (fatos monoshock.dist_pivo e altura_balanca, medidos no desenho da peça, confiança baixa)", "rolamentos, luvas e eixo"])
+    exportar(SAIDA, REL, ["espessuras da balança e o braço direito, espelho do esquerdo", "comprimento dos espaçadores da roda", "posição do suporte do amortecedor (fatos monoshock.dist_pivo e altura_balanca, medidos no desenho da peça, confiança baixa)", "rolamentos, luvas e eixo", "escala, espessura e fundura dos riscos do esticador, lado da dobra da garra, raio do pino, calço e janela dele"])
 
 elif QUAL == "quadro":
     U = (-63.90, 293.20)                                         # olhal de cima, em relação ao pivô (modelo monoshock)

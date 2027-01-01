@@ -855,6 +855,8 @@ Passa se:
 4. três juízes sem contexto, contra as duas fotos do anúncio, com a gota antiga junto, em ordem trocada e sem dizer qual é a nova, dão média de 3,5 ou mais à forma nova; uma correção é permitida, com juízes novos. Abaixo disso, fica publicado com a nota e o motivo na ficha;
 5. a conta do recuo do eixo (`corrente.ts`, `corrente.py`) e a casca não mudam; testes, tipos, build e `unittest` passam.
 
+**Resultado (01/01/2027):** os cinco passam, o da forma no limite. Caracol: 3,5, 3,5 e 3,5; a gota antiga, 1, 1 e 1, numa rodada só. O pino fica a 27,3 mm do eixo, entre os 25 e os 30 mm das duas fotos que não serviram para pô-lo lá: o lugar sai do contorno. Laudo em `docs/lotes/conferencia-p131.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
