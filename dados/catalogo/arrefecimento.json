@@ -2107,10 +2107,27 @@
     "quantidade": 3
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "coxins"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "O catálogo usa o mesmo código em outros lugares da moto; aqui aparecem os dois que seguram a unidade do ABS (prancha 37 da UG2). Forma pelas fotos do suporte; a espessura das golas é lida com folga. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2167,10 +2184,28 @@
     "quantidade": 3
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "luva_1",
+      "luva_2"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "O catálogo usa o mesmo código em outros lugares da moto; aqui aparecem os dois que seguram a unidade do ABS (prancha 37 da UG2). O comprimento sai da distância entre a chapa e o bloco, e a parede é suposta. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {

@@ -8,7 +8,8 @@ interface Simples { cor: string; soltas?: true; resumo?: Forma[]; formas: Forma[
 export const SIMPLES = dados as unknown as Record<string, Simples>;
 
 /** Peças que aparecem em #MOTO com a malha da ficha, e para onde vão ao separar (m). */
-export const NA_MOTO: Record<string, V3> = { 'u15.1': [0, -0.12, 0], 'u41.1': [0, 0, 0.12] };
+export const NA_MOTO: Record<string, V3> = { 'u15.1': [0, -0.12, 0], 'u41.1': [0, 0, 0.12],
+  'abs.unidade': [0, 0, 0], 'u37.6': [0, 0, 0.02], 'u37.4': [0, 0, 0.06], 'u37.5': [0, 0, 0.04], 'u37.13': [0, 0, -0.04], 'p15.3': [0, 0, -0.05], 'p15.4': [0, 0, -0.06], 'u37.11': [0, 0, -0.07], 'u37.12': [0, 0, -0.08] };
 
 export function geometriaDaMalha(): Geometria[] {
   return Object.entries(SIMPLES).map(([id, { cor, soltas, resumo, formas }]) => {

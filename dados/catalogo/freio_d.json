@@ -460,7 +460,28 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "bloco",
+      "tampoes",
+      "caixa",
+      "tampa",
+      "pinos"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "O miolo (válvulas, bomba e motor) não aparece em foto nenhuma e não é desenhado; a profundidade dos furos é suposta. Os números, o código e as letras gravados ficam de fora. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -3553,7 +3574,7 @@
    "id": "u37.4",
    "nome": "Parafuso banjo",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Parafuso oco que prende a ponta da mangueira: o fluido entra pelos furos de lado e passa por dentro dele. São oito: quatro na unidade do ABS e um em cada outra ponta das quatro mangueiras (cilindros mestres e pinças).",
    "noGrafo": false,
    "codigos": [
     {
@@ -3568,9 +3589,30 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "banjo_1",
+      "banjo_2",
+      "banjo_3",
+      "banjo_4"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "São oito na moto: quatro na unidade, que aparecem aqui, e uma em cada outra ponta das mangueiras. A cabeça de 14 mm vem da chave dada na nota de treinamento; a rosca e o furo de lado são supostos. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3588,7 +3630,7 @@
    "id": "u37.5",
    "nome": "Arruela de cobre",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Veda a ligação: uma de cada lado do olhal da mangueira, amassada pelo parafuso banjo. São duas por ligação, 16 ao todo.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3603,9 +3645,34 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "arruela_1a",
+      "arruela_1b",
+      "arruela_2a",
+      "arruela_2b",
+      "arruela_3a",
+      "arruela_3b",
+      "arruela_4a",
+      "arruela_4b"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "Duas por ligação, uma de cada lado do olhal. A de baixo fica escondida nas fotos; espessura suposta. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3623,7 +3690,7 @@
    "id": "u37.6",
    "nome": "Guia da mangueira",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Encaixa em volta das quatro ligações, em cima da unidade do ABS, e mantém cada mangueira no canal dela. Uso lido nos desenhos; nenhuma foto da peça solta.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3638,9 +3705,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "guia"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "Nenhuma foto achada: forma lida na prancha 37 da UG2 e nos desenhos da nota de treinamento da FI USD (versão anterior, com o painel de antes do TFT). Altura, espessura e recortes supostos. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3658,7 +3743,7 @@
    "id": "u37.11",
    "nome": "Arruela lisa",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Fica sob a cabeça de um dos três parafusos que prendem o suporte da unidade ao quadro (lido na prancha 37).",
    "noGrafo": false,
    "codigos": [
     {
@@ -3673,9 +3758,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "arruela_lisa"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "Lida na prancha, em um dos três parafusos do suporte; tamanho suposto. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3693,7 +3796,7 @@
    "id": "u37.12",
    "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Prendem o suporte da unidade do ABS ao quadro. São três, nas porcas soldadas da aba da frente.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3708,9 +3811,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "parafusos_suporte"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "M6 pelo nome no catálogo; comprimento e cabeça supostos. São os três que prendem o suporte ao quadro. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3728,7 +3849,7 @@
    "id": "u37.13",
    "nome": "Suporte da unidade ABS",
    "sistema": "sis.freio_d",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "funcao": "Chapa dobrada que segura a unidade do ABS por dois parafusos M6 com coxim de borracha, um por baixo e um na ponta direita, e se prende ao quadro por três parafusos.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3743,9 +3864,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/abs-unidade.glb",
+     "partes": [
+      "suporte",
+      "almofada"
+     ],
+     "origem": "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver no freio dianteiro"
+      }
+     ],
+     "nota": "Inclui a almofada colada na chapa, que as fotos mostram e a prancha não lista. A espessura da chapa (2,5 mm) é suposta. Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {

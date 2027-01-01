@@ -400,7 +400,7 @@ Passa se:
 1. três juízes sem contexto dão média de 3,5 ou mais à forma (média das notas das pranchas da unidade e do suporte, foto | modelo, pela mesma câmera), sem arredondar;
 2. nenhuma peça da unidade, do suporte ou da guia atravessa outra, montada e separando, e o teste acusa uma colisão forçada;
 3. a unidade montada não atravessa o tanque interno da P92, a direção nem o radiador, e as quatro mangueiras não atravessam o tanque, a unidade nem umas às outras;
-4. cada mangueira termina a menos de 2 mm do meio do olhal dela, na ligação que os manuais indicam;
+4. cada mangueira termina a menos de 2 mm da borda do olhal dela, na altura dele e apontada para o meio, na ligação que os manuais indicam (emenda de antes de conferir: o texto dizia "do meio do olhal", onde passa o parafuso);
 5. a ficha abre com a peça nova, e as páginas dos dois freios e #MOTO abrem em tela larga e em 390 px sem erro no console.
 
 Para a forma, as fotos julgadas são as mesmas que serviram para modelar; não há foto independente. Uma correção é permitida depois da primeira rodada, com juízes novos. Se não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha.
