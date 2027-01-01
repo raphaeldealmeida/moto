@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 327 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 328 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -589,7 +589,7 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 | 3 | P130 · cubo e platô, P113 · tensor, e P117 · filtro em linha (com navegador), um agente só. Adiantadas em 01/01/2027: não mexem nos arquivos das que estão rodando | em andamento, por aqui | P124 |
 | 4 | P131 · esticador da corrente em caracol. Erro visto pelo dono em três telas, e curto de acertar; mexe no mesmo arquivo da balança que a P111, por isso vem logo depois dela | espera a 1 | P111 |
 | 5 | P132 · altura do guidão na moto inteira, pista e fontes da direção. Erro visível, e a busca do batente serve à P128; o cilindro mestre está com a P112 | espera a 1 | P112 |
-| 6 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | espera a 1 e a 2 | as que mexem na casca |
+| 6 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | etapa 1 (fotos do quadro nu, medidas e regra) em andamento, por aqui; a modelagem espera a 1 e a 2 | as que mexem na casca |
 | 7 | P76 · banco, aba, para-lama e máscara, e P129 · acertos da casca vistos na P122, um agente só: mexem nas mesmas peças | espera a 6 | as que mexem na casca |
 | 8 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 7 | as que mexem na casca |
 | 9 | P124 · dois enquadramentos, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | espera a 1 | |
