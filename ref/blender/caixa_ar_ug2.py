@@ -266,7 +266,7 @@ k = np.exp(-.5 * (np.arange(-14, 15) / 6.) ** 2); k /= k.sum(); EIX = np.stack([
 Tg = np.gradient(EIX, axis=0); Tg /= np.linalg.norm(Tg, axis=1)[:, None]; NT = 128; th = np.arange(NT) * 2 * math.pi / NT
 aneis_ = np.linspace(29, FIM - 29, 10)
 def raio(s, t):
-    an = sum(np.clip(2.5 - abs(s - a), 0, 1) for a in aneis_); q = (t / (math.pi / 4)) % 1; q = min(q, 1 - q) * math.pi / 4 * 19; nv = np.clip(2.3 - q, 0, 1) * np.clip((s - 19) / 3, 0, 1) * np.clip((FIM - 1 - s) / 3, 0, 1)
+    an = sum(np.clip(2.5 - abs(s - a), 0, 1) for a in aneis_); q = (t / (math.pi / 4)) % 1; q = min(q, 1 - q) * math.pi / 4 * 19; nv = np.clip(2.3 - q, 0, 1) * np.clip((s - 21.5) / 3, 0, 1) * np.clip((FIM - 1 - s) / 3, 0, 1)
     sino = 8 * np.clip((s - (FIM - 27)) / 27, 0, 1) ** 2; return 17.2 + sino + 5.2 * max(an, nv) + (1.0 if s > FIM - 2.4 else 0)
 
 

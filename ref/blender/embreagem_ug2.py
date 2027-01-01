@@ -85,7 +85,7 @@ FUNDO, COPO, TELA, TOPO_COPO = 24, 27, (32, 35), 49                             
 ob = prisma(dentado(40.7, 43.4 - E, 30, 0.42, 0.055), TELA[0] + E, S_PACK1 + 0.5)            # dentes largos, em trapézio (foto 2; P134)
 mais(ob, cone(42.2 - E, S_PACK1 - 1.5 + E, 42.2 - E, S_PACK1 + .5))                         # os vales fecham numa soleira, rente à aba
 mais(ob, solido([(circ(R - E), S_PACK1 + E), (circ(R - E), S_PACK1 + 1.6), (circ(R - 3.1), S_PACK1 + 4 - E)]))           # aba, com a borda de trás quebrada
-menos(ob, op_anel(50.0, 43.6, S_PACK1 - 1, S_PACK1 + .7))                                   # degrau: só de 50 mm para fora o último disco encosta
+menos(ob, op_anel(50.03, 43.6, S_PACK1 - 1, S_PACK1 + .7))                                   # degrau: só de 50 mm para fora o último disco encosta
 menos(ob, solido([(circ(38.9 + E), TELA[1] - E), (circ(38.9 + E), S_PACK1 - 2.5), (circ(39.9), S_PACK1 + 4.5)]))     # copo do lado da aba, abrindo na borda
 for k in range(3):                                                                         # três braços lisos do lado do motor, mais altos que os dentes (o quanto é suposto)
     em = lambda s: (vao_em(k, s)[1], vao_em(k + 1, s)[0])
@@ -100,7 +100,7 @@ def parede(k):
     c, s = math.cos(braco(k)), math.sin(braco(k)); roda = lambda u, v: (u * c - v * s, u * s + v * c); t = [(RCOL + 12.3 * math.cos(q), 12.3 * math.sin(q)) for q in [math.pi * i / 40 for i in range(14, 67)]]
     f = [(39.3 * math.cos(q * G), 39.3 * math.sin(q * G)) for q in [-23 + 46 * i / 24 for i in range(25)]]
     p = prisma([roda(*q) for q in f + t], TELA[1] - 1.5, TOPO_COPO + .5); lado = lambda u: [roda(*q) for q in ((-6, -32), (u, -32), (u, 32), (-6, 32))]
-    menos(p, solido([(lado(15.8), TELA[1]), (lado(38.9 + 23.1 * 4 / (TOPO_COPO - TELA[1])), TOPO_COPO + 4)])); return p
+    menos(p, solido([(lado(15.8), TELA[1] - .13), (lado(38.9 + 23.1 * 4 / (TOPO_COPO - TELA[1])), TOPO_COPO + 4)])); return p
 
 
 for k in range(3):

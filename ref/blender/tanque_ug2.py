@@ -442,13 +442,13 @@ def chapa(x, y):
     return -190.5 + .713 * (-181.5 - x) - 4.5 * rampa(a, 40, 66) * tras - (.9 + 2.4 * fr) * vinco * (.35 + .65 * tras) + .4 * np.exp(-((a - 39) / 7) ** 2) * tras - 1.5 * np.exp(-((x + 187.5) / 3) ** 2)
 
 
-MM = 1 / ESCALA; VAO = lambda x: np.interp(-x, [181, 217, 223, 229, 260], [62, 73.5, 66, 59.0, 59.0])                                     # as orelhas têm 1,5 mm a menos de cada lado, para caber entre as presilhas da capa (P125); daqui até o fim da ponte as cotas estão em mm
+MM = 1 / ESCALA; VAO = lambda x: np.interp(-x, [181, 217, 223, 229, 260], [62, 73.5, 66, 60.5, 60.5])                                     # daqui até o fim da ponte as cotas estão em mm
 ORELHA = dobra([(-222, float(chapa(-222., 45.)) + 5), (-239.5, -155.5), (-250.8, -176)], [5], 7); ORELHA_S = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ORELHA, axis=0), axis=1))]
 def ponto(t, v):
     """Chapa contínua: t vai da frente (0) para trás; t > 1 é o trecho das duas pontas, que descem e viram para baixo com um furo cada."""
     if t <= 1:
         x = -181.5 - 40.5 * t; y = v * float(VAO(x)); return (x, y, float(chapa(x, y)))
-    k = t - 1; y = v * float(VAO(-222 - 8 * min(k * 2, 1))); a = abs(y); w = float(rampa(a, 24.5, 29.5)); d = min(a - 28.5, 59.0 - a); r = 8.0; corta_ = (r - math.sqrt(max(r * r - (r - min(max(d, 0), r)) ** 2, 0))) if a > 28.5 else r
+    k = t - 1; y = v * float(VAO(-222 - 8 * min(k * 2, 1))); a = abs(y); w = float(rampa(a, 24.5, 29.5)); d = min(a - 28.5, 60.5 - a); r = 8.0; corta_ = (r - math.sqrt(max(r * r - (r - min(max(d, 0), r)) ** 2, 0))) if a > 28.5 else r
     l = k * (ORELHA_S[-1] - corta_); xo, zo = np.interp(l, ORELHA_S, ORELHA[:, 0]), np.interp(l, ORELHA_S, ORELHA[:, 1]); xm = -222 - 3.5 * k; return (xm + (xo - xm) * w, y, float(chapa(xm, y)) * (1 - w) + w * (zo + (float(chapa(-222., y)) - ORELHA[0, 1]) * (1 - rampa(k, 0, .35))))
 em_mm = lambda G_: [[tuple(c * MM for c in p) for p in L] for L in G_]
 VS = np.unique(np.r_[np.linspace(-1, 1, 37), [s * q for s in (-1, 1) for q in np.linspace(24 / 60.5, 30 / 60.5, 7)], [s * (1 - q) for s in (-1, 1) for q in (.01, .03, .06, .09)]])
