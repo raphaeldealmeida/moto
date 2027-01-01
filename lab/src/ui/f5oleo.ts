@@ -470,7 +470,7 @@ function montarDentro(el: HTMLElement) {
 
   // ---------- Vistas: [para onde olha, de onde] em mm; a terceira medida é a largura que precisa caber ----------
   const VISTAS: Record<string, [P3, P3, number]> = {
-    geral: [[42, 40, -30], [265, 150, 495], 250], grafico: [[42, -54, -30], [420, 215, 790], 255], bomba: [[0, 6, 8], [150, 110, 330], 110], aberta: [[-8, -8, -12], [-290, 167, -290], 300],
+    geral: [[12, 40, -26], [265, 150, 495], 250], grafico: [[12, -54, -26], [420, 215, 790], 255], bomba: [[0, 6, 8], [150, 110, 330], 110], aberta: [[-8, -8, -12], [-290, 167, -290], 300],
     frente: [[0, 1, 8], [0, 0, 190], 72], cima: [[38, 0, -46], [-5, 560, 0], 300], cimaEmPe: [[45, 0, -52], [0, 680, 6], 185], valvula: [[-2, 27.4, 5], [0, 118, 1], 71],
   };
   let camAlvo: { alvo: THREE.Vector3; pos: THREE.Vector3 } | null = null, vistaAtual = 'geral';
@@ -506,12 +506,12 @@ function montarDentro(el: HTMLElement) {
   const NOMES: Nome[] = [
     { t: 'Engrenagem do motor', parte: 'engrenagem_motor', em: [EIXO_MOTOR[0] + 8, EIXO_MOTOR[1] + 12, 33], l: ['geral'] }, { t: 'Engrenagem da embreagem', parte: 'engrenagem_embreagem', em: [EIXO_EMBREAGEM[0] + 6, EIXO_EMBREAGEM[1] + 61, 32.5], l: ['geral'] },
     { t: 'Engrenagem da bomba', parte: 'engrenagem_bomba', em: [-20, -18, 32], l: ['geral', 'grafico'] }, { t: 'Engrenagem', parte: 'engrenagem_bomba', em: [0, 27, 31.5], l: ['aberta', 'bomba'] },
-    { t: 'Tela', parte: 'gaiola_tela', em: [112, -6, -130], l: ['geral'] }, { t: 'Filtro de papel', parte: 'papel', em: [90, 12, 45], l: ['geral', 'grafico'] }, { t: 'Para o virabrequim, o comando e o câmbio', parte: 'oleo_saida', em: [111, 73, -22.5], l: ['geral'] },
+    { t: 'Tela', parte: 'gaiola_tela', em: [44, -6, -121], l: ['geral'] }, { t: 'Filtro de papel', parte: 'papel', em: [90, 12, 45], l: ['geral', 'grafico'] }, { t: 'Para o virabrequim, o comando e o câmbio', parte: 'oleo_saida', em: [111, 73, -22.5], l: ['geral'] },
     { t: 'Face do motor, com os dois rasgos', parte: 'face_motor', em: [-20, 20, -0.1], l: ['aberta'] }, { t: 'Rotor de dentro', parte: 'rotor_dentro', em: [0, 9, 12.9], l: ['aberta'] }, { t: 'Rotor de fora', parte: 'rotor_fora', em: [0, 17.5, 8], l: ['aberta'] },
     { t: 'Corpo', parte: 'corpo_bomba', em: [17, 12, 14], l: ['aberta', 'bomba'] }, { t: 'Trava', parte: 'trava', em: [-6.3, 0, 32.9], l: ['aberta'] },
     { t: 'Pistão', parte: 'pistao_alivio', em: [-2, 32.6, 8.2], l: ['aberta'] }, { t: 'Mola', parte: 'mola_alivio', em: [-12, 31.4, 8.2], l: ['aberta'] }, { t: 'Arruela', parte: 'arruela_alivio', em: [-27.4, 32.4, 8.2], l: ['aberta'], larga: true },
     { t: 'Cresce e puxa', parte: 'corpo_bomba', em: [-9, 8, 8.2], l: ['frente'], vao: 'puxado' }, { t: 'Encolhe e empurra', parte: 'corpo_bomba', em: [9, 8, 8.2], l: ['frente'], vao: 'empurrado' }, { t: 'Válvula de alívio', parte: 'corpo_bomba', em: [-14, 27.4, 8.2], l: ['frente'], larga: true },
-    { t: 'Tela', parte: 'gaiola_tela', em: [126.6, -22, -92], l: ['cima'] }, { t: 'Bomba', parte: 'corpo_bomba', em: [18.2, 0, 9], l: ['cima'] }, { t: 'Papel em pregas', parte: 'papel', em: [105, 0, 40], l: ['cima'] }, { t: 'Óleo limpo', parte: 'oleo_filtro_dentro', em: [92, 0, 48], l: ['cima'] }, { t: 'Boca de borracha', parte: 'boca_filtro', em: [101, 0, -5], l: ['cima'], larga: true },
+    { t: 'Tela', parte: 'gaiola_tela', em: [58.6, -22, -83], l: ['cima'] }, { t: 'Bomba', parte: 'corpo_bomba', em: [18.2, 0, 9], l: ['cima'] }, { t: 'Papel em pregas', parte: 'papel', em: [105, 0, 40], l: ['cima'] }, { t: 'Óleo limpo', parte: 'oleo_filtro_dentro', em: [92, 0, 48], l: ['cima'] }, { t: 'Boca de borracha', parte: 'boca_filtro', em: [101, 0, -5], l: ['cima'], larga: true },
     { t: 'Vem da saída da bomba', parte: 'corpo_bomba', em: [10.4, 27.4, -3], l: ['valvula'] }, { t: 'Volta para a entrada', parte: 'corpo_bomba', em: [0.3, 27.4, -3.6], l: ['valvula'] }, { t: 'Furo de retorno', parte: 'corpo_bomba', em: [2.8, 27.4, 1.4], l: ['valvula'] },
     { t: 'Pistão', parte: 'pistao_alivio', em: [5.8, 27.4, 11], l: ['valvula'] }, { t: 'Mola', parte: 'mola_alivio', em: [-19, 27.4, 11.7], l: ['valvula'] }, { t: 'Arruela', parte: 'arruela_alivio', em: [-26.6, 27.4, 12], l: ['valvula'], larga: true },
   ];

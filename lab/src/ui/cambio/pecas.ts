@@ -46,7 +46,7 @@ const DESENHO: Record<string, Marca[]> = {
   garras: [{ nome: 'm_s2', em: 's2', raio: [30, 47], x: [104, 118.5], larga: 5 }, { nome: 'm_s5', em: 's5', raio: [20, 38], x: [84, 100], larga: 5 }],
   dentes: [{ nome: 'd_s2', em: 's2', raio: [30, 47], x: [104, 118.5], larga: 5 }, { nome: 'd_s5', em: 's5', raio: [24, 38], x: [84, 100], larga: 5 }, { nome: 'd_s3', em: 's3', raio: [28, 43], x: [58, 76], larga: 5 }],
   troca: [{ nome: 't_tambor', em: 'tambor', raio: [14, 24], x: [9, 112], larga: 3.4 }],
-  trinco: [{ nome: 't_estrela', em: 'estrela', raio: [4, 20], x: [-32, -20], larga: 3 }],
+  trinco: [{ nome: 't_estrela', em: 'estrela', raio: [4, 20], x: [-11, 1], larga: 3 }],
   voltas: [{ nome: 'v_ponta', em: 'eixo_entrada', raio: [2, 13], x: [-90, -84], larga: 3.2 }, { nome: 'v_e1', em: 'eixo_entrada', raio: [3, 18], x: [-2, 7], larga: 3.2 }, { nome: 'v_s1', em: 's1', raio: [14, 49], x: [-1, 5], larga: 3.2 }, { nome: 'v_e6', em: 'e6', raio: [14, 37], x: [14, 22], larga: 3.2 }, { nome: 'v_s6', em: 's6', raio: [14, 34], x: [18, 26], larga: 3.2 }, { nome: 'v_eixo_s', em: 'eixo_saida', raio: [2, 13], x: [-15, -10], larga: 3.2 }],
 };
 /** Os raios acima são os do desenho de 62 mm; os eixos e as rodas encolheram, o tambor e a estrela não. */

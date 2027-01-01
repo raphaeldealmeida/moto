@@ -13,21 +13,21 @@ const g = (a: P3, d: P3, w: number, h: number, moto = 0, up?: P3): Vista => ({ a
 const c = (a: P3, d: P3, w: number, h: number, moto = 0): Vista => ({ a, d, w, h, moto });
 const VISTAS: Record<NomeVistaO, Vista> = {
   lado: c([0, 500, -680], [1, 0.1, -0.1], 2150, 1240, 1),
-  engrenagens: g([48, 62, 26], [0.16, 0.1, 1], 232, 240, 0),
+  engrenagens: g([-15, 62, 26], [0.16, 0.1, 1], 232, 240, 0),
   bomba: g([0, 9, 8], [0, 0, 1], 70, 62),
   rotores: g([0, 1, 8], [0, 0, 1], 52, 46),
   valvula: g([-5, 19, 8], [0, 0, 1], 66, 60),
-  linha: g([54, 0, -56], [0, 1, 0.001], 272, 186, 0, [1, 0, 0]),
+  linha: g([43, 0, -51], [0, 1, 0.001], 264, 184, 0, [1, 0, 0]),
   filtro: g([90, 0, 28], [0, 1, 0.001], 108, 100, 0, [1, 0, 0]),
-  motor: c([30, 456, -712], [0.82, 0.24, -0.55], 260, 385, 0.4),
+  motor: c([30, 441, -732], [0.82, 0.24, -0.55], 288, 428, 0.4),
   esquerda: c([0, 420, -712], [-1, 0.2, -0.2], 340, 400, 0.6),
-  baixo: c([-20, 320, -710], [0.4, -1, -0.35], 320, 280, 0.35),
+  baixo: c([-20, 320, -748], [0.4, -1, -0.35], 360, 310, 0.35),
   cabecote: c(noMotor(215, -87, 33), [-0.75, 0.35, 0.55], 190, 170, 0.35),
-  aberta: g([20, -18, -52], [-0.74, 0.46, -0.5], 500, 420),
-  desmonta: c([60, 310, -700], [1, 0.34, -0.55], 460, 330, 0.25),
+  aberta: g([20, -18, -72], [-0.74, 0.46, -0.5], 560, 430),
+  desmonta: c([60, 310, -742], [1, 0.34, -0.55], 460, 330, 0.25),
 };
 /** Em tela estreita, o que é comprido é visto de outro jeito. */
-const EM_PE: Partial<Record<NomeVistaO, Vista>> = { lado: c([0, 500, -780], [1, 0.1, -0.1], 1500, 1150, 1), linha: g([54, 0, -58], [0, 1, 0.001], 186, 300, 0, [0, 0, -1]) };
+const EM_PE: Partial<Record<NomeVistaO, Vista>> = { lado: c([0, 500, -780], [1, 0.1, -0.1], 1500, 1150, 1), linha: g([43, 0, -53], [0, 1, 0.001], 178, 292, 0, [0, 0, -1]), aberta: g([20, -18, -99], [-0.74, 0.46, -0.5], 625, 430) };
 
 export interface PassoO extends Pergunta<VerO> { historia: Historia; /** segundos até o fim do caminho da câmera. */ dura?: number; cam: [number, NomeVistaO][] }
 const uni = (cor: string, t: string) => `<b style="color:color-mix(in srgb, ${cor} 68%, currentColor)">${t}</b>`;

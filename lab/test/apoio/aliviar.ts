@@ -21,7 +21,9 @@ const PESO_DA_NORMAL = 0.015;
  *  O quadro (P128) fica quase todo atrás do tanque e da carenagem, e as vigas trazem a face de dentro, que não se vê: o dobro.
  *  Para o quadro caber, afrouxou também o que já ficava escondido: a caixa de ar entre as vigas e o núcleo do alternador (P128).
  *  Soldas e flange do tanque e a mola da borboleta são miúdos e escondidos: o triplo de um erro de décimos de milímetro. */
-const FROUXAS: [RegExp, number][] = [[/^quadro\//, 2], [/^inj-caixa\/tubo_ligacao$/, 2], [/^inj-caixa\/(duto|elemento_quadro)$/, 2], [/^elet-alternador\/nucleo_estator$/, 1.5], [/^direcao-.*\/(esferas|gaiola|allen)/, 5], [/^direcao-.*\/(pista|retentor|capa|coluna|porca|parafuso)/, 1.5], [/^direcao-/, 3], [/\/(aro|aro_d)$/, 1.5], [/^inj-caixa\/(caixa_baixo|tampa)$/, 1.5], [/^tanque-interno\/(soldas|flange_solda)$|^inj-corpo\/mola_borboleta$/, 3]];
+const FROUXAS: [RegExp, number][] = [[/^quadro\//, 2], [/^inj-caixa\/tubo_ligacao$/, 2], [/^inj-caixa\/(duto|elemento_quadro)$/, 2], [/^elet-alternador\/nucleo_estator$/, 1.5], [/^direcao-.*\/(esferas|gaiola|allen)/, 5], [/^direcao-.*\/(pista|retentor|capa|coluna|porca|parafuso)/, 1.5], [/^direcao-/, 3], [/\/(aro|aro_d)$/, 1.5], [/^inj-caixa\/(caixa_baixo|tampa)$/, 1.5], [/^tanque-interno\/(soldas|flange_solda)$|^inj-corpo\/mola_borboleta$/, 3],
+   // P135: o câmbio mora inteiro atrás da embreagem e das tampas
+   [/^cambio-(troca|seletor)\/(?!pedal|borracha|pino_pedal|tirante|braco_externo)/, 2]];
 /** Malhas escondidas em que o alívio pode juntar pontos de um lado e do outro de uma quina: sem isto ele para cedo. A luz é refeita depois, como nas outras (P128). */
 const SOLTAS = /^inj-caixa\/(tubo_ligacao|caixa_baixo|tampa|duto)$|^elet-alternador\/nucleo_estator$|^quadro\//;
 export const frouxo = (nome: string) => FROUXAS.find(([re]) => re.test(nome))?.[1] ?? 1;

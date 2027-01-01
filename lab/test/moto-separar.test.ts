@@ -32,7 +32,7 @@ describe('separar as peças na moto inteira', () => {
     expect(vao, `média ${media}`).toBeGreaterThan(media * 0.8); expect(vao, `média ${media}`).toBeLessThan(media * 1.2);
   });
   it('montada, a tampa encosta na embreagem: nada foi mexido no lugar dela', () => {
-    expect(lado('u15.1', 0)[0]).toBeLessThan(lado('p16.6', 0)[1]); expect(lado('u15.1', 0)[0]).toBeCloseTo(0.123, 3);
+    expect(lado('u15.1', 0)[0]).toBeLessThan(lado('p16.6', 0)[1]); expect(lado('u15.1', 0)[0]).toBeCloseTo(0.1165, 3);
   });
   it('o tanque sobe por baixo da tampa de abastecimento, e a bomba sai por baixo dele', () => {
     const alto = (id: string, f: number) => { const p = pecas.get(id)!; return [p.caixa.min.y + p.dir.y * f, p.caixa.max.y + p.dir.y * f]; };

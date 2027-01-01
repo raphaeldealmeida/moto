@@ -56,7 +56,7 @@ export function refTrem(s: Subst = {}): RefTrem {
     biela: valor('motor.biela', s),
     zEntrada, zSaida, distCambio, distPrimaria,
     yPares: LUGAR_MARCHA.map((l) => lc * (l - 2.5) * 0.017),
-    yPrimaria: -lc * 0.075,
+    yPrimaria: -lc * 0.067,   // P135: o mais para dentro que a roda e a guia da corrente do comando (59 a 60 mm do meio), atrás dela, deixam. Era 0,075, sem fonte
   };
 }
 
@@ -134,7 +134,7 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
   g.push({ id: 'roda.t.eixo', cor: '#9aa3ad', explosao: [0, -lc * 0.3, 0], rotulo: comY(A, -lc * 0.15), formas: [eixoY(A, -0.17, 0.17, 0.0075)] });
   const pivo = r.pivo, Lb = norma(sub(pivo, A)), ub = unit(sub(pivo, A));
   // Cada braço em quatro trechos: rente à corrente no pivô, por fora dela e da coroa perto da roda (P111, docs/lotes/cambio-corrente-p121.md).
-  const BRACO: [number, number, number][] = [[-0.05, 0.14, 0.136], [0.14, 0.31, 0.125], [0.31, 0.45, 0.109], [0.45, Lb + 0.023, 0.098]];
+  const BRACO: [number, number, number][] = [[-0.05, 0.14, 0.136], [0.14, 0.31, 0.116], [0.31, 0.45, 0.104], [0.45, Lb + 0.023, 0.098]];
   g.push({
     id: 'quadro.balanca', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(esc(soma(A, pivo), 0.5), [0, 0, 0.06]),
     formas: [1, -1].flatMap((sy) => BRACO.map(([a, b, y]) => ({ tipo: 'caixa', centro: comY(soma(A, esc(ub, (a + b) / 2)), sy * y), ex: ub, dims: [b - a, 0.03, 0.056] }) as Forma)),
@@ -215,8 +215,8 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
   });
   g.push({
     id: 'motor.carcaca', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(K, [0.02, 0, -0.12]),
-    formas: [{ tipo: 'caixa', centro: soma(esc(soma(K, O), 0.5), [0.01, 0, 0.0]), ex: unit(sub(K, O)), dims: [norma(sub(K, O)) + 0.16, 0.22, 0.17] },
-      { tipo: 'caixa', centro: [K[0] - 0.06, 0, K[2] - 0.11], ex: [1, 0, 0], dims: [0.2, 0.22, 0.07] }],   // o fundo, onde ficam o filtro, a tela e a bomba do óleo (P106 e P121); tamanho suposto
+    formas: [{ tipo: 'caixa', centro: soma(esc(soma(K, O), 0.5), [0.01, lc * 0.003, 0.0]), ex: unit(sub(K, O)), dims: [norma(sub(K, O)) + 0.16, 0.214, 0.17] },
+      { tipo: 'caixa', centro: [K[0] - 0.045, lc * 0.003, K[2] - 0.11], ex: [1, 0, 0], dims: [0.23, 0.214, 0.07] }],   // o fundo, onde ficam o filtro, a tela e a bomba do óleo (P106 e P121); tamanho suposto
   });
   return g;
 }

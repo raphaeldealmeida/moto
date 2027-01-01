@@ -2,23 +2,17 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 87 pares: 82 encaixes, 5 folgas e 0 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 81 pares: 81 encaixes, 0 folgas e 0 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
 ## Erro que espera outra pendência (0)
 
 
 
-## Folga de desenho (5)
+## Folga de desenho (0)
 
-**Mecanismo de troca e trinco entre a parede do cárter e a cesta, junto da bomba: o lugar deles de lado a lado da moto é suposto nos dois lados, e a sobra é menor que a faixa (o filtro deixou de encostar com a P121).**
 
-- Cesta da embreagem com a engrenagem primária movida (72 dentes) (`embreagem.cesta`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 5,9 mm
-- Cesta da embreagem com a engrenagem primária movida (72 dentes) (`embreagem.cesta`) × Trinco do tambor (conjunto) (`p11.17`): 0,9 mm
-- Bomba de óleo (trocoidal) (`oleo.bomba`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 0,5 mm
-- Bomba de óleo (trocoidal) (`oleo.bomba`) × Trinco do tambor (conjunto) (`p11.17`): 2 mm
-- Engrenagem da bomba de óleo (`oleo.engrenagem_bomba`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 2,5 mm
 
-## Encaixe de montagem (82)
+## Encaixe de montagem (81)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
@@ -164,10 +158,6 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 **O eixo do pivô é preso nas duas vigas do quadro, no furo do lugar que a P121 deu; aqui o eixo simples é mais comprido que o furo e a malha das vigas está aliviada (P128).**
 
 - Eixo do pivô da balança (`p28.17`) × Quadro (conjunto) K14 EURO IV CKD (`u25.1`): 9 mm
-
-**Parafuso do amortecedor montado na balança.**
-
-- Parafuso com soquete M10 × 1,25 × 55 (`p28.2`) × Balança (`quadro.balanca`): 0,5 mm
 
 **Porta-coroa simples, maciço: o eixo, o rolamento, o espaçador e as borrachas ficam dentro dele, e ele dentro do cubo.**
 
