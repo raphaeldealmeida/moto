@@ -129,8 +129,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P108 | Comprimir sem perda os arquivos de `lab/public/pecas/detalhado/` (65 para 28 MB) e fixar a ordem do sorteio das peças que somem em "Ver de perto" | site | aberta |
 | P109 | Tensor, vista da boca: sulco entre a placa e as garras, degraus junto do anel de trava e borda do flange | 3D | feito (01/01/2027) |
 | P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | feito (01/01/2027) |
-| P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
-| P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
+| P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | feito (01/01/2027) |
+| P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | feito, com ressalva (01/01/2027) |
 | P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | feito, com ressalva (01/01/2027) |
 | P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | feito (01/01/2027) |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
@@ -139,7 +139,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | feito (01/01/2027) |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
-| P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
+| P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | feito (01/01/2027) |
 | P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | feito (01/01/2027) |
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
 | P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | os três nomes feitos (01/01/2027); faltam dois enquadramentos |
@@ -153,6 +153,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | aberta |
 | P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | aberta |
 | P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | aberta |
+| P135 | Tampa da embreagem 20 mm para fora, mecanismo de troca rente à cesta, saída do radiador, acabamento da balança | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1328,6 +1329,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P111: linha da corrente, largura da balança e lugar do pivô
 
+**Feito (01/01/2027):** corrente a 101 ± 4 mm do meio e pivô em 563; 401 mm; balança refeita por fora da corrente e da coroa (juízes: 3,67). Os 10 pares saíram da lista. Só verificação; mesmo laudo da P121.
+
 **Origem (01/01/2027):** P106. A corrente a 105 mm do meio da moto e a largura da balança são supostas e não combinam: a balança entra 14,7 mm na coroa e 7,4 mm na corrente, que ainda passa na altura do pivô. A torre do silencioso e a mangueira do freio traseiro também cruzam a balança. São 10 dos 14 erros da lista.
 **Ler:** `docs/lotes/pares-p106.md`; `lab/test/apoio/pares-por-dentro.ts`; P05 (monoshock); pranchas da balança, da roda traseira e do quadro na UG2; fotos do giro por trás e por baixo.
 **Fazer:** achar a linha da corrente por fonte ou por foto com escala (pneu, cubo, coroa) e acertar a balança e o pivô com ela; desviar a mangueira e a torre.
@@ -1336,6 +1339,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Da P122 (01/01/2027):** nas fotos do giro, com as câmeras novas, o pivô da balança fica a 401–405 mm do chão; no 3D está a 381.
 
 ## P112: tampa da bomba d'água e cilindro mestre dianteiro
+
+**Feito (01/01/2027):** bomba d'água à frente da tampa da embreagem, por cinco parafusos; cilindro mestre 13 mm mais para fora. Os dois pares saíram. **Falta** a altura do mestre, que depende do guidão (P132). Sem juízes. Só verificação; `docs/lotes/bomba-mestre-p112.md`.
 
 **Origem (01/01/2027):** P106. A tampa da bomba entra 6,7 mm na tampa da embreagem, e o cilindro mestre, 11,7 mm no tubo direito do garfo.
 **Fazer:** acertar os dois lugares pelas fotos do giro e pelas pranchas da UG2.
@@ -1424,6 +1429,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P121: triângulo do câmbio
 
+**Feito (01/01/2027):** pinhão em 636; 406 mm e eixos do câmbio a 47 mm (eram 62), por três caminhos que concordam em 13 mm; câmbio, embreagem e corrente movidos juntos, com os 643,8 mm do pinhão à coroa mantidos. E010, E011 e E015 dizem o que mudou (falta de corrente: de 16 para 1,4 mm). Juízes: 3,5. Só verificação; `docs/lotes/cambio-corrente-p121.md`.
+
 **Origem (01/01/2027):** P116. Nas figuras o pinhão fica a 623–637 mm à frente do contato traseiro e 402 mm do chão; no 3D, a 643 e 346. A distância entre os eixos do câmbio varia de 36 a 59 mm nas figuras, fraca demais para mover.
 **Ler:** `docs/lotes/lugar-motor-p116.md`, `docs/lotes/conferencia-p116.md`; P111; `trans.angulo_balanca` em `dados/fatos.json` (0,06 rad; lido, uns 0,15).
 **Fazer:** achar medida melhor (carcaça aberta de frente, dentes e módulo das engrenagens, anúncio com cota); decidir pela regra da P116; se mover, levar câmbio, seletor, pinhão, corrente e balança juntos, e dizer o que muda em cada experimento que usa o ângulo.
@@ -1501,6 +1508,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P122. A comparação com a foto em `#MOTO` ainda usa as câmeras antigas, ajustadas pela própria casca; as novas saem dos pneus e da carroceria e existem para oito fotos.
 **Fazer:** achar as câmeras das seis fotos que faltam e trocar na página; tampas laterais (ponta de baixo uns 10 mm baixa, peça uns 8 mm para trás); parafuso lateral da capa (uns 52 mm à frente do lugar); para-lama dianteiro (10 a 14 mm alto) e copo do freio traseiro (uns 10 mm alto).
 **Pronto:** comparação com a foto melhor ou igual em cada uma das 14; cada peça dentro da faixa da medida; notas das formas mantidas, ou julgadas de novo se a malha mudar; testes passam.
+**Da P121 (01/01/2027):** a casca ainda guarda balança, amortecedor e mestre antigos; refazer com o `dados/casca-ug2-encaixes.json` novo.
 
 ## P130: cubo e platô da embreagem, acabamento
 
@@ -1551,3 +1559,9 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P113 e P130.
 **Fazer:** tirar o degrau do anel de trava sobre a garra esquerda; no cubo, paredes dos copos e dentes em trapézio do lado da aba (3,33).
 **Pronto:** anel aprovado por maioria de três juízes; lado da aba em 3,5 ou mais, ou o motivo na ficha; rampas, pares que se atravessam e testes iguais.
+
+## P135: o que ficou da P121, da P111 e da P112
+
+**Origem (01/01/2027):** relatório das três; laudos `cambio-corrente-p121.md` e `bomba-mestre-p112.md`.
+**Fazer:** tampa da embreagem (face do emblema a 143 ± 7 mm do meio nas fotos, 164 a 167 no 3D); mecanismo de troca (a chapa entra 5,9 mm na cesta da embreagem; trinco a 0,9 mm da cesta e a 2,0 da bomba de óleo); saída de baixo do radiador (15 a 20 mm abaixo da foto); reforços e curva da balança, e topo do tambor em degraus, apontados pelos juízes.
+**Pronto:** cada peça dentro da faixa da medida, ou o motivo; nenhum par novo de peças que se atravessam; páginas que as usam conferidas; juízes em 3,5 ou mais onde a forma mudar; testes passam.
