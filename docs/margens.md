@@ -948,6 +948,24 @@ Passa se:
 4. o rebaixo e o tubo curto: medida do desvio e motivo na ficha, sem apresentar como forma da peça;
 5. moto inteira em até 6 MB e 640 mil triângulos; testes, tipos, build e `unittest` passam.
 
+## P125: traseira do tanque interno (regra escrita antes de mudar a forma, 01/01/2027)
+
+**Só verificação.** As fotos e o volume publicado entram na conta; nada é previsto.
+
+**O que se achou antes de mudar** (`ref/blender/folga_tanque_capa.py`, que repete os números da P94: −4,9, −1,0 e −1,2 mm):
+- **A escala não é a causa.** Os manuais dão 12 L (UG2 e versões anteriores). O tanque desenhado, na escala de hoje (0,975), leva 12,16 L até a ponta de baixo do tubo da boca, que é até onde ele enche. O volume vai com o cubo da escala: 12,0 L pede 0,971, e 12,3 (com uns 0,3 L ocupados pela bomba, suposto), 0,979. A escala está certa a cerca de ± 1 %, e não ± 4 %: uns 2,5 mm na traseira, e não 15. Supostos: que os 12 L vão até o tubo, e o comprimento dele (29 mm; 10 mm a mais ou a menos mudam uns 0,4 L, 1 % na escala).
+- **Quem entra são três detalhes:** só a ponta do gancho de trás (e não os dois suportes, que têm folga), o prisioneiro de trás do sensor e as beiras das duas orelhas da ponte.
+- **O gancho está comprido demais.** Na foto 1 do JL171116 ele acaba uns 17 mm antes da beira do flange e sobe em vez de descer; no desenho, chega à beira e desce.
+
+**O que muda, só no tanque:** gancho mais curto e virado para cima, dentro do espaço que a capa deixa; prisioneiros do sensor 1,5 mm mais curtos; orelhas da ponte 1,5 mm para a frente. Escala, lugar, bomba, boca e mangueira ficam.
+
+Passa se:
+1. nenhuma parte do tanque entra na capa, na peça preta nem nas presilhas, pelo mesmo programa, e nenhuma folga que já existia fica negativa;
+2. as outras malhas do tanque saem iguais, e a sede da bomba e a mangueira ficam no mesmo lugar (`injecao3d`, `inj-sistema` e `inj-vizinhos` passam sem mudar o teste);
+3. o volume até a boca continua entre 11,7 e 12,6 L;
+4. nenhum juiz: a mudança tem de 1 a 10 mm em três detalhes, e a nota da peça é a da P92. O gancho de antes e de agora aparece ao lado da foto no laudo;
+5. testes, tipos, build e `unittest` passam.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
