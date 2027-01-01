@@ -255,7 +255,7 @@ def mecanica():
     detalhada("freio-t-pinca", base3(t, t["pinca"]), {"": "fosco"}, 0.15, ("vedador", "guarda", "pistao", "mola", "trava", "guia", "chapinha", "sanfona"))
     b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador_central", "esticador", "calco", "protetor_corrente"))
     tampa_embreagem()
-    detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa_dentro": .13, "capa": .45, "": .40}, ("presilhas",))          # P92: lugar achado nas fotos do giro
+    detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa_dentro": .13, "capa": 1, "": .40}, ("presilhas",))          # P92: lugar achado nas fotos do giro. P94: a face pintada vai inteira, para os vincos do topo não se perderem (0,08 MB a mais)
     tampas_laterais(); tampa_central(); aba_painel(); defletores()
 
 

@@ -519,6 +519,17 @@ Passa se:
 
 Uma correção é permitida, com juízes novos. Abaixo de 3,5, publica com a nota e o motivo na ficha.
 
+**Resultado (01/01/2027):** os cinco itens passam, no limite no primeiro. A versão nova teve 3,5 dos quatro juízes; a antiga, 3,0 dos quatro.
+
+| Rodada | Juiz | X | Y | Nova | Antiga |
+|---|---|---|---|---|---|
+| 1ª | A | antiga | nova | 3,5 | 3,0 |
+| 1ª | B | nova | antiga | 3,5 | 3,0 |
+| 2ª, depois da correção | C | antiga | nova | **3,5** | 3,0 |
+| 2ª, depois da correção | D | nova | antiga | **3,5** | 3,0 |
+
+A correção única refez o que os dois primeiros juízes acharam pior que antes: assento dos parafusos mole, furo oval e lábio que escondia a peça preta. O juiz D ainda prefere os assentos e o encaixe da peça preta da versão antiga; o C empata os assentos e prefere a peça preta nova. Folga, silhueta, encontros e o que ainda difere: `docs/lotes/conferencia-p94.md`.
+
 ## P53: embreagem com as cotas publicadas dos discos (regra escrita antes de mudar o desenho e de julgar, 01/01/2027)
 
 **Só verificação.** Nenhum dado publicado é previsto: as cotas e as fotos entram na montagem.
@@ -632,6 +643,7 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a
 | 01/01/2027 | P79 · Tensor: garras, anel de trava, fundo e haste que não gira (regra escrita antes, em commit próprio; só verificação) | nenhuma | Rodada única. Três de três explicam por que a haste não gira; média 3,61 contra 3,33 da P77; fundo 3 a 0. **Não passou** na boca: preferência 1 a 2, garras grossas 0 de 3 e anel embutido 0 de 3. A forma nova ficou, como a regra previa, com a falha escrita |
 | 01/01/2027 | P109 · Tensor, vista da boca com a câmera da foto (regra escrita antes, commit ed4bfc6; só verificação) | nenhuma | Rodada única. Boca: três de três escolhem a nova entre três formas, média 3,67 (P79 2,83; P77 2,50): passou. Fundo 4,17 contra 3,17 e de lado 3,50 contra 3,00, 3 a 0 nas duas: passou. Sulco, borda do flange e proporção do fundo, 3 de 3 cada. **Não passou** um item: anel de trava sem degraus, 1 de 3. A forma nova ficou, como a regra previa. As fotos são as mesmas da modelagem |
 
+| 01/01/2027 | P94 · Capa do tanque, terceira rodada (regra escrita antes, commit 45cbc63; só verificação) | nenhuma | Nova 3,5 e 3,5 (antiga 3,0 e 3,0), na meta; folga do tanque igual ou melhor em cada parte; silhueta do giro igual (0,9098, câmeras paradas) |
 | 01/01/2027 | P92, grupo A · Tampa central, moldura da rabeta, aba do painel e defletores (regra escrita antes, commit f8283ee; só verificação) | nenhuma | Só os defletores chegaram à meta (3,67); tampa central 3,33, moldura 3,0 e aba 2,67 entram com o motivo na ficha |
 | 01/01/2027 | P53 · Embreagem com as cotas publicadas dos discos (regra escrita antes, commit b206089; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada: fricção 4,17 e aço 3,83 (na primeira), cubo 3,5 e anéis 4,5. Os dentes do aço ficam nos 40,9 a 43,7 mm da foto da UG2, e não nos 42,75 a 45,25 da peça da KTM. Platô abaixo da meta: 2,0 e 2,83 |
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
