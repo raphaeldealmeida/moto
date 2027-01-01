@@ -40,7 +40,7 @@ export function todasGeometrias(): { g: Geometria; pagina: string | null; /** S�
   ];
 }
 /** A balança é contexto (translúcida) nas páginas do freio e do trem de força, e peça como as outras na moto inteira (P107), onde se separa para cá (m). As mesas e a coluna
- *  da direção saem pelo eixo delas, com os vãos da página da direção (P126); nas outras páginas, seguem com a separação própria. */
+ *  da direção saem pelo eixo delas, na ordem da página da direção (P126); nas outras páginas, seguem com a separação própria. */
 export const CONTEXTO_NA_MOTO: Record<string, V3> = { 'quadro.balanca': [0.0215, 0, -0.0088], 'direcao.coluna': [0.0242, 0, -0.0556], 'direcao.mesa_inferior': [0.0102, 0, -0.039], 'direcao.mesa_superior': [-0.0267, 0, 0.0367] };
 /** A peça aparece em "Peças por dentro" da moto inteira (#MOTO)? */
 export const apareceNaMoto = (x: { g: Geometria; soFicha?: true }) => !x.soFicha && (!x.g.contexto || x.g.id in CONTEXTO_NA_MOTO);

@@ -3,9 +3,10 @@
 // Quem manda é o guidão, de 0 (batente da esquerda) a 1 (batente da direita). Nos testes do manual, quem manda é o relógio do teste.
 import { h } from './comum';
 import { apoioDirecao } from './direcao/apoio';
-import { cenaDirecao, type ListaDir, type QuadroDir } from './direcao/cena';
-import { DURA, estadoDir, FOLGAS, leituras, mm, noPuxa, noToque, ONDE, RETO, SENTE, TRAIL_RETO, valorDaPeca, type Folga, type Teste } from './direcao/conta';
+import { cenaDirecao } from './direcao/cena';
+import { estadoDir, FOLGAS, leituras, noPuxa, noTomba, noToque, ONDE, RETO, SENTE, valorDaPeca, type Folga, type Teste } from './direcao/conta';
 import { DEFINICAO, PASSOS, type FocoDir, type NomeVistaDir, type VerDir } from './direcao/definicao';
+import { doPasso, LISTA, PERTO, textoDoPe } from './direcao/quadro';
 import { botao, linha } from './sistema/controles';
 import { andarCurso, doCurso, mandar } from './sistema/curso';
 import { pagina, trilho, type Agora, type Quadro, type QuadroDaVista } from './sistema/pagina';
@@ -16,7 +17,7 @@ const CURSO = 3.2, PAUSA = 0.9;
 export function montarF5Direcao(el: HTMLElement) {
   const pg = pagina<VerDir, FocoDir, ReturnType<typeof daDirecao>>(el, DEFINICAO, { inicio: { modo: 'entender', passo: 0 }, palco: { chao: 0, perto: 0.012, longe: 16, pisoFundo: false, sombraMeia: 0.6, sombraCentro: [0, 0.3, -1.2] }, estado: daDirecao() }), { est, estado, livreDoPasso, poe } = pg;
   const cena = cenaDirecao(est, pg.moto), passo = () => PASSOS[estado.passo]; cena.criarNomes((t) => pg.nome(t), (id) => pg.selecionar(id));
-  let e = estadoDir(RETO), f = 0;
+  let e = estadoDir(RETO), f = 0, naCena: ReturnType<typeof doPasso> | null = null;
 
   // ---------- Painel: Mexer ----------
   const cont = h('div', { class: 'comando3d' }), lF = linha(), lT = linha(), bF = FOLGAS.map(([v, t]) => { const b = botao(t, () => { estado.folga = v; if (estado.teste) estado.tTeste = 0; else testar('toque'); pg.tocarOuNao(true); marcar(); }); lF.append(b); return b; });
@@ -39,23 +40,18 @@ export function montarF5Direcao(el: HTMLElement) {
   }
 
   // ---------- Desenho ----------
-  const PERTO: Partial<Record<NomeVistaDir, QuadroDir['perto']>> = { pecas: 'pecas', corte: 'pecas', cima: 'sem', baixo: 'sem', batente: 'batente', separada: 'sem' }, LISTA: Partial<Record<string, ListaDir>> = { frente: 'longe', garfo: 'garfo', pecas: 'pecas', corte: 'corte', cima: 'cima', baixo: 'baixo', batente: 'batente', chao: 'chao' };
-  const feito = (...x: string[]) => estado.modo === 'desmontar' && x.includes(estado.feitos.at(-1) ?? '');
+  const veTrail = () => estado.ver === 'trail' || estado.vista === 'chao', feito = (...x: string[]) => estado.modo === 'desmontar' && x.includes(estado.feitos.at(-1) ?? '');
   function pintar({ dt, indo, v: vv, vista }: QuadroDaVista) {
-    const p = noPasso(), lv = !p, sep = lv ? estado.sepAlvo : 0, t = teste(), doProc = feito('pd4', 'pd5', 'pd6', 'pd7'), corte = lv ? !!estado.corte || doProc : p.corte !== undefined && (p.corte < 0 || (!indo && f > p.corte)), perto = PERTO[(lv ? vista : vv.b) as NomeVistaDir] ?? '';
-    cena.pintar({
-      dt, quente: estado.quente, e, folga: folga(), balanca: t === 'puxa' ? noPuxa(estado.tTeste, folga()) : 0, ergue: !!t || (estado.modo === 'desmontar' && estado.feitos.includes('pd1')), perto: corte && !perto ? 'pecas' : perto || (lv && estado.ver === 'pecas' ? 'pecas' : ''), corte,
-      abre: lv ? sep : p.abre && !indo && f > 0.12 ? 1 : 0, gira: !!p?.mostra?.includes('gira'), trail: lv ? estado.ver === 'trail' || estado.vista === 'chao' : !!p.mostra?.includes('trail'), batente: lv || !!p.mostra?.includes('batente'), tanque: doProc, solto: feito('pd5', 'pd6'), selecionada: estado.selecionada, lista: LISTA[vista] ?? '',
-    });
+    const p = noPasso(), t = teste(), sep = estado.sepAlvo, doProc = feito('pd4', 'pd5', 'pd6', 'pd7'), corte = !!estado.corte || doProc, perto = PERTO[vista] ?? '';
+    const que = p ? doPasso(p, f, indo, vv.b as NomeVistaDir, vista as NomeVistaDir) : {
+      folga: folga(), ergue: !!t || (estado.modo === 'desmontar' && estado.feitos.includes('pd1')), perto: corte && !perto ? 'pecas' as const : perto || (estado.ver === 'pecas' ? 'pecas' as const : '' as const), corte, abre: sep, gira: false, trail: veTrail(), batente: true, semBaixo: false, lista: LISTA[vista] ?? '' as const,
+    };
+    naCena = que; cena.pintar({ ...que, dt, quente: estado.quente, e, balanca: que.semBaixo ? noTomba(estado.relogio - (p!.sem ?? 0) * (p!.dura ?? 9)) : t === 'puxa' ? noPuxa(estado.tTeste, que.folga) : 0, tanque: doProc, solto: feito('pd5', 'pd6'), selecionada: estado.selecionada });
   }
 
   // ---------- Textos que mudam com o instante ----------
-  const cor = (c: string, t: string) => `<span class="sis-cor" style="background:${c}"></span>${t} `;
   function escrever() {
-    const p = noPasso(), fo = folga(), t = teste(), trail = p ? !!p.mostra?.includes('trail') : estado.ver === 'trail' || estado.vista === 'chao';
-    const quem = t === 'toque' ? 'Um toque no guidão, com a roda no ar' : t === 'puxa' ? 'Empurrando e puxando o garfo, com a roda no ar' : `Guidão: <b>${ONDE(estado.m)}</b>`;
-    pg.porPe(trail ? `Trail: <b>${mm(e.trail)}</b> (reto: ${mm(TRAIL_RETO)}) · guidão: <b>${ONDE(estado.m)}</b>` : quem, `${(100 * (trail ? e.trail / TRAIL_RETO : Math.abs(2 * estado.m - 1))).toFixed(1)}%`,
-      `${cor('#c06a32', 'quadro, parado')}${p?.mostra?.includes('gira') ? cor('#4f8fd0', 'gira com o guidão') : ''}${trail ? cor('#e07b22', 'trail') : ''}${fo === 'apertada' ? cor('#e0301e', 'esferas espremidas') : ''}${fo === 'frouxa' ? '<br>A folga está exagerada no desenho.' : ''}`);
+    const p = noPasso(), fo = folga(); pg.porPe(...textoDoPe({ m: estado.m, e, teste: teste(), folga: fo, trail: p ? !!p.mostra?.includes('trail') : veTrail(), gira: !!p?.mostra?.includes('gira'), semBaixo: !!naCena?.semBaixo, corte: !!naCena?.corte, lista: naCena?.lista ?? '' }));
     pg.porTempo(estado.m, ONDE(estado.m)); poe(sente, SENTE[fo]); poe(leit, pg.emLista(leituras(estado.m))); pg.frase.hidden = true; if (pg.numeros.open) poe(pg.leit, pg.emLista(leituras(estado.m)));
   }
   const ir = (m: number) => () => { if (livreDoPasso()) testar(''); estado.ate = m; pg.tocarOuNao(false); };
@@ -73,6 +69,5 @@ export function montarF5Direcao(el: HTMLElement) {
   if (import.meta.env.DEV) (window as unknown as Record<string, { t?: () => number }>).__sistema.t = () => estado.relogio;
 }
 
-/** O que a página guarda além do que é do molde. `DURA` está na conta. */
+/** O que a página guarda além do que é do molde. */
 const daDirecao = () => ({ ...doCurso(), m: RETO, vai: RETO, saiu: RETO, folga: 'certa' as Folga, teste: '' as Teste, /** segundos dentro do teste. */ tTeste: 0 });
-export const DURACAO_DOS_TESTES = DURA;

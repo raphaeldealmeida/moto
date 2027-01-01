@@ -1,7 +1,7 @@
 // O que a página da direção declara para o molde (../sistema/pagina.ts): as 7 perguntas, vistas, cortes, procedimento e o que ver.
 // Milímetros, na cena: X para a direita da moto, Y para cima, Z para trás (o `v3` de ../tres).
 import { lugarDirecao, naMotoDir, type P3 } from '../../pecas/direcao-viva';
-import type { V3 } from '../../pecas/freio-d';
+import { soma, type V3 } from '../../pecas/freio-d';
 import { num } from '../comum';
 import type { Definicao, Pergunta, Vista } from '../sistema/definicao';
 import { D_MAX, graus, mm as emMm, RETO, TRAIL_FIM, TRAIL_RETO, type Folga, type Teste } from './conta';
@@ -16,29 +16,32 @@ const L = lugarDirecao(), vista = (a: V3, d: V3, w: number, h: number, moto = 0,
 /** Ponto e direção no referencial da direção (mm): X para a frente, Y para a esquerda, Z ao longo do eixo. */
 const em = (x: number, y: number, z: number): V3 => naMotoDir([x, y, z]), dir = (x: number, y: number, z: number): V3 => [0, 1, 2].map((k) => x * L.x[k] + y * L.y[k] + z * L.z[k]) as V3;
 
+/** Quanto a moto sobe nos testes do manual, com a roda no ar (m): as vistas `garfo` e `cima` dos testes contam com isso. */
+export const ERGUE = 0.04;
+
 // ---------- De onde olhar: do lado esquerdo da moto, o que fica à vista no corte ----------
 const VISTAS: Record<NomeVistaDir, Vista> = {
   lado: vista([0.66, 0, 0.58], [0.12, 1, 0.1], 2150, 1240, 1), frente: vista([1.16, 0, 0.62], [1, 0.95, 0.42], 1080, 1180, 0.6), garfo: vista([1.18, 0, 0.56], [0.12, 1, 0.1], 980, 1130, 0.35),
-  pecas: vista(em(18, 0, 92), [0.75, 1, 0.42], 400, 330, 0.06), corte: vista(em(8, 0, 90), [0, 1, 0.03], 330, 300), cima: vista(em(0, 0, 160), [0, 1, 0.05], 118, 86), baixo: vista(em(0, 0, 0), [0, 1, 0.05], 118, 86),
-  separada: vista(em(0, 0, 133), dir(0.5, 1, 0.24), 480, 800, 0, L.z), batente: vista(em(8, 0, -12), dir(-0.32, 0.12, -1), 270, 190, 0, dir(1, 0, 0)),
-  chao: vista([1.4, 0, 0.1], [0.5, 1, 0.62], 420, 330, 0.2), deCima: vista([1.16, 0, 0.5], [-0.02, 0, 1], 900, 1050, 0.6, [1, 0, 0]),
+  pecas: vista(em(18, 0, 92), [0.75, 1, 0.42], 400, 330, 0.06), corte: vista(em(8, 0, 90), [0, 1, 0.03], 330, 300), cima: vista(soma(em(0, 0, 160), [0, 0, ERGUE]), [0, 1, 0.05], 118, 86), baixo: vista(em(0, 0, 0), [0, 1, 0.05], 118, 86),
+  separada: vista(em(0, 0, 112), dir(0.5, 1, 0.3), 400, 640, 0, L.z), batente: vista(em(8, 0, -12), dir(-0.32, 0.12, -1), 270, 190, 0, dir(1, 0, 0)),
+  chao: vista([1.4, 0, 0.035], [0.5, 1, 0.62], 420, 290, 0.2), deCima: vista([1.16, 0, 0.5], [-0.02, 0, 1], 900, 1050, 0.6, [1, 0, 0]),
 };
 /** Em tela estreita a peça grande demais para a largura é vista mais de perto, no pedaço que importa. */
-const EM_PE: Partial<Record<NomeVistaDir, Vista>> = { lado: vista([0.9, 0, 0.6], [0.12, 1, 0.1], 1450, 1200, 1), pecas: vista(em(18, 0, 92), [0.75, 1, 0.42], 340, 340, 0.06), separada: vista(em(0, 0, 133), dir(0.5, 1, 0.24), 300, 800, 0, L.z) };
+const EM_PE: Partial<Record<NomeVistaDir, Vista>> = { lado: vista([0.9, 0, 0.6], [0.12, 1, 0.1], 1450, 1200, 1), pecas: vista(em(18, 0, 92), [0.75, 1, 0.42], 340, 340, 0.06), separada: vista(em(0, 0, 150), dir(0.5, 1, 0.3), 300, 740, 0, L.z) };
 
 // ---------- Passeio ----------
 const cor = (k: 'motor' | 'cambio', x: string) => `<span class="cor-${k}">${x}</span>`;
 export interface PassoDir extends Pergunta<VerDir> {
   /** o guidão vai de um a outro (0 a 1; 0,5 é reto), sem parar; iguais: fica parado. */ de: number; ate: number; /** quantas vezes mais devagar que o normal. */ lento?: number; /** segundos até o fim do caminho da câmera. */ dura?: number;
   folga?: Folga; teste?: Teste; /** separa as peças. */ abre?: true; /** passada essa fração do passo, o corte abre; negativo: já chega cortado. */ corte?: number;
-  /** tinge de azul o que gira; acende o encosto no batente; desenha o eixo e o trail. */ mostra?: ('gira' | 'batente' | 'trail')[]; cam: [number, NomeVistaDir][];
+  /** passada essa fração, tira o rolamento de baixo: a coluna tomba. */ sem?: number; /** tinge de azul o que gira; acende o encosto no batente; desenha o eixo e o trail. */ mostra?: ('gira' | 'batente' | 'trail')[]; cam: [number, NomeVistaDir][];
 }
 const BATENTE = `${num(graus(D_MAX), 0)}°`;
 export const PASSOS: PassoDir[] = [
   { pergunta: 'A mão vira o guidão. O que gira junto com ele?', opcoes: ['Só o guidão e a roda', 'A frente inteira, em volta de um eixo', 'A moto inteira, com o quadro'], certa: 1, resposta: 'Guidão, mesas, coluna, garfo e roda giram juntos, como uma peça só. O tubo do quadro (laranja) fica parado.', ver: 'tudo', de: 0.2, ate: 0.8, lento: 1.5, dura: 9, mostra: ['gira'], cam: [[0, 'lado'], [0.3, 'lado'], [0.62, 'frente']],
     mais: `O guidão é preso à mesa de cima. Dela sai a coluna, um eixo que atravessa o ${cor('motor', 'tubo do quadro')} e termina na mesa de baixo. As duas mesas seguram os tubos do garfo, e o garfo segura a roda. Tudo isso (em ${cor('cambio', 'azul')}) gira em volta de uma linha só, inclinada para trás: o eixo de direção. O laranja e o azul são cores do desenho.` },
-  { pergunta: 'A coluna gira dentro do tubo do quadro. Por que há um rolamento em cada ponta?', opcoes: ['Um gira, o outro freia', 'O de cima é reserva do de baixo', 'Para girar leve e não balançar'], certa: 2, resposta: 'As esferas rolam entre duas pistas, e a coluna gira sem raspar no tubo. Um em cima e outro embaixo não a deixam tombar.', ver: 'pecas', de: 0.3, ate: 0.7, lento: 1.6, dura: 11, corte: 0.24, cam: [[0, 'pecas'], [0.16, 'pecas'], [0.4, 'corte'], [0.66, 'corte'], [0.88, 'baixo']],
-    mais: 'Cortada ao meio, a caixa de direção mostra um rolamento de esferas em cada ponta. Em cada um há uma pista presa ao quadro (parada), uma pista que gira com a coluna e, entre as duas, uma fila de esferas numa gaiola. Se houvesse um só, a roda, com um garfo de mais de meio metro, faria alavanca e entortaria a coluna para os lados. Com dois, um longe do outro, cada empurrão é dividido entre eles. Na UG2 são esferas em gaiola, em cima e embaixo (catálogo, prancha 25). O número e o tamanho das esferas e o perfil das pistas são supostos: nenhuma fonte traz.' },
+  { pergunta: 'A coluna gira dentro do tubo do quadro. Por que há um rolamento em cada ponta?', opcoes: ['Um gira, o outro freia', 'O de cima é reserva do de baixo', 'Para girar leve e não balançar'], certa: 2, resposta: 'As esferas rolam entre duas pistas, e a coluna gira sem raspar no tubo. Um em cima e outro embaixo não a deixam tombar.', ver: 'pecas', de: 0.3, ate: 0.7, lento: 1.6, dura: 15, corte: 0.17, sem: 0.86, cam: [[0, 'pecas'], [0.1, 'pecas'], [0.28, 'corte'], [0.42, 'corte'], [0.56, 'baixo'], [0.7, 'baixo'], [0.84, 'corte']],
+    mais: 'Cortada ao meio, a caixa de direção mostra um rolamento de esferas em cada ponta. Em cada um há uma pista presa ao quadro (parada), uma pista que gira com a coluna e, entre as duas, uma fila de esferas numa gaiola. Se houvesse um só, a roda, com um garfo de mais de meio metro, faria alavanca e entortaria a coluna para os lados. O desenho mostra isso no fim: sem o de baixo, a coluna tomba até encostar no tubo. Com dois, um longe do outro, cada empurrão é dividido entre eles. Na UG2 são esferas em gaiola, em cima e embaixo (catálogo, prancha 25). O número e o tamanho das esferas e o perfil das pistas são supostos: nenhuma fonte traz.' },
   { pergunta: 'O que mantém as pistas encostadas nas esferas, sem folga?', opcoes: ['O peso da moto, sozinho', 'Uma mola dentro do tubo', 'Uma porca na ponta da coluna'], certa: 2, resposta: 'A porca de ajuste aproxima as pistas das esferas, só o bastante. Depois, o parafuso de cima prende a mesa e trava tudo.', ver: 'pecas', de: RETO, ate: RETO, dura: 7, abre: true, cam: [[0, 'pecas'], [0.1, 'pecas'], [0.45, 'separada']],
     mais: 'As peças saem todas pela linha do eixo de direção, na ordem em que são montadas. De baixo para cima: a mesa de baixo com a coluna, o anel de borracha, a pista e as esferas de baixo, a pista presa ao tubo; o tubo do quadro; a outra pista presa a ele, as esferas de cima, a pista de cima, a capa, que barra a água e a poeira, a porca de ajuste, a mesa de cima e o parafuso. A porca quase não leva aperto: 4,9 a 5,9 N·m. O parafuso de cima leva 44 a 49 N·m. Os dois valores são da versão FI ABS anterior à sua, de antes do painel TFT; o material da UG2 não traz. Guidão, garfo e roda saem de cena aqui.' },
   { pergunta: 'A porca afrouxou. Como você percebe?', opcoes: ['Um toque seco no garfo ao frear', 'O guidão fica pesado', 'Não dá para perceber'], certa: 0, resposta: 'A coluna balança dentro do tubo e bate. Na mão, é um toque seco ao frear ou ao empurrar e puxar o garfo.', ver: 'pecas', de: RETO, ate: RETO, dura: 8, folga: 'frouxa', teste: 'puxa', corte: 0.2, cam: [[0, 'garfo'], [0.28, 'garfo'], [0.66, 'cima']],

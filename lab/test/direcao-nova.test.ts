@@ -1,10 +1,15 @@
 // P126: a direção por dentro. Só verificação: confere o desenho contra ele mesmo e contra a conta do E009 (modelos/direcao.ts); não diz que o lugar de uma peça é o da moto.
+import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { esterco } from '../src/modelos/direcao';
 import { geoDirecao, valor } from '../src/parametros';
-import { ABRE, BALANCA, lugarDirecao, naMotoDir, naPilha, NOMES_DIR, PARTES_DIR, PILHA, poseDir, separarDir, TUBO, VAO, type ArquivoDir } from '../src/pecas/direcao-viva';
+import { ABRE, BALANCA, lugarDirecao, naMotoDir, naPilha, NOMES_DIR, PARTES_DIR, PILHA, poseDir, separarDir, SO_EMBAIXO, TOMBA, TUBO, VAO, Z_CIMA, type ArquivoDir } from '../src/pecas/direcao-viva';
 import { refDirecao } from '../src/pecas/direcao';
 import { geometriaFreioD, referencias, type V3 } from '../src/pecas/freio-d';
+import { NOMES, type NomeDir } from '../src/ui/direcao/cena';
+import { deltaDe, D_MAX as FIM, estadoDir, noPuxa, noTomba, noToque, RETO, TRAIL_FIM, TRAIL_RETO } from '../src/ui/direcao/conta';
+import { DEFINICAO, ERGUE, naCenaMm, PASSOS, type NomeVistaDir } from '../src/ui/direcao/definicao';
+import { doPasso, LISTA } from '../src/ui/direcao/quadro';
 import { dentro, pecasDoGlb, solido, type Solido } from './glb';
 
 const D_MAX = valor('dir.esterco_max'), RECUO = 0.25, malhas = new Map<string, Float64Array>();
@@ -45,6 +50,10 @@ describe('direção por dentro (P126)', () => {
   it('com a porca frouxa do desenho, a coluna balança e a pista não entra nas esferas', () => {
     for (const a of [BALANCA, -BALANCA]) for (const [x, y] of [['pista_porca', 'esferas_cima'], ['pista_mesa', 'esferas_baixo'], ['coluna', 'caixa'], ['mesa_inferior', 'caixa'], ['capa', 'caixa'], ['pista_porca', 'pista_quadro_cima'], ['pista_mesa', 'pista_quadro_baixo']]) expect(cruza(S(x, { abre: ABRE, a }, 0.35), S(y, { abre: ABRE, a }, 0.35)), `${x} × ${y} a ${a}`).toBeLessThanOrEqual(3);
   });
+  it('sem o rolamento de baixo, a coluna tomba em volta do de cima e encosta no tubo sem entrar nele; um sexto de ângulo a mais, entraria', () => {
+    const giram = NOMES_DIR.filter((n) => PARTES_DIR[n].gira === 1 && naPilha(n) && !SO_EMBAIXO.has(n)), fixas = ['caixa', 'pista_quadro_cima', 'esferas_cima', 'gaiola_cima'], em = (n: string, a: number) => { const t = malhas.get(n)!, r = new Float64Array(t.length); for (let i = 0; i < t.length; i += 3) r.set(poseDir(n, [t[i], t[i + 1], t[i + 2]], 0, 0, ABRE / 2, a, Z_CIMA), i); return solido(r, 0.1, 2); }, P = fixas.map((n) => solido(malhas.get(n)!, 0.1, 2));
+    for (const a of [-TOMBA / 2, -TOMBA]) for (const n of giram) for (const [i, f] of fixas.entries()) expect(cruza(em(n, a), P[i]), `${n} × ${f} a ${a}`).toBeLessThanOrEqual(3); expect(cruza(em('coluna', -TOMBA * 1.17), P[0])).toBeGreaterThan(3); expect(Math.min(...Array.from({ length: 60 }, (_, i) => noTomba(i / 15)))).toBeCloseTo(-TOMBA, 9);
+  }, 60000);
   it('a conferência acusa uma colisão posta de propósito: 6 graus além do batente, e a porca 4 mm para baixo', () => {
     expect(cruza(S('mesa_inferior', { delta: D_MAX + 0.105 }), S('caixa'))).toBeGreaterThan(3); expect(cruza(S('pista_porca', { abre: -1.5 }), S('esferas_cima'))).toBeGreaterThan(3);
   });
@@ -57,6 +66,36 @@ describe('direção por dentro (P126)', () => {
       const n = sub3(gira([r.eixoRoda[0], 0.1, r.eixoRoda[2]], delta), A).map((x) => x * 10), k = Math.hypot(n[0], n[1]), R = valor('pneu.d.raio'), P = [A[0] + (R * n[2] * n[0]) / k, A[1] + (R * n[2] * n[1]) / k, A[2] - R * k], c = esterco(geoDirecao(), delta);
       expect(P[2]).toBeCloseTo(c.queda, 9); expect(P[1]).toBeCloseTo(c.contato[1], 9); expect(P[0] - r.eixoRoda[0]).toBeCloseTo(c.contato[0], 9);
     }
+  });
+});
+
+// ---------- A página: nomes no quadro e na peça, e o que cada passo mostra ----------
+const ao = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = (a: number[]) => a.map((x) => x / Math.hypot(...a)), vet = (a: number[], b: number[]) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** Quanto do meio quadro o ponto usa (1: na beira), pela conta da câmera do molde, como em vistas-motor.test.ts. */
+function noQuadro(vista: string, estreita: boolean, p: number[]): number {
+  const v = DEFINICAO.vistas(vista, estreita), d = unit([...v.d]), r = unit(vet(v.up ? [v.up[0], v.up[1], v.up[2] ?? 0] : [0, 1, 0], d)), u = vet(d, r), L = Math.max(v.h, v.w * 0.6) / (2 * Math.tan(Math.PI / 12)), e = p.map((x, i) => x - v.a[i]), k = L / (L - ao(e, d)); return Math.max((Math.abs(ao(e, r)) * k) / (v.w / 2), (Math.abs(ao(e, u)) * k) / (v.h / 2));
+}
+const onde = (n: NomeDir, delta: number, u: number, sobe: number) => naCenaMm(soma3(naMotoDir(poseDir(n.parte in PARTES_DIR ? n.parte : 'coluna', n.em, delta, n.parte in PARTES_DIR ? u : 0)), [0, 0, sobe])), soma3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+/** Cada vista com nomes: de que esterço a que esterço ela é vista, a separação e se a moto está erguida. */
+const VISTOS: [NomeVistaDir, NomeDir['l'][number], number[], number, number][] = [
+  ['lado', 'longe', [0.3, 0, -0.3], 0, 0], ['frente', 'frente', [D_MAX, 0, -D_MAX], 0, 0], ['frente', 'frente', [0.1, -0.1], 0, ERGUE], ['garfo', 'garfo', [0], 0, 0], ['garfo', 'garfo', [0], 0, ERGUE], ['pecas', 'pecas', [0.3, 0, -0.3], 0, 0],
+  ['corte', 'corte', [0], 0, 0], ['corte', 'sem', [0], 0, 0], ['cima', 'cima', [0], 0, ERGUE], ['baixo', 'baixo', [0], 0, 0], ['separada', 'separada', [0], 1, 0], ['batente', 'batente', [D_MAX, 0, -D_MAX], 0, 0],
+];
+describe('página da direção (P126)', () => {
+  it('todo nome cabe no quadro da vista dele, em tela larga e em 390 pixels; uma vista olhada fora do lugar é acusada', () => {
+    const fora: string[] = []; for (const [v, l, giros, u, sobe] of VISTOS) for (const e of [false, true]) for (const d of giros) for (const n of NOMES) if (n.l.includes(l) && !(e && n.largo)) { const q = noQuadro(v, e, onde(n, d, u, sobe)); if (q > 1) fora.push(`${v}${e ? ' estreita' : ''} a ${(d * 57.3).toFixed(0)}°: ${n.t} ${q.toFixed(2)}`); }
+    expect(fora).toEqual([]); expect(NOMES.filter((n) => n.l.includes('cima') && noQuadro('cima', false, onde(n, 0, 0, -0.04)) > 1).length).toBeGreaterThan(3);
+  });
+  it('cada nome toca a peça dele: a menos de 6 mm da casca, ou dentro dela nas vistas em corte', () => {
+    const longe: string[] = []; for (const n of NOMES) { const nome = /^esferas/i.test(n.t) && n.parte === 'caixa' ? (n.em[2] > 100 ? 'esferas_cima' : 'esferas_baixo') : n.parte, t = malhas.get(nome); if (!t || n.so === 'frouxa') continue; let m = Infinity; const q = new THREE.Vector3(...n.em), T = new THREE.Triangle(), o = new THREE.Vector3(); for (let i = 0; i < t.length; i += 9) { T.a.fromArray(t, i); T.b.fromArray(t, i + 3); T.c.fromArray(t, i + 6); m = Math.min(m, T.closestPointToPoint(q, o).distanceTo(q)); } if (m > 6 && !dentro(solido(t, 0), n.em[0], n.em[1], n.em[2])) longe.push(`${n.t} (${n.l.join()}): ${m.toFixed(1)}`); } expect(longe).toEqual([]);
+  });
+  it('o esterço e o trail da tela são os da conta do E009, e o controle para a direita vira para a direita', () => {
+    for (const m of [0, 0.2, RETO, 0.8, 1]) { const e = estadoDir(m), c = esterco(geoDirecao(), deltaDe(m)); expect([e.trail, e.queda, ...e.contato, ...e.eixo]).toEqual([c.trailSolo, c.queda, c.contato[0], c.contato[1], c.eixoNoSolo[0], c.eixoNoSolo[1]]); } expect(deltaDe(1)).toBe(-FIM); expect(deltaDe(RETO)).toBe(0); expect(TRAIL_RETO).toBeCloseTo(0.085, 9); expect(TRAIL_FIM).toBeLessThan(TRAIL_RETO);
+  });
+  it('os testes do manual: com a folga certa o toque leva até o batente; apertada, para antes; só frouxa a coluna balança', () => { const fim = (f: 'certa' | 'frouxa' | 'apertada') => noToque(4, f); expect(fim('certa')).toBe(1); expect(fim('apertada')).toBeLessThan(0.65); expect(fim('apertada')).toBeGreaterThan(0.52); const balanca = (f: 'certa' | 'frouxa' | 'apertada') => Math.max(...[0.2, 0.4, 0.9].map((t) => Math.abs(noPuxa(t, f)))); expect(balanca('certa') + balanca('apertada')).toBe(0); expect(balanca('frouxa')).toBe(BALANCA); });
+  it('cada passo mostra o que a pergunta pede', () => {
+    const fim = PASSOS.map((p) => { const v = p.cam.at(-1)![1]; return doPasso(p, 1, false, v, v); }); expect(fim.map((x) => x.lista)).toEqual(['frente', 'sem', '', 'cima', 'cima', 'batente', 'chao']); expect(fim.map((x) => x.corte)).toEqual([false, true, false, true, true, false, false]);
+    expect(fim[0].gira && !!fim[2].abre && fim[3].folga === 'frouxa' && fim[4].folga === 'apertada' && fim[5].batente && fim[6].trail).toBe(true); for (const p of PASSOS) expect(doPasso(p, 1, true, p.cam[0][1], p.cam[0][1]).corte, 'a troca de passo chega sem corte').toBe(false); expect(LISTA.cima).toBe('cima');
   });
 });
 const sub3 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

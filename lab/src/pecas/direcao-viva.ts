@@ -34,7 +34,7 @@ export const naMotoDir = (p: readonly number[]): V3 => soma(L.o, soma(esc(L.x, p
 
 // ---------- Separar: tudo ao longo do eixo da direção, com o mesmo vão entre vizinhas ----------
 /** Vão entre duas vizinhas, com tudo separado (mm). */
-export const VAO = 24;
+export const VAO = 16;
 /** De dentro para fora. `z`: de onde a onde a peça vai no eixo (mm), no corpo dela (os pinos e as orelhas que passam ao lado das vizinhas não contam). */
 export const PILHA: Record<'cima' | 'baixo', { nomes: string[]; z: [number, number] }[]> = {
   cima: [
@@ -60,12 +60,14 @@ export const naPilha = (nome: string) => nome === 'caixa' || nome in SAI;
 export const Z_BAIXO = 1.1;
 /** Quanto o desenho abre a porca (mm) e quanto a coluna balança com isso (rad). Exagero: a folga de verdade é pequena demais para se ver, e nenhum manual diz quanto é. */
 export const ABRE = 2, BALANCA = 0.006;
+/** E se houvesse só o rolamento de cima? Sem o de baixo, a coluna tomba em volta do de cima (centro em `Z_CIMA`, mm) até encostar na boca do tubo: `TOMBA` (rad) é o ângulo em que isso acontece neste desenho. */
+export const SO_EMBAIXO = new Set(['pista_quadro_baixo', 'gaiola_baixo', 'esferas_baixo', 'pista_mesa', 'retentor']), Z_CIMA = 155, TOMBA = 0.036;
 /** O que sobe quando a porca é solta. */
 export const SOBE = new Set(['pista_porca', 'capa', 'porca', 'mesa_superior', 'mesa_superior_usinada', 'parafuso', 'suporte_e', 'suporte_d', 'barra_e', 'barra_d', 'manopla_e', 'manopla_d', 'peso_e', 'peso_d']);
 
 export type P3 = [number, number, number];
-/** Ponto de uma peça (mm, no arquivo) com o guidão em `delta` (rad, positivo para a esquerda), a porca aberta `abre` mm, a coluna inclinada `a` rad (positivo: o alto vai para a frente) e a separação `u`. É a mesma conta da cena. */
-export function poseDir(nome: string, p: readonly number[], delta: number, u = 0, abre = 0, a = 0): P3 {
-  const g = PARTES_DIR[nome].gira, d = delta * g, c = Math.cos(d), s = Math.sin(d), x = c * p[0] - s * p[1], y = s * p[0] + c * p[1], z = p[2] + separarDir(nome, u) + (SOBE.has(nome) ? abre : 0) - Z_BAIXO; if (g < 1) return [x, y, z + Z_BAIXO];
-  return [Math.cos(a) * x + Math.sin(a) * z, y, -Math.sin(a) * x + Math.cos(a) * z + Z_BAIXO];
+/** Ponto de uma peça (mm, no arquivo) com o guidão em `delta` (rad, positivo para a esquerda), a porca aberta `abre` mm, a coluna inclinada `a` rad (positivo: o alto vai para a frente) e a separação `u`; ela se inclina em volta de `zc`. É a mesma conta da cena. */
+export function poseDir(nome: string, p: readonly number[], delta: number, u = 0, abre = 0, a = 0, zc = Z_BAIXO): P3 {
+  const g = PARTES_DIR[nome].gira, d = delta * g, c = Math.cos(d), s = Math.sin(d), x = c * p[0] - s * p[1], y = s * p[0] + c * p[1], z = p[2] + separarDir(nome, u) + (SOBE.has(nome) ? abre : 0) - zc; if (g < 1) return [x, y, z + zc];
+  return [Math.cos(a) * x + Math.sin(a) * z, y, -Math.sin(a) * x + Math.cos(a) * z + zc];
 }

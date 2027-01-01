@@ -1,7 +1,7 @@
 // O que a direção faz com cada posição do guidão: a conta é a do E009 (modelos/direcao.ts), sem nenhuma conta nova. A folga e o aperto são só ilustração. Puro.
 import { anguloNoSolo, esterco, raioDeGiro } from '../../modelos/direcao';
 import { geoDirecao, valor } from '../../parametros';
-import { BALANCA } from '../../pecas/direcao-viva';
+import { BALANCA, TOMBA } from '../../pecas/direcao-viva';
 import { num } from '../comum';
 
 const geo = geoDirecao(), ENTRE = valor('moto.entre_eixos');
@@ -28,6 +28,9 @@ export const ATE: Record<Folga, number> = { certa: 1, frouxa: 1, apertada: 0.16 
 export const noToque = (t: number, f: Folga) => { const x = t % DURA.toque; return RETO + 0.5 * ATE[f] * (f === 'apertada' ? liso((x - 0.5) / 0.9) : Math.pow(Math.max(0, Math.min(1, (x - 0.5) / 1.9)), 2)); };
 /** Empurrar e puxar: a inclinação da coluna (rad). Só balança com a porca frouxa: vai de um lado ao outro depressa e bate. */
 export const noPuxa = (t: number, f: Folga) => (f === 'frouxa' ? BALANCA * Math.max(-1, Math.min(1, 2.6 * Math.sin((2 * Math.PI * t) / DURA.puxa))) : 0);
+
+/** Só com o rolamento de cima, a coluna tomba até o tubo e volta (rad). `t`: segundos desde que o de baixo saiu. */
+export const noTomba = (t: number) => -TOMBA * Math.max(0, Math.min(1, 1.7 * Math.sin((2 * Math.PI * Math.max(0, t - 0.8)) / 3.4)));
 
 export const ONDE = (m: number) => { const g = graus(Math.abs(deltaDe(m))); return g < 0.3 ? 'reto' : `${num(g, 0)}° para a ${m > RETO ? 'direita' : 'esquerda'}${g > graus(D_MAX) - 0.3 ? ', no batente' : ''}`; };
 export const SENTE: Record<Folga, string> = {
