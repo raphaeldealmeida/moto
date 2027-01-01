@@ -513,6 +513,31 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a
 
 **Resultado (01/01/2027):** os cinco itens passam, com uma correção, e o quinto no limite. Face: de pé sobre as torres, a aba fica a 41 mm da mesa e a sombra sai 25 mm para o lado; deitada, 5 e 3 mm; na foto são uns 16 mm. Os seis juízes, sem saber da hipótese, disseram face do motor (75 a 85 % de certeza). Primeira rodada da forma nova: 3,5, 3,5 e 3 (média 3,33), não passou. Segunda, com juízes novos: 3,5, 3,5 e 3,5; a forma anterior teve 2 dos seis. Face das torres, só plausibilidade: 3, 2,5 e 3 (2,83), igual à anterior. Laudo em `docs/lotes/conferencia-p110.md`.
 
+## P101: admissão inclinada (regra escrita antes de mudar o desenho e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as figuras entram na montagem.
+**Ângulo medido, a frente para baixo** (nota de treinamento da FI USD, versão anterior, com o painel de antes do TFT; a UG2 não traz figura da admissão com escala):
+- p. 39, de cima: a boca do corpo de borboleta aparece como elipse de 93 × 192 pixels, 29° (27 a 31), se a câmera estiver na vertical;
+- p. 37 e 47: o duto corre quase na horizontal, e nas fotos da tampa (ChapaMotoParts 00515524) ele sobe uns 27° em relação a ela;
+- p. 45, de lado, com a escala dos eixos das rodas: o fundo da caixa, que na peça tem 33,5°, aparece quase na horizontal, 33° (29 a 37); e a parede de trás da tampa dá 32 a 34°.
+
+Fica **30°, com faixa de 26 a 34°**.
+**O que o desenho usa: 26°**, a ponta de baixo da faixa, com a borboleta a 712 mm do contato traseiro e 611 mm do chão (a figura da p. 45 dá 714 e 590, ± 20). Com 30° a boca da admissão só encontra o cabeçote se o motor baixar.
+**Lugar do motor, medido na mesma p. 45 e na p. 89 impressa do manual de serviço:** virabrequim a 776 e 360 mm, contra 772,6 e 396,3 no 3D (uns 36 mm alto), cilindro uns 9° à frente, contra 20°, e o triângulo virabrequim, entrada e saída do câmbio girado de 30 a 50°. **Não entra aqui:** todas as páginas do motor nascem desse lugar. Vira pendência própria.
+**Duto:** com o motor e o tanque onde estão, ele sobe de 14 a 22° em relação à tampa, e não 27°, para passar por baixo da bomba, da unidade do ABS e das mangueiras dela.
+
+Passa se:
+1. o fato `injecao.admissao_inclinacao` traz a fonte, a faixa e a diferença entre o medido e o usado;
+2. o corpo de borboleta, o injetor, a caixa e o duto giram juntos, e a saída do corpo encontra a boca do cabeçote detalhado: eixos a menos de 6 mm e vão de até 10 mm, coberto pela luva;
+3. o duto corre num plano só, sem subir e descer, e mede de 312 a 382 mm no eixo, fora da tampa (347 mm ± 10 %);
+4. `inj-vizinhos.test.ts`, `inj-sistema.test.ts` e `abs3d.test.ts` passam sem exceção nova, e os dois pares que esperavam a P101 saem de `pares-por-dentro.ts`;
+5. o cabeçote simples e o sensor de temperatura da página da injeção ficam a menos de 15 mm do lugar do detalhado (eram 60 a 70);
+6. nas vistas das seis perguntas, dos cortes e do "Separar", as peças nomeadas ficam dentro do quadro, em tela larga e em 390 pixels, pela conta da câmera;
+7. nenhuma conta de experimento muda;
+8. três juízes sem contexto dão média de 3,5 ou mais à tampa com o duto (foto | modelo), sem arredondar, com a versão da P99 junto, em ordem trocada e sem dizer qual é a nova.
+
+Uma correção é permitida depois da primeira rodada, com juízes novos. Abaixo de 3,5, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
