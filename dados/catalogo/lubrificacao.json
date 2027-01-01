@@ -271,7 +271,7 @@
    "id": "oleo.valvula_alivio",
    "nome": "Válvula de alívio de pressão",
    "sistema": "sis.lubrificacao",
-   "funcao": "Embutida no corpo da bomba: um pistão com mola abre e devolve óleo ao cárter quando a pressão passa do limite (óleo frio e giro alto). Não se desmonta; o manual não dá a pressão de abertura.",
+   "funcao": "Embutida no corpo da bomba: um pistão com mola abre e solta parte do óleo quando a pressão passa do limite (óleo frio e giro alto). Nenhum manual diz onde esse óleo acaba: o fluxograma do manual de serviço da carburada (p. 7-4) só desenha uma seta saindo da válvula, para o lado da entrada da bomba. Pode voltar à entrada da bomba ou cair no cárter; a página da lubrificação supõe a entrada. Não se desmonta; o manual não dá a pressão de abertura.",
    "noGrafo": true,
    "codigos": [
     {
@@ -368,7 +368,8 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "pressão de abertura não publicada; a E018 não modela a válvula"
+    "pressão de abertura não publicada; a E018 não modela a válvula",
+    "destino do óleo aliviado não publicado (P64): falta foto do corpo da bomba aberto, com os dois furos da válvula"
    ]
   },
   {

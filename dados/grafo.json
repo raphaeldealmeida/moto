@@ -1043,7 +1043,7 @@
       "sistema": "sis.lubrificacao",
       "nivel": "L1",
       "fatos": [],
-      "funcao": "Embutida no corpo da bomba: um pistão com mola abre e devolve óleo ao cárter quando a pressão passa do limite (óleo frio e giro alto). Não se desmonta; o manual não dá a pressão de abertura."
+      "funcao": "Embutida no corpo da bomba: um pistão com mola abre e solta parte do óleo quando a pressão passa do limite (óleo frio e giro alto). Nenhum manual diz onde esse óleo acaba: o fluxograma do manual de serviço da carburada (p. 7-4) só desenha uma seta saindo da válvula, para o lado da entrada da bomba. Pode voltar à entrada da bomba ou cair no cárter; a página da lubrificação supõe a entrada. Não se desmonta; o manual não dá a pressão de abertura."
     },
     {
       "id": "oleo.engrenagem_bomba",
@@ -2309,14 +2309,14 @@
       "de": "oleo.bomba",
       "para": "oleo.valvula_alivio",
       "tipo": "fluido",
-      "descricao": "A válvula sente a pressão de saída e devolve o excesso ao cárter."
+      "descricao": "A válvula sente a pressão de saída e solta o excesso. Nenhum manual diz onde esse óleo acaba: o fluxograma do manual de serviço da carburada (p. 7-4) só desenha uma seta saindo da válvula, para o lado da entrada da bomba. Pode voltar à entrada da bomba ou cair no cárter; a página da lubrificação supõe a entrada."
     },
     {
       "id": "lu.valvula_carcaca",
       "de": "oleo.valvula_alivio",
       "para": "motor.carcaca",
       "tipo": "fluido",
-      "descricao": "O óleo aliviado volta ao cárter."
+      "descricao": "Um dos dois destinos possíveis do óleo aliviado. Nenhum manual diz onde esse óleo acaba: o fluxograma do manual de serviço da carburada (p. 7-4) só desenha uma seta saindo da válvula, para o lado da entrada da bomba. Pode voltar à entrada da bomba ou cair no cárter; a página da lubrificação supõe a entrada."
     },
     {
       "id": "lu.bomba_recalque",

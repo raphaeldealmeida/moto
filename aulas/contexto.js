@@ -73,7 +73,7 @@ const CALC = {
   5: [
     ['Vazão da bomba', 'Q = 2,2 cc/volta × 0,7 × rpm × rendimento', 'Bomba de deslocamento fixo: mais rotação, mais óleo. O rendimento cai com óleo fino e quando a tela de sucção descobre.'],
     ['Pressão', 'P = 0,18 × Q × (visc ÷ 20)^0,7 + queda no filtro', 'A pressão é a resistência que o óleo encontra para passar. Calibrada para dar cerca de 1,2 bar a 1.400 rpm (manual da versão injetada: acima de 1 bar), supondo óleo a 50 °C, porque o manual não diz a temperatura. A carburada pede 0,6–1,0 bar a 1.300–1.500 rpm e 50 °C.'],
-    ['Válvula de alívio', 'se P > P_alívio, o excesso volta ao cárter', 'Protege o filtro e as vedações quando o óleo está frio e grosso. O valor do alívio é estimado.'],
+    ['Válvula de alívio', 'se P > P_alívio, o excesso sai da linha', 'Protege o filtro e as vedações quando o óleo está frio e grosso. O valor do alívio é estimado, e nenhum manual diz se o óleo cai no cárter ou volta à entrada da bomba.'],
     ['Luz de pressão', 'acende se P < limite', 'Chave de pressão: fecha o circuito da luz quando a pressão cai demais. O limite é estimado. Com o motor parado e a ignição ligada, não há pressão e a luz acende (autoteste do painel, manual).'],
     ['Viscosidade', 'ν = 150 × e^(−(T − 40) ÷ 29,9) cSt', 'Curva estimada de um 20W50 típico (cerca de 150 cSt a 40 °C e 20 cSt a 100 °C), não a curva certificada do óleo da Bajaj. Os números de 20W50 são classes SAE, não viscosidades.']
   ],
