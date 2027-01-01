@@ -11,6 +11,8 @@ export const COR = { sujo: 0x8d4f16, limpo: 0xf2bd10, puxa: 0x2a7de0, empurra: 0
 /** Do referencial da moto (ISO, mm) para a cena (mm: X para a direita, Y para cima, Z para trás). */
 export const naCena = ([x, y, z]: P3): P3 => [-y, z, -x];
 /** A origem dos GLB (o eixo da bomba, na face do motor) na cena, em mm: a engrenagem da bomba cai no lugar dela na moto (o meio dela fica em z = 27,5). */
+/** Um ponto do motor na cena: `e` mm do virabrequim ao longo do cilindro, `f` para a frente dele e `y` para a esquerda. Anda com o lugar do motor (P116). */
+export const noMotor = (e: number, f: number, y: number): P3 => { const r = refOleo(); return naCena([1000 * r.virabrequim[0] + e * r.e[0] + f * r.f[0], y, 1000 * r.virabrequim[2] + e * r.e[2] + f * r.f[2]]); };
 export const ORIGEM: P3 = (() => { const g = naCena(refOleo().engrenagem.map((v) => v * 1000) as P3); return [g[0] - 27.5, g[1], g[2]]; })();
 /** Do referencial dos GLB (X para a frente, Y para cima, Z para a direita) para a cena: ponto e direção, em mm. */
 export const doGlb = ([x, y, z]: P3): P3 => [ORIGEM[0] + z, ORIGEM[1] + y, ORIGEM[2] - x];
