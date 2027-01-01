@@ -6180,9 +6180,10 @@
     "nota": "o mesmo desenho da ficha injecao.boia; as diferenças entre as duas versões não são desenhadas. Nada medido",
     "mesmaDe": "injecao.boia",
     "detalhado": {
-     "arquivo": "pecas/detalhado/inj-bomba.glb",
+     "arquivo": "pecas/detalhado/inj-tanque.glb",
      "partes": [
-      "boia"
+      "sensor_base",
+      "sensor_braco"
      ],
      "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
      "fotos": [],

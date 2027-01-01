@@ -498,7 +498,6 @@ Sem ficha: fluido_reserva, bracadeira_reserva.
 
 | Malha | Fichas |
 |---|---|
-| boia | p42.6 |
 | bomba_tela | injecao.tela_bomba |
 | bomba_flange | injecao.bomba |
 | bomba_carcaca | injecao.bomba |
@@ -514,7 +513,7 @@ Sem ficha: fluido_reserva, bracadeira_reserva.
 | fio_preto | injecao.bomba |
 | fio_branco | injecao.bomba |
 
-Sem ficha: placa_bomba, parafusos_bomba, tanque, engate, mangueira, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
+Sem ficha: placa_bomba, parafusos_bomba, tanque, boia, engate, mangueira, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
 
 ## inj-caixa.glb
 
@@ -602,9 +601,9 @@ Sem ficha: cabecote, valvula_admissao, valvula_escape, cilindro, pistao, tubo_es
 
 | Malha | Fichas |
 |---|---|
+| sensor_base | p42.6, injecao.boia |
+| sensor_braco | p42.6, injecao.boia |
 | mangueira | injecao.mangueira_combustivel, u18.3 |
-| sensor_base | injecao.boia |
-| sensor_braco | injecao.boia |
 | parafusos_bomba | u41.8 |
 | placa_bomba | u41.7 |
 

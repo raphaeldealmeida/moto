@@ -18,7 +18,7 @@ export const NOMES_CAIXA = Object.keys(PARTES_CAIXA);
 export const FICHAS_CAIXA = new Set(Object.values(PARTES_CAIXA).map((p) => p.ficha));
 
 /** O meio do duto, da boca até a tampa. A curva vista de cima é a das fotos; a altura é suposta. */
-export const DUTO_AR: P3[] = [[201, 73.5, -54], [203, 73, -28], [204, 73, 1], [201, 73, 28], [190, 73, 51], [169, 71.5, 65.5], [141, 70, 73], [110, 69.5, 74], [78, 71, 70.5], [48, 70.5, 64], [22, 69, 56.5], [2, 69.5, 47.5], [-15, 72.5, 39], [-29, 80, 31], [-38, 88, 27], [-48, 92.8, 25.5], [-61, 93, 25]];
+export const DUTO_AR: P3[] = [[90.5, 63.5, -36], [90.5, 61.5, -20], [90.5, 61.5, 0], [90, 61.5, 24], [84.5, 61.2, 45], [72, 61, 62], [50, 61, 70], [27, 61.5, 68], [4, 63.5, 56], [-13, 72.5, 39], [-27.5, 81.5, 29.5], [-38, 88, 27], [-48, 92.8, 25.5], [-61, 93, 25]];
 /** Do duto à boca do corpo de borboleta: pela tampa, através do elemento (de cima para baixo) e pela boca de dentro do tubo de ligação. */
 export const dentroDaCaixa = (lado: number): P3[] => [[-92, 97, 20 + 16 * lado], [-132, 92, 6 + 38 * lado], [-148, 64, 2 + 44 * lado], [-150, 38, 42 * lado], [-144, 8, 34 * lado], [-130, -28, 22 * lado], [-116, -44, 9 * lado], [-112, -28, 5 * lado], [-104, -10, 5 * lado], [-88, -1, 6 * lado], [-60, 0, 7 * lado]];
 /** Entre que alturas fica o papel do elemento. */

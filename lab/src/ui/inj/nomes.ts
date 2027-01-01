@@ -35,7 +35,7 @@ export const NOMES: NomeI[] = [
   { t: 'Oxigênio do escape', p: 'sonda', em: [203, 24, 0], l: ['central'], largo: true },
   { t: 'Motor de passo', p: 'motor_passo', em: [-24, 54, -32], l: ['corpo'] },
   { t: 'Caixa do filtro de ar', p: 'caixa_baixo', em: [-170, -40, 66], l: ['tudo', 'ar', 'aberta'] },
-  { t: 'Entrada do ar', p: 'duto', em: [180, 50, 30], l: ['ar'] }, { t: 'Duto de entrada', p: 'duto', em: [60, 74, 66], l: ['abertaCaixa'] },
+  { t: 'Entrada do ar', p: 'duto', em: [90, 62, -8], l: ['ar'] }, { t: 'Duto de entrada', p: 'duto', em: [60, 74, 66], l: ['abertaCaixa'] },
   { t: 'Filtro (elemento)', p: 'elemento_quadro', em: [-150, 48, 78], l: ['ar', 'abertaCaixa'] }, { t: 'Tubo de ligação', p: 'tubo_ligacao', em: [-46, 10, 24], l: ['ar', 'abertaCaixa'] },
   { t: 'Tampa', p: 'tampa', em: [-150, 96, 68], l: ['abertaCaixa', 'desmonta'] }, { t: 'Parafusos', p: 'parafusos_caixa', em: [-47, 78, 56], l: ['abertaCaixa'] }, { t: 'Juntas', p: 'junta_cima', em: [-190, 60, 77], l: ['abertaCaixa'] },
   { t: 'Caixa', p: 'caixa_baixo', em: [-170, -40, 66], l: ['abertaCaixa'] }, { t: 'Respiro', p: 'respiro_tubo', em: [-21, -136, 54], l: ['abertaCaixa'] }, { t: 'Dreno', p: 'dreno_tubo', em: [-198, -235, 60], l: ['abertaCaixa'] },

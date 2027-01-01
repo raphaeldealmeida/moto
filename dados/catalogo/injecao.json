@@ -95,7 +95,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS e do AA201375; as escalas são supostas. Este arquivo tem a flange com 90 mm; na página da injeção ele é reduzido a 72 mm, o tamanho que passa na boca do tanque (P98). Nada medido.",
+     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -201,7 +201,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; na página da injeção vai na escala da bomba. Nada medido.",
+     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -273,7 +273,7 @@
       "sensor_base",
       "sensor_braco"
      ],
-     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -281,7 +281,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "A placa redonda tem os furos dos cinco prisioneiros do tanque e as quatro porcas da prancha 41. A haste, a caixa do contato, o braço e a boia são supostos: a prancha não deixa medir e não há foto da peça solta. Nada medido.",
+     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -343,7 +343,7 @@
      "partes": [
       "mangueira"
      ],
-     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -351,7 +351,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Caminho suposto entre a bomba e o injetor, conferido para não encostar no tanque nem no motor. O engate rápido aparece na página da injeção. Nada medido.",
+     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1071,7 +1071,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "NOTA",
+     "nota": "Forma pelas fotos dos anúncios 00515515 e 00531750 (caixa) e 00515524 (tampa com duto) da ChapaMotoParts, pelo inventário de um juiz sem contexto e pela prancha 19 da UG2. Os anúncios não citam o DT581064; a caixa é a da prancha 19, e a foto da tampa mostra um código moldado que começa por DT58100, só em parte legível. A escala vem do elemento (160 × 175 mm do BMC FM01021 e 26 mm do K&N BA-3717, paralelos). Conferência independente: nessa escala o furo do tubo de ligação dá uns 43 mm, e a boca do corpo de borboleta tem 44,8 mm por fora. Adaptado para caber na moto em 3D: o duto é uns 25 % mais curto do que na foto e faz um S, porque a unidade do ABS, de lugar estimado, ocupa o lugar da curva; a parede de trás fica uns 5 mm mais para dentro e o degrau dela, uns 15 mm mais alto, por causa do olhal do amortecedor. Supostos: a altura do duto, o papel do elemento, a parte de dentro do tubo de ligação e o respiro. Três juízes sem contexto: 3,6, 3,5 e 3,7 no geral; caixa de baixo de 3,7 a 4,2, elemento de 3,6 a 4,0, tampa com duto de 3,0 a 3,1. A tampa fica abaixo da meta de 3,5 pelo duto encurtado; com o comprimento da foto, que atravessa a unidade do ABS, três outros juízes deram a ela de 3,4 a 4,0. Só verificação; nada foi medido",
      "centrar": true
     },
     "vista": "moto"
@@ -4915,7 +4915,7 @@
      "partes": [
       "mangueira"
      ],
-     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -4923,7 +4923,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "O copo que cobre o injetor também faz parte da peça; ele aparece na página da injeção. Caminho suposto entre a bomba e o injetor, conferido para não encostar no tanque nem no motor. O engate rápido aparece na página da injeção. Nada medido.",
+     "nota": "O copo que cobre o injetor também faz parte da peça; ele aparece na página da injeção. Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
      "centrar": true
     },
     "vista": "moto",

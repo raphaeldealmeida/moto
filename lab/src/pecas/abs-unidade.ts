@@ -14,7 +14,7 @@ export const LIGACOES = {
 export type Ligacao = keyof typeof LIGACOES;
 /** Da ligação para fora; o resto de cada caminho está em freio-d.ts e freio-t.ts. */
 const SAIDA: Record<Ligacao, P3[]> = {
-  mestreD: [[-34, 10, OLHAL.z], [-44, -4, 27], [-43, -28, 33.5], [-38, -58, 33.5], [-18, -82, 35], [22, -97, 40], [60, -103, 54]],
+  mestreD: [[-34, 10, OLHAL.z], [-45, -3, 23], [-56, -19, 18], [-61.5, -40, 17.5], [-58.5, -58, 23.5], [-47, -71, 31], [-28, -80, 35], [22, -97, 40], [60, -103, 54]],
   pincaD: [[-26, -12, OLHAL.z], [-44, -29, 22.5], [-53, -55, 13], [-42, -81, 8], [-10, -102, 10], [32, -113, 22], [72, -118, 42]],
   pincaT: [[-5, -46, OLHAL.z], [-12, -66, OLHAL.z], [-35, -84, 24], [-68, -98, 15]],
   mestreT: [[-28.5, -60, OLHAL.z - 0.5], [-43, -76, 21], [-75, -86, 9]],

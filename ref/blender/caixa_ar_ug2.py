@@ -9,7 +9,8 @@ Conferência independente: nessa escala o furo do tubo de ligação dá uns 43 m
 Referencial das contas (mm): x para a frente da moto, y para a esquerda, z para cima; origem no meio da boca da caixa, na altura da borda, e com o eixo do
 tubo de ligação 59 mm abaixo. No arquivo: o dos GLB da injeção (X para a frente, Y para cima, Z para a direita; origem no eixo da borboleta).
 Supostos: o desenho do papel, o que há por dentro do tubo de ligação, o respiro, o lugar das abraçadeiras e a altura por onde o duto passa (as fotos dão a curva vista
-de cima; a altura foi escolhida para caber entre o tanque e o corpo de borboleta já desenhados).
+de cima; a altura foi escolhida para caber entre o tanque, o cabeçote e o corpo de borboleta já desenhados). O duto é uns 25 % mais curto do que nas fotos,
+porque a unidade do ABS, de lugar estimado (abs.x), ocupa o lugar da curva.
 """
 import json
 import pathlib
@@ -238,21 +239,22 @@ def tampa_f(x, y, z):
     for cx, cy in CANTOS:
         d = r_(d, -(np.hypot(x - cx, y - cy) - 3.4))
     d = suave(d, r_(capsula(x, y, z, (60, -24, 35.2), (100, -28, 32), 27, 27), r_(r_(np.abs(x - 81.5) - 3.2, z - 56.6), 2.4 - zz)), 1)          # colar redondo na raiz do duto
-    return r_(r_(d, -capsula(x, y, z, (72, -25, 34), (90, -25.5, 33.6), 20.1, 20.1)), -r_(capsula(x, y, z, (89, -25.5, 33.4), (104, -29, 23.5), 22.8, 22.8), 83.4 - x))             # furo do duto
+    return r_(r_(d, -capsula(x, y, z, (72, -25, 34), (90, -25.5, 33.6), 20.6, 20.6)), -r_(capsula(x, y, z, (89, -25.5, 33.4), (104, -29, 23.5), 23.9, 23.9), 82.8 - x))             # furo do duto
 
 
 pronta(rede(tampa_f, (-108, -86, 2), (108, 86, 72), 1.1, 30000), "tampa")
 
 # ---------- duto de entrada: anéis e nervuras compridas formando quadros; boca alargada ----------
 GLB = lambda p: tuple(LUGAR.inverted() @ Vector(p))
-CAM = curva([GLB(p) for p in [(-61, 93, 25), (-48, 92.8, 25.5), (-38, 88, 27), (-29, 80, 31), (-15, 72.5, 39), (2, 69.5, 47.5), (22, 69, 56.5), (48, 70.5, 64), (78, 71, 70.5), (110, 69.5, 74), (141, 70, 73), (169, 71.5, 65.5), (190, 73, 51), (201, 73, 28), (204, 73, 1), (203, 73, -28), (201, 73.5, -54)]], 14)
+# O trecho comprido fica uns 25 % mais curto do que nas fotos: a unidade do ABS (abs.x, estimado) ocupa o lugar da curva, e o duto passa por trás dela, entre o cabeçote e a placa da bomba.
+CAM = curva([GLB(p) for p in [(-61, 93, 25), (-48, 92.8, 25.5), (-38, 88, 27), (-27.5, 81.5, 29.5), (-13, 72.5, 39), (4, 63.5, 56), (27, 61.5, 68), (50, 61, 70), (72, 61, 62), (84.5, 61.2, 45), (90, 61.5, 24), (90.5, 61.5, 0), (90.5, 61.5, -20), (90.5, 63.5, -36)]], 14)
 L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(CAM, axis=0), axis=1))]); FIM = L[-1]; ss = np.arange(0, FIM, 1.15); ss = np.append(ss, FIM); EIX = np.stack([np.interp(ss, L, CAM[:, k]) for k in range(3)], 1)
 k = np.exp(-.5 * (np.arange(-14, 15) / 6.) ** 2); k /= k.sum(); EIX = np.stack([np.convolve(np.pad(EIX[:, j], 14, mode="reflect", reflect_type="odd"), k, "valid") for j in range(3)], 1)
 Tg = np.gradient(EIX, axis=0); Tg /= np.linalg.norm(Tg, axis=1)[:, None]; NT = 96; th = np.arange(NT) * 2 * math.pi / NT
-aneis_ = np.linspace(27, FIM - 22, 13)
+aneis_ = np.linspace(29, FIM - 22, 10)
 def raio(s, t):
-    an = sum(np.clip(2.4 - abs(s - a), 0, 1) for a in aneis_); q = (t / (math.pi / 4)) % 1; q = min(q, 1 - q) * math.pi / 4 * 19; nv = np.clip(2.3 - q, 0, 1) * np.clip((s - 18) / 3, 0, 1) * np.clip((FIM - 1 - s) / 3, 0, 1)
-    sino = 8.0 * np.clip((s - (FIM - 46)) / 46, 0, 1) ** 2; return 19.0 + sino + 2.7 * max(an, nv) + (1.0 if s > FIM - 2.4 else 0)
+    an = sum(np.clip(2.4 - abs(s - a), 0, 1) for a in aneis_); q = (t / (math.pi / 4)) % 1; q = min(q, 1 - q) * math.pi / 4 * 19; nv = np.clip(2.3 - q, 0, 1) * np.clip((s - 20) / 3, 0, 1) * np.clip((FIM - 1 - s) / 3, 0, 1)
+    sino = 6.5 * np.clip((s - (FIM - 24)) / 24, 0, 1) ** 2; return 19.0 + sino + 2.7 * max(an, nv) + (1.0 if s > FIM - 2.4 else 0)
 
 
 vs, fs = [], []; n = len(ss)
@@ -260,7 +262,7 @@ for casca in (0, 1):
     for i, s in enumerate(ss):
         h = np.cross(Tg[i], (0, 0, 1)); h /= np.linalg.norm(h); v = np.cross(h, Tg[i])
         for t in th:
-            r = raio(s, t) if casca == 0 else 17.2 + 8.0 * np.clip((s - (FIM - 46)) / 46, 0, 1) ** 2
+            r = raio(s, t) if casca == 0 else 17.2 + 6.5 * np.clip((s - (FIM - 24)) / 24, 0, 1) ** 2
             vs.append(tuple(EIX[i] + r * (math.cos(t) * h + math.sin(t) * v)))
 J = lambda c, i, j: (c * n + i) * NT + j % NT
 for i in range(n - 1):
@@ -274,7 +276,7 @@ if volume(du) < 0:
 aplicar(du, "TRIANGULATE"); aplicar(du, "DECIMATE", ratio=17000 / len(du.data.polygons)); pronta(du, "duto")
 for frac, nome in ((.66, "a"), (.74, "b")):                               # as duas orelhas furadas, por fora da curva
     i = int(frac * n); h = np.cross(Tg[i], (0, 0, 1)); h /= np.linalg.norm(h); fora_ = h if h[0] * 1 > 0 or frac < .7 and h[1] < 0 else -h; c = EIX[i] + fora_ * 24
-    at = [(EIX[i] + fora_ * 17 + Tg[i] * s)[:2] for s in (-7, 7)]; o = prisma(casco([(*at[0], 1.5), (*at[1], 1.5), (c[0], c[1], 5.5)], 32), float(EIX[i][2]) - 2, float(EIX[i][2]) + 2); menos(o, cil(2.9, -400, 400, (c[0], c[1]), n=32)); pronta(o, f"duto_orelha_{nome}", .4)
+    at = [(EIX[i] + fora_ * 18 + Tg[i] * s)[:2] for s in (-7, 7)]; o = prisma(casco([(*at[0], 1.5), (*at[1], 1.5), (c[0], c[1], 5.5)], 32), float(EIX[i][2]) - 2, float(EIX[i][2]) + 2); menos(o, cil(2.9, -400, 400, (c[0], c[1]), n=32)); pronta(o, f"duto_orelha_{nome}", .4)
 
 # ---------- parafusos M6 x 30 de cabeça abaulada (KBUA0630, prancha 19, item 2) ----------
 ps = []
@@ -290,6 +292,6 @@ for alvo, outras in JUNTAR.items():
     a = next(o for o in PECAS if o.name == alvo); bs = [o for o in PECAS if o.name in outras]
     for b in bs:
         PECAS.remove(b)
-    mais(a, *bs); a.name = a.data.name = alvo; print("DUTO abertas", abertas(a))
+    junta([a, *bs]); a.name = a.data.name = alvo; print("DUTO abertas", abertas(a))
 exportar(SAIDA, REL, ["papel do elemento", "parte de dentro do tubo de ligação", "respiro depois do bico", "altura do duto", "lugar da segunda abraçadeira", "espessura das paredes"])
 print("FIM_DUTO", FIM, "MEIO", [[round(float(v), 1) for v in (LUGAR @ Vector(tuple(q)))] for q in EIX[::24]])
