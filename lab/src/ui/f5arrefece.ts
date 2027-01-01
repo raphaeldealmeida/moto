@@ -5,7 +5,7 @@ import { h, num } from './comum';
 import { ABRE, AR_AMENO, AR_QUENTE, K0, LIGA, parteRadiador, PLENO, ventoinha } from '../pecas/arref-viva';
 import { apoioArref, grafico, LEG } from './arref/apoio';
 import { cenaArref } from './arref/cena';
-import { cartoes, CLARAO, frase, GIRO_TELA, instante, leituras, naReserva, QUENTE, simulacao, T_FRIO, T_MAX, T_MIN, tempoDe, valorDaPeca, type Agora as Tela, type Dia, type Instante } from './arref/conta';
+import { cartoes, CLARAO, frase, GIRO_TELA, instante, leituras, naReserva, QUENTE, simulacao, sinal, T_FRIO, T_MAX, T_MIN, tempoDe, valorDaPeca, type Agora as Tela, type Dia, type Instante } from './arref/conta';
 import { DEFINICAO, PASSOS, type VerA } from './arref/definicao';
 import type { Lista } from './arref/nomes';
 import { corT } from './arref/pecas';
@@ -46,14 +46,14 @@ export function montarF5Arrefece(el: HTMLElement, arg = '') {
         const s = simulacao(estado.dia, estado.calor).serie; if (estado.tocando) { estado.tempo += dt * (estado.ligada ? 6 : 60); if (estado.tempo > 3600) estado.tempo = 0; poeTempo(estado.tempo / 60); }
         const x = Math.min(s.t.length - 1.001, estado.tempo / 5), i = Math.floor(x); estado.T = estado.alvo = s.T[i] + (s.T[i + 1] - s.T[i]) * (x - i) - K0; estado.ligada = s.ventoinha[Math.round(x)] === 1;
       } else { if (gira()) chega(estado.alvo, dt); estado.ligada = ventoinha(estado.T, estado.ligada); }
-      agora = { T: estado.T, ligada: estado.ligada, volta: null, frente: 1, aceso: 1, tempo: estado.dia ? estado.tempo : null };
+      agora = { T: estado.T, ligada: estado.ligada, volta: null, frente: 1, aceso: 1, tempo: estado.dia ? estado.tempo : null, vel: 0 };
     } else {
       if (estado.tocando && pronta) estado.relogio += dt; agora = instante(p.historia, estado.relogio, estado.eSe);
-      if (estado.mao !== null) agora = { ...agora, T: estado.mao, ligada: ventoinha(estado.mao, estado.ligada), volta: null, frente: 1, aceso: 1, tempo: null };
+      if (estado.mao !== null) agora = { ...agora, T: estado.mao, ligada: ventoinha(estado.mao, estado.ligada), volta: null, frente: 1, aceso: 1, tempo: null, vel: historia() === 'vento' ? 1 : 0 };
       if (indo) agora = { ...agora, T: de + (agora.T - de) * k }; estado.T = agora.T; estado.ligada = !!agora.ligada;
     }
     const n = naReserva(agora.T), d = n - nivel; if (dt) { sobra = Math.abs(d) < 1e-4 ? 0 : Math.sign(d); nivel = n; }
-    if (gira() && !indo && !abre) { giro += GIRO_TELA * dt; if (historia() === 'vento') giroRoda -= RODA_TELA * dt; }
+    if (gira() && !indo && !abre) { giro += GIRO_TELA * dt; giroRoda -= RODA_TELA * agora.vel * dt; }
     if (lv) return { a: estado.vista, b: estado.vista, u: 0 };
     const c = trilho(p.cam, indo ? 0 : Math.min(1, estado.relogio / (p.dura ?? 9))); return { ...c, quieta: c.u === 0 || c.a === c.b };
   }
@@ -62,11 +62,11 @@ export function montarF5Arrefece(el: HTMLElement, arg = '') {
   const LISTA: Record<string, Lista> = { volta: 'volta', bomba: 'bomba', frio: 'frio', fechada: 'termostato', cera: 'cera', vento: 'vento', ventoinha: 'vento', tampa: 'tampa' }, LIVRE: Record<VerA, Lista> = { tudo: 'conjunto', circuito: 'conjunto', bomba: 'bomba', termostato: 'termostato', radiador: 'radiador', tampa: 'tampa' };
   const olhar = (): VerA => (livreDoPasso() ? (estado.corte ? (estado.corte as VerA) : estado.ver) : passo().ver!), ligada = () => estado.ligada || (livreDoPasso() && estado.aMao);
   function pintar({ dt, indo, vista }: QuadroDaVista) {
-    const lv = livreDoPasso(), o = olhar(), hist = historia(), perto = vista === 'radiador', noProc = desmonta();
+    const lv = livreDoPasso(), o = olhar(), hist = historia(), perto = vista === 'radiador', noProc = desmonta(), farol = hist === 'ventoinha' ? sinal(estado.relogio, estado.eSe || estado.mao !== null) : null;
     let lista: Lista | '' = indo || ['lado', 'moto'].includes(vista) ? '' : lv ? (noProc ? 'desmonta' : vista === 'frente' ? 'frente' : LIVRE[o]) : LISTA[hist];
     cena.pintar({
-      dt, quente: estado.quente, T: agora.T, ligada: ligada(), andando: hist === 'vento' ? true : hist === 'ventoinha' ? false : null, nivel, olhar: o, corte: o === 'termostato' ? 'termostato' : o === 'bomba' ? 'bomba' : '', abre: estado.sepAlvo, mover: noProc ? estado.mover : {}, selecionada: estado.selecionada, lista, liquido: estado.liquido && !noProc,
-      giro, giroRoda, anda: gira() && !indo, volta: agora.volta, frente: agora.frente, aceso: agora.aceso, ar: !indo && o === 'radiador' && (hist === 'vento' || ligada()), sobra, estrada: hist === 'vento' || hist === 'ventoinha', sentido: !indo, segura: !indo && (lv || hist === 'fechada'), empurra: !indo && (lv || hist === 'cera'), perto, passeio: !lv,
+      dt, quente: estado.quente, T: agora.T, ligada: ligada(), andando: hist === 'vento' || hist === 'ventoinha' ? agora.vel > 0.12 : null, sinal: farol?.cor ?? '', falta: (farol?.falta ?? 0) * RODA_TELA, nivel, olhar: o, corte: o === 'termostato' ? 'termostato' : o === 'bomba' ? 'bomba' : '', abre: estado.sepAlvo, mover: noProc ? estado.mover : {}, selecionada: estado.selecionada, lista, liquido: estado.liquido && !noProc,
+      giro, giroRoda, anda: gira() && !indo, volta: agora.volta, frente: agora.frente, aceso: agora.aceso, ar: !indo && o === 'radiador' && (hist === 'vento' || (hist === 'ventoinha' && agora.vel > 0.12) || ligada()), sobra, estrada: hist === 'vento' || hist === 'ventoinha', sentido: !indo, segura: !indo && (lv || hist === 'fechada'), empurra: !indo && (lv || hist === 'cera'), perto, passeio: !lv,
     });
   }
   function porCima() {

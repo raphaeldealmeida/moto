@@ -29,7 +29,7 @@ export function chegouEm(v: keyof typeof VOLTAS, trecho: Trecho, frente: number)
 
 // ---------- O tempo de cada passo ----------
 export type Historia = 'volta' | 'bomba' | 'frio' | 'fechada' | 'cera' | 'vento' | 'ventoinha' | 'tampa';
-export interface Instante { T: number; /** nulo: quem manda é a temperatura, com a memória da ventoinha. */ ligada: boolean | null; /** qual volta o clarão percorre e quanto dela já andou (0 a 1); nulo: tudo aceso. */ volta: keyof typeof VOLTAS | null; frente: number; /** quanto do que já foi percorrido segue aceso. */ aceso: number; /** segundo da conta da E017, quando o passo segue o dia. */ tempo: number | null }
+export interface Instante { T: number; /** nulo: quem manda é a temperatura, com a memória da ventoinha. */ ligada: boolean | null; /** qual volta o clarão percorre e quanto dela já andou (0 a 1); nulo: tudo aceso. */ volta: keyof typeof VOLTAS | null; frente: number; /** quanto do que já foi percorrido segue aceso. */ aceso: number; /** segundo da conta da E017, quando o passo segue o dia. */ tempo: number | null; /** a moto: 1, andando; 0, parada. */ vel: number }
 /** O clarão dá a volta, tudo fica aceso e correndo, e recomeça: [espera antes, tempo da volta, tempo aceso]. */
 export const CLARAO: Partial<Record<Historia, [number, number, number]>> = { volta: [5.4, 12, 12.6], bomba: [0.6, 5, 8], frio: [0.4, 8, 11] };
 /** Temperatura ao longo do passo: [segundo, °C]. O último ponto é igual ao primeiro. */
@@ -37,7 +37,7 @@ export const ROTEIRO: Partial<Record<Historia, [number, number][]>> = {
   cera: [[0, 70], [0.8, 70], [3, 87.6], [4.4, 88], [7.6, QUENTE], [18.4, QUENTE], [20.6, 70]],
   tampa: [[0, 60], [0.8, 60], [10, QUENTE], [11.6, QUENTE], [21, 60], [22.4, 60]],
 };
-export const DURA = (h: Historia) => { const r = ROTEIRO[h], c = CLARAO[h]; return r ? r[r.length - 1][0] : c ? c[1] + c[2] : h === 'ventoinha' ? SOBE_S + LIGADA_S : 12; };
+export const DURA = (h: Historia) => { const r = ROTEIRO[h], c = CLARAO[h]; return r ? r[r.length - 1][0] : c ? c[1] + c[2] : h === 'ventoinha' ? CHEGA_S + SOBE_S + LIGADA_S : 12; };
 function noRoteiro(r: [number, number][], t: number): number { const D = r[r.length - 1][0], x = ((t % D) + D) % D; let i = 1; while (i < r.length - 1 && x > r[i][0]) i++; const [t0, a] = r[i - 1], [t1, b] = r[i]; return a + (b - a) * suave((x - t0) / (t1 - t0)); }
 
 // A moto parada no dia muito quente, pela conta da E017: do instante em que a ventoinha desliga até ela ligar e desligar de novo.
@@ -46,14 +46,25 @@ const Q = DIAS.quente.serie, trocas = Q.ventoinha.flatMap((v, i) => (i && v !== 
 export const CICLO: [number, number, number] = [Q.t[trocas[k - 1]], Q.t[liga], Q.t[trocas[k + 1]]];
 /** Segundos do passo com a ventoinha parada, e com ela ligada (mais devagar, para se ver). */
 export const SOBE_S = 7, LIGADA_S = 13;
+/** Antes disso, a moto vem andando, o sinal fecha (FECHA_S) e ela para: só então o líquido volta a esquentar. Em segundos do passo; a chegada é do desenho, não da conta. */
+export const CHEGA_S = 4.6, FECHA_S = 1.9;
+/** A velocidade da moto no passo da ventoinha (0 a 1): sai, anda, freia e para. */
+export const velocidade = (t: number) => { const x = t % (CHEGA_S + SOBE_S + LIGADA_S); return x >= CHEGA_S ? 0 : Math.min(suave(u01(x / 0.7)), 1 - suave(u01((x - FECHA_S) / (CHEGA_S - FECHA_S)))); };
+const andou = (x: number) => { let s = 0; for (let t = 0.01; t < Math.min(x, CHEGA_S); t += 0.02) s += velocidade(t) * 0.02; return s; }, ATE_PARAR = andou(CHEGA_S);
+/** O sinal de trânsito: a cor (vazio: o que ficou para trás some) e quanto falta até a faixa de parada, em segundos de estrada na velocidade cheia (negativo: a moto já passou). Abre de novo pouco antes de ela sair. */
+export function sinal(t: number, eSe = false): { cor: '' | 'verde' | 'vermelho'; falta: number } {
+  const D = CHEGA_S + SOBE_S + LIGADA_S, x = eSe ? CHEGA_S : t % D; if (x < 0.9) return { cor: '', falta: -andou(x) };
+  return { cor: x < FECHA_S || x > D - 0.8 ? 'verde' : 'vermelho', falta: ATE_PARAR - andou(x) };
+}
 /** Temperatura do líquido (°C) num segundo da série. */
 export const naSerie = (s: { t: number[]; T: number[] }, tempo: number) => { const x = Math.max(0, Math.min(s.t.length - 1.001, tempo / 5)), i = Math.floor(x); return s.T[i] + (s.T[i + 1] - s.T[i]) * (x - i) - K0; };
 export const SEM_VENTOINHA = AR.simular({ ...ENTRADA, tAr: AR_QUENTE + K0, tLiga: 1e9 }, 3600, 1, 5);
 export function instante(h: Historia, t: number, eSe = false): Instante {
-  const r = ROTEIRO[h], c = CLARAO[h], base = { ligada: false, volta: null, frente: 1, aceso: 1, tempo: null };
+  const r = ROTEIRO[h], c = CLARAO[h], base = { ligada: false, volta: null, frente: 1, aceso: 1, tempo: null, vel: h === 'vento' ? 1 : 0 };
   if (h === 'ventoinha') {
     if (eSe) { const tempo = 700 + 2900 * u01(t / 12); return { ...base, T: naSerie(SEM_VENTOINHA.serie, tempo), tempo }; }
-    const x = t % (SOBE_S + LIGADA_S), on = x >= SOBE_S, tempo = on ? CICLO[1] + ((CICLO[2] - CICLO[1]) * (x - SOBE_S)) / LIGADA_S : CICLO[0] + ((CICLO[1] - CICLO[0]) * x) / SOBE_S; return { ...base, T: naSerie(Q, tempo), ligada: on, tempo };
+    const y = t % (CHEGA_S + SOBE_S + LIGADA_S); if (y < CHEGA_S) return { ...base, T: naSerie(Q, CICLO[0]), vel: velocidade(t) };
+    const x = y - CHEGA_S, on = x >= SOBE_S, tempo = on ? CICLO[1] + ((CICLO[2] - CICLO[1]) * (x - SOBE_S)) / LIGADA_S : CICLO[0] + ((CICLO[1] - CICLO[0]) * x) / SOBE_S; return { ...base, T: naSerie(Q, tempo), ligada: on, tempo };
   }
   if (r) return { ...base, T: noRoteiro(r, t) };
   const T = h === 'volta' || h === 'vento' ? QUENTE : T_FRIO; if (!c) return { ...base, T };
