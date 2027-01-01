@@ -380,6 +380,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 45, item 6: Fine fuel Filter; não é código da UG2, cujo catálogo não dá número para o filtro"
      }
+    },
+    {
+     "codigo": "DT171814",
+     "variante": "Pulsar NS200 2023 BS6 (USD, 1º modelo), versão anterior",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/ (catálogo da NS200 2023 BS6, revisão de 09/03/2023)",
+      "local": "prancha 47, item 10: Inline Fuel Filter (Quick Conn). O quadro \"Bottom Side\" é o mesmo da prancha 41 da UG2, e ali vem numerado: o filtro, o tubo da bomba ao filtro (DT171087) e o do filtro ao regulador (DT171089)"
+     }
     }
    ],
    "catalogo": null,
@@ -396,14 +405,18 @@
       "filtro_papel"
      ],
      "origem": "ref/blender/inj_tanque.py (Blender 4.2), P103: as mesmas peças da página da injeção",
-     "fotos": [],
+     "fotos": [
+      "catalogo/fotos/DT171814-filtro-gasolina-mlmx-1.webp",
+      "catalogo/fotos/DT171814-filtro-gasolina-mlmx-2.webp",
+      "catalogo/fotos/DT171814-filtro-gasolina-mlmx-3.webp"
+     ],
      "porDentro": [
       {
        "rota": "F5-INJ",
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "O desenho segue o que a prancha 41 mostra. A forma vem da foto do DT171814, o filtro da versão anterior (catálogo Euro III/IV, prancha 45, item 6), igual ao da prancha; não é código da UG2. Nessa peça a tampa tem um T com uma terceira boca, que vai ao regulador fora da bomba; não dá para ver se o da UG2 tem, e ela não foi desenhada. São supostos o tamanho (corpo de 30 mm, pelo bico de 6,3), o lugar exato, o lado por onde a gasolina entra e o caminho das mangueiras. O papel dobrado de dentro é suposto. Nada medido.",
+     "nota": "O desenho segue o que a prancha 41 mostra. A forma vem da foto do DT171814, o filtro da versão anterior (catálogo Euro III/IV, prancha 45, item 6), igual ao da prancha; não é código da UG2. Nessa peça a tampa tem um T com uma terceira boca, que vai ao regulador fora da bomba; não dá para ver se o da UG2 tem, e ela não foi desenhada. As fotos da peça nova (P117) mostram as três bocas. São supostos o tamanho (corpo de 30 mm, pelo bico de 6,3; com bico de 7,9, seriam uns 38), o lugar exato, o lado por onde a gasolina entra e o caminho das mangueiras. O papel dobrado de dentro é suposto. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -419,14 +432,47 @@
      "vendedor": null,
      "data": "2027-01-01",
      "sha256": "5244b9eae552333758d2d5b0afe4707faa6f9538b449a650a5b95738516f977e"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT171814-filtro-gasolina-mlmx-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_763642-MLM115247103521_072026-F.webp",
+     "documento": "https://www.mercadolibre.com.mx/filtro-de-gasolina-bajaj-ns200-rs200-dominar400/up/MLMU3822463866",
+     "local": "foto 1 do anúncio \"Filtro De Gasolina Bajaj / Ns200/ Rs200/ Dominar400\"; peça nova, original, na caixa da Bajaj: a etiqueta diz DT171814, INLINE FUEL FILTER, agosto de 2025, e a da peça, SOGEFI XEP 218, de julho de 2025; o anúncio cita a NS 200 FI, sem ano e sem citar a UG2; nenhuma cota; o anúncio mostra o código da peça",
+     "loja": "Mercado Livre (México)",
+     "vendedor": "DISTRIBUIDORA_MOTOPARTES_LM",
+     "data": "2027-01-01",
+     "sha256": "ed4ef0833f94b197c748030dc27ebf7e588b6e9ce55d7e69a732e6b927b3f36f"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT171814-filtro-gasolina-mlmx-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_863112-MLM107863935371_022026-F.webp",
+     "documento": "https://www.mercadolibre.com.mx/filtro-de-gasolina-bajaj-ns200-rs200-dominar400/up/MLMU3822463866",
+     "local": "foto 2 do anúncio \"Filtro De Gasolina Bajaj / Ns200/ Rs200/ Dominar400\"; peça nova, original, na caixa da Bajaj: a etiqueta diz DT171814, INLINE FUEL FILTER, agosto de 2025, e a da peça, SOGEFI XEP 218, de julho de 2025; o anúncio cita a NS 200 FI, sem ano e sem citar a UG2; nenhuma cota; o anúncio mostra o código da peça",
+     "loja": "Mercado Livre (México)",
+     "vendedor": "DISTRIBUIDORA_MOTOPARTES_LM",
+     "data": "2027-01-01",
+     "sha256": "844317e30cdc2e0d5df0357eec7569dc40831fea8df0dcb7353d01b1b608e9d9"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT171814-filtro-gasolina-mlmx-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_965334-MLM121675891951_112026-F.webp",
+     "documento": "https://www.mercadolibre.com.mx/filtro-de-gasolina-bajaj-ns200-rs200-dominar400/up/MLMU3822463866",
+     "local": "foto 3 do anúncio \"Filtro De Gasolina Bajaj / Ns200/ Rs200/ Dominar400\"; peça nova, original, na caixa da Bajaj: a etiqueta diz DT171814, INLINE FUEL FILTER, agosto de 2025, e a da peça, SOGEFI XEP 218, de julho de 2025; o anúncio cita a NS 200 FI, sem ano e sem citar a UG2; nenhuma cota; o anúncio mostra o código da peça",
+     "loja": "Mercado Livre (México)",
+     "vendedor": "DISTRIBUIDORA_MOTOPARTES_LM",
+     "data": "2027-01-01",
+     "sha256": "b41f315f3846366b36cea1fa7debd7dc6b836ca66097643ec28a47ee324c7b95"
     }
    ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "código: o da UG2 não foi achado; DT171814 é da versão anterior (catálogo Euro III/IV e loja Bajaj Matriz, \"Ns 200 FI\", sem ano)",
-    "3D: sem cota publicada",
-    "dúvida: a moto do Brasil tem o filtro? O manual BR (PDF p. 67, itens 8 e 8a) só o lista para a Dominar 250 e a 400"
+    "código: o da UG2 não foi confirmado (P117, 01/01/2027). O DT171814 é vendido novo, com etiqueta da Bajaj de agosto de 2025, para \"NS 200 FI\", RS 200 e Dominar 250 e 400, sem citar a UG2",
+    "dúvida: a UG2 tem o filtro por fora? A favor: o plano de manutenção dela manda trocá-lo, e a prancha 41 o desenha. Contra: a prancha 41 não o numera nem o lista, e o quadro é idêntico ao do catálogo de 2023, em que ele vem numerado: pode ser figura herdada. O catálogo da NS200 2025 (prancha 46), com a mesma bomba Aisan AA201375 da UG2, não desenha nem lista filtro em linha; e a tabela do manual BR (PDF p. 67, itens 8 e 8a) só o traz para a Dominar 250 e a 400. Só a concessionária, pelo chassi, ou olhar debaixo do tanque resolve",
+    "3D: sem cota publicada em nenhum anúncio do DT171814. Um filtro paralelo da KTM 390 (eBay 267809661880) traz cotas, mas tem outra forma e não serve. O corpo teria de 30 a 38 mm de diâmetro, conforme o bico seja de 6,3 ou 7,9 mm: suposição"
    ]
   },
   {
