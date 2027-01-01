@@ -7,9 +7,14 @@ import { grupoDe } from '../src/ui/embreagem/separar';
 import { v3 } from '../src/ui/tres';
 import { pecasDoGlb, solido, type Solido } from './glb';
 
-const SIMPLES = partesSimples(), daGeo = (g: THREE.BufferGeometry, c = new THREE.Vector3()) => { const p = (g.index ? g.toNonIndexed() : g).getAttribute('position'), t = new Float64Array(p.count * 3); for (let i = 0; i < p.count; i++) { t[i * 3] = (p.getX(i) + c.x) * 1000; t[i * 3 + 1] = (p.getY(i) + c.y) * 1000; t[i * 3 + 2] = (p.getZ(i) + c.z) * 1000; } return t; };
+const DETALHE: Record<string, string> = { plato: 'plato', cubo: 'cubo' }, SIMPLES = partesSimples(), daGeo = (g: THREE.BufferGeometry, c = new THREE.Vector3()) => { const p = (g.index ? g.toNonIndexed() : g).getAttribute('position'), t = new Float64Array(p.count * 3); for (let i = 0; i < p.count; i++) { t[i * 3] = (p.getX(i) + c.x) * 1000; t[i * 3 + 1] = (p.getY(i) + c.y) * 1000; t[i * 3 + 2] = (p.getZ(i) + c.z) * 1000; } return t; };
+/** O platô e o cubo do Blender, como a cena os põe: a forma simples deles é em fatias, e nas rampas as fatias se tocariam antes das peças. Milímetros, em volta do eixo. */
+function malhaDaPagina(nome: string): Float64Array {
+  const t = [...pecasDoGlb(`../public/pecas/detalhado/embreagem-${nome}.glb`).values()][0], o = new Float64Array(t.length), m = new THREE.Matrix4().makeRotationY(Math.PI / 2), v = new THREE.Vector3();
+  for (let i = 0; i < t.length; i += 3) { v.set(t[i], t[i + 1], t[i + 2]).applyMatrix4(m); o[i] = v.x; o[i + 1] = v.y; o[i + 2] = v.z; } return o;
+}
 /** As partes da embreagem que se conferem uma contra a outra, em volta do eixo dela. */
-export const SOLIDAS = SIMPLES.filter((p) => ['cesta', 'entrada', 'acionador'].includes(p.anda)).map((p) => ({ nome: p.nome, id: p.id, k: p.k ?? 0, t: daGeo(p.geo) }));
+export const SOLIDAS = SIMPLES.filter((p) => ['cesta', 'entrada', 'acionador'].includes(p.anda)).map((p) => ({ nome: p.nome, id: p.id, k: p.k ?? 0, t: DETALHE[p.nome] ? malhaDaPagina(DETALHE[p.nome]) : daGeo(p.geo) }));
 export const girada = (t: Float64Array, a: number) => { if (!a) return t; const o = t.slice(), c = Math.cos(a), s = Math.sin(a); for (let i = 0; i < t.length; i += 3) { o[i + 1] = t[i + 1] * c - t[i + 2] * s; o[i + 2] = t[i + 1] * s + t[i + 2] * c; } return o; };
 const aplica = (t: Float64Array, m: THREE.Matrix4) => { const v = new THREE.Vector3(), o = t.slice(); for (let i = 0; i < t.length; i += 3) { v.set(t[i] / 1000, t[i + 1] / 1000, t[i + 2] / 1000).applyMatrix4(m); o[i] = v.x * 1000; o[i + 1] = v.y * 1000; o[i + 2] = v.z * 1000; } return o; };
 /** Cada grupo que o separar do trem leva junto, num sólido só. */

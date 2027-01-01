@@ -6,7 +6,7 @@ centro saliente até 0,83 do raio e aba mais baixa em volta; furo de 0,36 do rai
 (uma com rampa e um vão que atravessa, e um bolso fundo). Os setores lisos ficam nas torres; as cavidades, nos braços do cubo.
 Da mesma família, para entender a construção e sem cota nenhuma: cubo da Pulsar N250 (YJR05011) e conjunto da Dominar 400 (F.C.C.).
 A aba fica 8 mm mais perto das torres do que na P110, porque os braços do cubo avançam para dentro do platô (P114).
-Supostos: todas as alturas, a caneca em volta dos braços do cubo, a forma das torres (largas, com ponta usinada), o furo do parafuso e os raios de canto. Nada foi extrudado de contorno de foto; nada medido.
+Supostos: todas as alturas, a caneca em volta dos braços do cubo, a forma das torres (largas, com ponta usinada) e as rampas dos dois lados delas (P118: o princípio vem do platô da Dominar 400 e do cubo da N250; o ângulo, não), o furo do parafuso e os raios de canto. Nada foi extrudado de contorno de foto; nada medido.
 X e Y são o x e o z da moto e Z = s, distância ao plano da engrenagem primária, para fora do motor. As medidas são as de lab/src/pecas/embreagem.ts:
 lab/test/embreagem3d.test.ts confere que a malha cabe no modelo simples. Trabalha em mm.
 """
@@ -35,9 +35,9 @@ ob = malha([(*pol(r, 2 * math.pi * i / NV), s) for i in range(NV) for r, s in pe
 # Torres: nascem na caneca, sobem entre os braços do cubo, passam pela janela e acabam em ponta usinada, onde a placa levantadora encosta. Entre o pé e ALTO os lados são os de `torre_em`
 for k in range(3):
     t, (b0, b1) = torre(k), torre_em(k, ALTO); d = .1 * G; lado = lambda s: (torre_em(k, s)[0] + d, torre_em(k, s)[1] - d)
-    base = solido([(setor(20.6 + E, 39.9, *lado(s), 1.2), s) for s in (CORPO - .7, 25, 26, 27, 28, 29)] + [(setor(20.6 + E, 38.4, *lado(30), 1.2), 30), (setor(20.6 + E, 36.8 - E, *lado(31), 1.2), 31)])
-    corpo = solido([(setor(20.6 + E, 36.8 - E, *lado(s), 1.5), s) for s in range(30, ALTO + 1)] + [(setor(21.2, 35.4, max(b0 + d, t - 19.5 * G), t + 14.5 * G, 3.0), 54.5), (setor(22.6, 33.6, max(b0 + d, t - 15 * G), t + 11.5 * G, 2.6), 56.5)])
-    ob = mais(ob, base, corpo, cone(6.6, 55, 6.2, PLACA - E, pol(RCOL, t), n=48))
+    corpo = solido([(setor(20.6 + E, 39.9 if s < 29.5 else 38.2 if s < 30.5 else 36.6 - E, *lado(s), 1.4), s) for s in [CORPO - .7] + [25, 27, 29, 30, 31, 33, 35, 38, 42, ALTO]]
+                   + [(setor(21.2, 35.4, max(b0 + d, t - 19.5 * G), t + 14.5 * G, 2.6), 54.5), (setor(22.6, 33.6, max(b0 + d, t - 13 * G), t + 11.5 * G, 2.2), 56.55)])
+    ob = mais(ob, corpo, cone(6.6, 56.48, 6.2, PLACA - E, pol(RCOL, t), n=48))
 ob = menos(ob, solido([(circ(21.0, n=NV), CENTRO - .5), (circ(20.1 + E, n=NV), CENTRO + .5), (circ(20.1 + E, n=NV), CORPO + 1)]))      # furo do meio, de uma vez
 # Cavidades: cada janela tem uma rampa do lado da torre e só atravessa do outro
 for k in range(3):
@@ -46,5 +46,6 @@ for k in range(3):
     ob = menos(ob, prisma(setor(24.2, 42.8, m + 5.5 * G, m + 17 * G, 1.6), CENTRO - 2, CORPO))
     ob = menos(ob, solido([(setor(23.9, 43.1, m - 34 * G, m - 1.5 * G, 2.6), CENTRO - 2), (setor(24.4, 42.6, m - 33 * G, m - 2.5 * G, 2.6), SALA - E)]))      # bolso
     ob = menos(ob, cil(3 + E, FURO, PLACA + 2, pol(RCOL, torre(k)), n=36))                                                                # rosca do parafuso
+aplicar(ob, "WELD", merge_threshold=0.15)      # pontos quase juntos das booleanas: sem soldar, a malha da moto inteira não alivia
 pronta(ob, "plato", .6, segmentos=2)
-exportar(SAIDA, REL, ["alturas", "forma, altura e rampa das torres", "profundidade dos bolsos", "furo dos parafusos", "raios de canto"])
+exportar(SAIDA, REL, ["alturas", "forma e altura das torres", "ângulo das rampas", "profundidade dos bolsos", "furo dos parafusos", "raios de canto"])

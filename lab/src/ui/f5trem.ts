@@ -6,7 +6,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { bielaManivela, cadeiaTorque, interpolar } from '../modelos/trem';
 import { capacidade } from '../modelos/embreagem';
 import { curvaTorque, entradaEmbreagem, trem, valor } from '../parametros';
-import { afastamento, AMPLIA, aperto, COTAS_EMBREAGEM, deslocar, LADO, M, passoCubo, PECAS_EMBREAGEM, refEmbreagem } from '../pecas/embreagem';
+import { afastamento, AMPLIA, aperto, COM_O_PLATO, COTAS_EMBREAGEM, deslocar, giroDoPlato, LADO, M, passoCubo, PECAS_EMBREAGEM, RAMPA, refEmbreagem } from '../pecas/embreagem';
 import { comY, esc, soma, sub, unit, type V3 } from '../pecas/freio-d';
 import { bielaEm, geometriaTrem, refTrem, trajetoCorrente } from '../pecas/trem-forca';
 import { grafo, peca } from '../pecas/grafo';
@@ -457,6 +457,9 @@ export function montarF5Trem(el: HTMLElement, arg?: string) {
       ...Object.fromEntries(PECAS_EMBREAGEM.map((id) => [id, LADO[id] === 'motor' ? aCesta : LADO[id] === 'cambio' ? aEntrada : 0])),
       'cambio.eixo_entrada': aEntrada, 'cambio.eixo_saida': aSaida, 'trans.pinhao': aSaida, 'trans.coroa': aRoda, 'roda.t': aRoda,
     };
+    // O platô, a placa e os parafusos recuam pelas rampas do cubo: giram um pouco contra ele. Ao separar, o platô se desenrosca.
+    const afastado = em.folga * AMPLIA, solta = (id: string) => deslocar(id, 0, 0, explosaoAgora, re.nF);
+    for (const id of COM_O_PLATO) ANG[id] -= giroDoPlato(afastado, 0) - (id === 'u17.5' ? Math.max(0, Math.min(RAMPA.topo - RAMPA.pe, solta('u17.9') - solta('u17.5'))) / RAMPA.avanco : 0);
     for (const [id, it] of itens) {
       const off = offs.get(id)!;
       off.lerp(v3(esc(it.explosao, estado.isolar === 'embreagem' ? 0 : estado.explosao)).add(it.extra), Math.min(1, dt * 8));
@@ -560,7 +563,7 @@ export function montarF5Trem(el: HTMLElement, arg?: string) {
   const cotas = h('details', { class: 'fatos' });
   cotas.innerHTML = '<summary>De onde vem cada medida da embreagem (e o que é suposto)</summary><table><tbody>'
     + COTAS_EMBREAGEM.map((c) => `<tr><td>${c.o}<br><small>${c.fonte}</small></td><td>${c.valor}</td><td><span class="selo ${c.origem === 'manual' ? 'oficial' : 'estimado'}">${c.origem === 'foto' ? 'pela foto' : c.origem}</span></td></tr>`).join('')
-    + '</tbody></table><p class="nota">A UG2 tem embreagem assistida e deslizante. As rampas que fazem isso não aparecem com clareza em nenhuma foto dos manuais, então não foram desenhadas. A tampa também não.</p>';
+    + '</tbody></table><p class="nota">A UG2 tem embreagem assistida e deslizante (<em>Assist &amp; Slipper</em>, no manual do proprietário). Nenhuma foto achada da NS200 mostra as rampas com clareza. As daqui seguem o princípio visto em peças da mesma família, <strong>que não são desta moto</strong>: o cubo da Pulsar N250 e o platô da Dominar 400. O ângulo delas, a folga e o afastamento são supostos e só dão forma ao desenho: não há ângulo, força nem torque de escape publicado, e nenhuma conta da página os usa. Esta página antiga só mostra a forma; <a href="#F5-TREM/rampas">as rampas em ação estão na página nova</a>. A tampa não foi desenhada.</p>';
   refs.before(cotas);
 
   atualizar();

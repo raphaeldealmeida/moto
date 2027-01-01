@@ -636,6 +636,8 @@ A face das torres e a construção por baixo (copos e rampas) não têm foto da 
 Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha.
 **Segunda rodada (escrita antes de julgar):** a correção é o degrau do platô mais brando e os lados inclinados dos braços e das torres (rampas da P118). O cubo passa a ser mostrado sobre uma mesa clara e com perspectiva, as duas versões do mesmo jeito: sem isso a aba, que fica 30 mm mais longe, parecia larga demais. A distância da câmera (400 mm) é suposta. Três juízes novos, mesmas perguntas e mesma meta; não há terceira rodada.
 
+**Resultado (01/01/2027):** itens 1 a 4 passam; **o item 5 não**. Primeira rodada: cubo 2,67 e platô 2,67 (anterior, 2,83 e 2,5). Segunda, com três juízes novos: **cubo 3,17 e platô 2,67** (anterior, 2,67 e 2,83), abaixo de 3,5. Queixa comum: a aba do cubo larga demais e as cavidades do platô rasas. Publicadas com a nota e o motivo na ficha. Laudo em `docs/lotes/conferencia-p114-p118.md`.
+
 ## P118: embreagem assistida e deslizante em 3D (regra escrita antes de desenhar as rampas e de julgar, 01/01/2027)
 
 **Só verificação.** Não há ângulo, força nem torque de escape publicado (P52): o desenho mostra o princípio, e nenhum número de rampa aparece na tela.
@@ -653,6 +655,8 @@ Passa se:
 **Gabarito:** Q1, o motor, pelos discos, empurra o platô contra a rampa do cubo, e a rampa o leva na direção que **aperta** os discos, somando-se às molas. Q2, a roda, pelo câmbio e pelo cubo, empurra a rampa do outro lado, que **afasta** o platô (vence parte das molas); os discos ficam menos apertados e **escorregam**. Q3, com a manete puxada quem afasta o platô é a haste, e os discos soltam de todo; na redução são as rampas, sem a manete, e só em parte (Q3 é informada, não decide).
 Sem navegador, as imagens saem do Blender com as peças, as posições, as cores e a câmera da página, e com os textos que a tela mostra escritos embaixo, **menos a resposta**. Uma correção é permitida depois da primeira rodada, com juízes novos.
 **Emenda ao modo de fazer as imagens (escrita antes de julgar):** em vez do Blender, a própria cena da página (`lab/src/ui/embreagem/cena.ts`) é montada sem navegador e desenhada por um programa, com a câmera, o corte, as setas, as cores e os nomes dela. É mais fiel: nada é remontado à mão. Luz e sombra são simplificadas. As três opções da pergunta também ficam de fora, para não darem a resposta. São sete telas: começo, meio e perto em cada passo, e a manete puxada.
+
+**Resultado (01/01/2027):** os quatro itens passam. Os três juízes acertaram as duas perguntas (3 de 3) na primeira rodada, e também a Q3. Depois dela, a legenda ganhou as setas e a linha embaixo da cena, o caminho da força, que eles pediram; isso não foi julgado. Nada foi visto num navegador. Laudo em `docs/lotes/conferencia-p114-p118.md`.
 
 ## Histórico
 
@@ -736,3 +740,5 @@ Sem navegador, as imagens saem do Blender com as peças, as posições, as cores
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
 | 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
 | 01/01/2027 | P116 · Lugar do motor no 3D (regra escrita antes, commit 005257b; só verificação) | nenhuma; fato novo `motor.virabrequim_altura`; `motor.inclinacao_cilindro` de 0,35 para 0,1745 rad | Virabrequim 20 mm mais baixo e cilindro a 10°, por sete figuras. Pares que se tocam: 104 para 101. Tampa do filtro com o duto passou na segunda rodada, no limite: 3,53 (3,47 na primeira; forma da P101, 2,73) |
+| 01/01/2027 | P114 · Copos das molas do cubo (regra escrita antes, commits f8ae80f, 6ae5ef2 e 7639931; só verificação) | nenhuma; nenhum fato mudou | Construção confirmada por quatro de cinco leitores; a profundidade (8 mm) é suposta. Juízes abaixo da meta nas duas rodadas: cubo 2,67 e 3,17, platô 2,67 e 2,67 |
+| 01/01/2027 | P118 · Embreagem assistida e deslizante em 3D (regra escrita antes, commits f8ae80f e 7639931; só verificação) | nenhuma; nenhum fato mudou | Sentido das rampas preso ao giro do cubo por teste; três de três juízes explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, sem número na tela |

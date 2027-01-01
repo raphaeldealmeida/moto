@@ -7,7 +7,7 @@ entre 0,36 e 0,68 do raio, braços de ~70°, ressalto de 0,35 R.
 Construção geral (dentes, aba, furo estriado, marcas de punção) das fotos da versão anterior (manual p. 6-10 a 6-13 e DT551401).
 Dentes do cubo: 30, os dos discos de aço contados na mesma prancha (P92); o raio deles segue o dos dentes dos discos.
 A foto mostra o lado dos dentes, com os braços lisos e fechados: os copos das molas abrem para fora e os braços avançam para o motor, como no cubo da Pulsar N250 (P114, docs/lotes/conferencia-p114-p118.md).
-Supostos: alturas, profundidade dos copos (os braços passam 8 mm dos dentes), roscas e raios de canto. Nada foi extrudado de contorno de foto.
+Supostos: alturas, ângulo das rampas dos braços (P118), profundidade dos copos (os braços passam 8 mm dos dentes), roscas e raios de canto. Nada foi extrudado de contorno de foto.
 As medidas são as do modelo simples (lab/src/pecas/embreagem.ts): lab/test/embreagem3d.test.ts confere que o detalhado cabe nele.
 Referencial ISO, origem no eixo e no plano da engrenagem primária; s cresce para fora do motor (y = −s). Trabalha em mm.
 """
@@ -87,7 +87,7 @@ for k in range(3):                                                              
 mais(ob, cone(18.6, 19.5 + E, 19.3 - E, 24 - E))                                          # ressalto do lado dos dentes
 mais(ob, cone(17.5 - E, 23.5, 17.0, 36.5 - E))                                            # e do lado da aba
 for k in range(3):
-    menos(ob, solido([(setor(20.0, 37.6, vao_em(k, s)[0] + .1 * G, vao_em(k, s)[1] - .1 * G, 1.5), s) for s in (TELA[0] - .1, TELA[0] + 1, TELA[0] + 2, TELA[1] + .5)]))        # a janela, na tela
+    menos(ob, solido([(setor(20.0, 37.6, vao_em(k, s)[0] + .1 * G, vao_em(k, s)[1] - .1 * G, 1.2), s) for s in (TELA[0] - .1, TELA[0] + 1, TELA[0] + 2, TELA[1] + .5)]))        # a janela, na tela
     c = pol(RCOL, braco(k))
     menos(ob, cone(10.4 - 2 * E, COPO + E, 10.4 - 2 * E, TELA[1] + 1, c, 64))             # copo fundo da mola, aberto para fora
     mais(ob, cone(6.0 - E, COPO - 0.5, 5.4, COPO + 2 - E, c, 48))                          # guia da mola
@@ -99,9 +99,9 @@ for k in range(10):                                                             
     menos(ob, bpy.context.active_object)
 for a in (1.2, 1.2 + math.pi):                                                            # marcas de punção na aba
     menos(ob, cone(1.0, S_PACK1 + 3.1, 1.3, S_PACK1 + 4.5, pol(49.5, a), 20))
-bisel, supos = 0.45, ["alturas", "quanto os braços avançam além dos dentes (8 mm)", "profundidade dos copos e guia das molas", "furos de óleo", "número de estrias (14)"]
+bisel, supos = 0.45, ["alturas", "quanto os braços avançam além dos dentes (8 mm)", "ângulo das rampas dos braços", "profundidade dos copos e guia das molas", "furos de óleo", "número de estrias (14)"]
 ob.name = QUAL
-aplicar(ob, "WELD", merge_threshold=0.01)
+aplicar(ob, "WELD", merge_threshold=0.08)      # pontos quase juntos das booleanas: sem soldar, a malha da moto inteira não alivia
 aplicar(ob, "BEVEL", width=bisel, segments=2, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True, harden_normals=False)
 ob.scale = (0.001,) * 3
 bpy.ops.object.select_all(action="DESELECT"); ob.select_set(True); bpy.context.view_layer.objects.active = ob

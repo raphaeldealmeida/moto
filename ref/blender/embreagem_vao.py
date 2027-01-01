@@ -8,8 +8,12 @@ import math
 G = math.pi / 180
 MEIA_JANELA, MEIA_TORRE = 25 * G, 23 * G
 torre = lambda k: math.pi / 2 + k * 2 * math.pi / 3
-vao_em = lambda k, s: (torre(k) - MEIA_JANELA, torre(k) + MEIA_JANELA)
-torre_em = lambda k, s: (torre(k) - MEIA_TORRE, torre(k) + MEIA_TORRE)
+# As rampas (P118): os dois lados inclinam para o mesmo lado, como uma rosca curta; adiantar a torre no giro do cubo (ângulo crescendo) a leva para fora, e aperta.
+# AVANCO (mm por radiano) é suposto: a foto da N250 mostra a inclinação, mas não dá o ângulo.
+AVANCO, PE, MEIO, TOPO, ALTO, DESVIO = 70, 24, 29.5, 35, 46, -3.5 * G
+inclina = lambda s: (s - MEIO) / AVANCO
+vao_em = lambda k, s: tuple(torre(k) + DESVIO + inclina(min(TOPO, max(PE, s))) + lado * MEIA_JANELA for lado in (-1, 1))
+torre_em = lambda k, s: (torre(k) + DESVIO - MEIA_TORRE + inclina(min(s, ALTO)), torre(k) + DESVIO + MEIA_TORRE + inclina(min(s, TOPO)))
 
 
 def setor(r0, r1, a0, a1, canto, n=18, nc=6):

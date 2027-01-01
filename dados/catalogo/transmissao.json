@@ -9560,7 +9560,7 @@
    "id": "u17.5",
    "nome": "Platô da embreagem",
    "sistema": "sis.transmissao",
-   "funcao": "Prato do lado do motor, com 3 torres que passam pelas janelas do cubo. Puxado para fora pelas molas, aperta os discos contra a aba do cubo; empurrado pela manete, solta.",
+   "funcao": "Prato do lado do motor, com 3 torres que passam pelas janelas do cubo. Puxado para fora pelas molas, aperta os discos contra a aba do cubo; empurrado pela manete, solta. Os lados inclinados das torres são as rampas da embreagem assistida e deslizante: acelerando, ajudam a apertar; reduzindo de uma vez, aliviam.",
    "noGrafo": true,
    "codigos": [
     {
@@ -9589,6 +9589,10 @@
       {
        "rota": "F5-TREM",
        "texto": "Ver funcionando"
+      },
+      {
+       "rota": "F5-TREM/rampas",
+       "texto": "Ver as rampas: acelerando e reduzindo"
       }
      ],
      "origem": "ref/blender/embreagem_plato_ug2.py (Blender 4.2), nível A (aproximado); cabe no modelo simples com folga de 0,15 mm (lab/test/embreagem3d.test.ts)",
@@ -9596,7 +9600,7 @@
       "catalogo/fotos/ug2-17-plato.png",
       "catalogo/fotos/YJP88014-embreagem-ns200-2024-99rpm-1.jpg"
      ],
-     "nota": "A foto da prancha 17 mostra a face do lado do motor, com a peça de pé sobre as torres: a sombra diz. Dela vêm o centro saliente até 0,83 do raio, a aba mais baixa em volta, o furo de 0,36 do raio com colar e os três pares de cavidades. Supostos: todas as alturas, a profundidade das cavidades, as rampas, o furo dos parafusos e as torres inteiras, que a foto não mostra (só a ponta de uma parece surgir atrás da aba). Na P114 a aba ficou 8 mm mais perto das torres, porque os braços do cubo avançam para dentro do platô: o centro sai 11,5 mm e, de pé sobre as torres, a sombra da aba cai de 25 para 20 mm (na foto, uns 16). Nada medido. Juízes às cegas na P114, primeira rodada: 2, 3 e 3 de 5 na face do motor, abaixo da meta de 3,5 (a forma da P110, na mesma rodada, 2,5 dos três; na rodada dela tinha tido 3,5). A única foto desta peça tem uns 90 px; a da loja 99rpm é a mesma.",
+     "nota": "A foto da prancha 17 mostra a face do lado do motor, com a peça de pé sobre as torres: a sombra diz. Dela vêm o centro saliente até 0,83 do raio, a aba mais baixa em volta, o furo de 0,36 do raio com colar e os três pares de cavidades. Supostos: todas as alturas, a profundidade das cavidades, as rampas, o furo dos parafusos e as torres inteiras, que a foto não mostra (só a ponta de uma parece surgir atrás da aba). Na P114 a aba ficou 8 mm mais perto das torres, porque os braços do cubo avançam para dentro do platô: o centro sai 11,5 mm e, de pé sobre as torres, a sombra da aba cai de 25 para 20 mm (na foto, uns 16). Nada medido. Juízes às cegas na P114, segunda rodada: 2,5, 2,5 e 3 de 5 na face do motor, abaixo da meta de 3,5 (a forma da P110, na mesma rodada, 3, 3 e 2,5): as cavidades são rasas e regulares demais, e o centro sai demais da aba. A única foto desta peça tem uns 90 px; a da loja 99rpm é a mesma. As rampas (P118) seguem só o princípio visto em peças da mesma família, que NÃO são da NS200: o cubo da Pulsar N250 e o conjunto da Dominar 400. O ângulo delas é suposto, e nenhuma conta o usa.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/ug2-17-plato.png",
@@ -9626,6 +9630,16 @@
         "versão anterior, na mesma rodada": 2.5
        },
        "laudo": "docs/lotes/conferencia-p114-p118.md"
+      },
+      {
+       "rodada": 2,
+       "cego": true,
+       "versoes": {
+        "P114 com as rampas, face do motor (média de 3 juízes)": 2.67,
+        "versão anterior, na mesma rodada": 2.83,
+        "face das torres (só plausibilidade)": 2.83
+       },
+       "laudo": "docs/lotes/conferencia-p114-p118.md"
       }
      ]
     },
@@ -9653,6 +9667,28 @@
      "vendedor": null,
      "data": "2027-01-01",
      "sha256": "419ba4476d62740722c3245b93cbe52edac9a60ed86e7caa63b135cdaf0be555"
+    },
+    {
+     "arquivo": "catalogo/fotos/00470516-familia-dominar400-plato-torres-cmp-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/07/produto/3350279/00470516-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/embreagem-cubo-plato-bajaj-dominar-d400-2023-a-2025-usado-original",
+     "local": "foto 1 do anúncio \"Embreagem Cubo Platô Bajaj Dominar D400 2023 a 2025 Usado Original\"; NÃO é da NS200: platô da Dominar 400, só para ver o princípio das rampas das torres; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "d275ef224bfc59e813f802ef38f2ae29184a86b4fb7a59a4258dfc897b123558"
+    },
+    {
+     "arquivo": "catalogo/fotos/00535422-familia-dominar400-plato-cmp-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/12/produto/3730121/00535422-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/plato-da-embreagem-c-detalhe-dominar-d400-2023-2025-original",
+     "local": "foto 1 do anúncio \"Platô da Embreagem Dominar D400 2023-2025 Original\"; NÃO é da NS200: platô da Dominar 400, só para ver o princípio das rampas das torres; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "f53a5ce320d30e5a6460106833f560cfd072b615964fa20ffadb740fa03dbc9a"
     }
    ],
    "compra": [],
@@ -9868,7 +9904,7 @@
    "id": "u17.9",
    "nome": "Cubo central da embreagem",
    "sistema": "sis.transmissao",
-   "funcao": "Estriado no eixo de entrada do câmbio. Os dentes de fora levam os discos de aço; a aba é a parede contra a qual o platô aperta o pacote; os três braços levam as molas em copos fundos.",
+   "funcao": "Estriado no eixo de entrada do câmbio. Os dentes de fora levam os discos de aço; a aba é a parede contra a qual o platô aperta o pacote; os três braços levam as molas em copos fundos. Os lados inclinados dos braços são as rampas em que as torres do platô encostam: um lado ao acelerar, o outro ao reduzir.",
    "noGrafo": true,
    "codigos": [
     {
@@ -9893,12 +9929,12 @@
      "fotos": [
       "catalogo/fotos/ug2-17-cubo.png"
      ],
-     "nota": "A foto da prancha 17 mostra o lado dos dentes, com os três braços lisos e fechados (quatro de cinco leitores sem contexto; a primeira leitura, com dois, empatou). É a construção do cubo da Pulsar N250 (YJR05011), que não é desta moto: os braços avançam para o motor, além dos dentes, e levam por fora os copos fundos das molas. Da foto vêm também as 3 janelas de 50°, entre 0,36 e 0,68 do raio, e o ressalto central; os 30 dentes são os dos discos de aço, da mesma prancha. Supostos: todas as alturas, quanto os braços passam dos dentes (8 mm), a profundidade dos copos, os furos de óleo e o número de estrias. Nada medido. Juízes às cegas na P114, primeira rodada: 2,5, 2,5 e 3 de 5, abaixo da meta de 3,5 (a forma anterior, na mesma rodada, 3, 3 e 2,5): na foto a aba lisa sobra menos para fora dos dentes e as janelas têm um lado inclinado. Pela construção, contra a peça da família: 3,5, 3,5 e 2,5 (a anterior, 2,5, 2,5 e 1,5).",
+     "nota": "A foto da prancha 17 mostra o lado dos dentes, com os três braços lisos e fechados (quatro de cinco leitores sem contexto; a primeira leitura, com dois, empatou). É a construção do cubo da Pulsar N250 (YJR05011), que não é desta moto: os braços avançam para o motor, além dos dentes, e levam por fora os copos fundos das molas. Da foto vêm também as 3 janelas de 50°, entre 0,36 e 0,68 do raio, e o ressalto central; os 30 dentes são os dos discos de aço, da mesma prancha. Supostos: todas as alturas, quanto os braços passam dos dentes (8 mm), a profundidade dos copos, os furos de óleo e o número de estrias. Nada medido. Juízes às cegas na P114, segunda rodada: 3, 3 e 3,5 de 5, abaixo da meta de 3,5 (a forma anterior, na mesma rodada, 2,5, 2,5 e 3): na foto os dentes chegam quase à borda, e aqui a aba sobra demais; e a janela da direita é maior que as outras. Pela construção, contra a peça da família: 3,5, 3,5 e 4 (a anterior, 2,5, 2 e 2,5). As rampas (P118) seguem só o princípio visto em peças da mesma família, que NÃO são da NS200: o cubo da Pulsar N250 e o conjunto da Dominar 400. O ângulo delas é suposto, e nenhuma conta o usa.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/ug2-17-cubo.png",
        "vista": "frente",
-       "iou": 0.643,
+       "iou": 0.659,
        "independente": false,
        "imagem": "pecas/detalhado/embreagem-cubo-conferencia-ug2.png",
        "nota": "foto oblíqua de uns 85 px, com sombra, usada também para ler a forma: o número diz pouco e não valida nada. Não há foto independente desta peça da UG2"
@@ -9921,6 +9957,21 @@
         "versão anterior, na mesma rodada": 2.83
        },
        "laudo": "docs/lotes/conferencia-p114-p118.md"
+      },
+      {
+       "rodada": 2,
+       "cego": true,
+       "versoes": {
+        "P114 com as rampas, semelhança com a foto (média de 3 juízes)": 3.17,
+        "versão anterior, na mesma rodada": 2.67
+       },
+       "laudo": "docs/lotes/conferencia-p114-p118.md"
+      }
+     ],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/rampas",
+       "texto": "Ver as rampas: acelerando e reduzindo"
       }
      ]
     }
@@ -9936,6 +9987,17 @@
      "vendedor": null,
      "data": "2026-12-24",
      "sha256": "02f6ac5cffea0db02de5e7058e605a65c872629b7e06c5a7ac3997ea66497258"
+    },
+    {
+     "arquivo": "catalogo/fotos/00470516-familia-dominar400-cubo-plato-cmp-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/07/produto/3350272/00470516-7.JPG",
+     "documento": "https://www.chapamotoparts.com.br/embreagem-cubo-plato-bajaj-dominar-d400-2023-a-2025-usado-original",
+     "local": "foto 1 do anúncio \"Embreagem Cubo Platô Bajaj Dominar D400 2023 a 2025 Usado Original\"; NÃO é da NS200: cubo da Dominar 400, só para ver o princípio das rampas dos braços; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "757442c35636a7bc30682754a96b593153a8c9e2611288b5887fb953a3795325"
     }
    ],
    "compra": [],

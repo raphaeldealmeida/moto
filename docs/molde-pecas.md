@@ -66,7 +66,7 @@ Todas as páginas de sistema estão no molde. A elétrica e o freio traseiro for
 | Freio traseiro (`F5-FREIOT`) | 6 perguntas | pastilhas | `pinca` (mesma página) | sim | nada: já está no molde |
 | Freio dianteiro (`F5`) | 8 perguntas | pastilhas, pinça, folga da direção | `pinca`; `legada` | sim | nada: já está no molde (P63.1) |
 | Suspensão traseira (`F5-SUSPT`) | 8 perguntas | nenhum | `passeio` (mesma página); `legada` | sim | nada: já está no molde (P63.2). Sem procedimento, o modo Desmontar fica com separar e cortar |
-| Trem de força e embreagem (`F5-TREM`) | 8 perguntas | corrente, embreagem | `embreagem` (mesma página, no passo 2); `legada`, `legada/embreagem`; `cambio` tem a página dele, no molde; `valvulas` também | sim | nada: já está no molde (P63.3) |
+| Trem de força e embreagem (`F5-TREM`) | 10 perguntas | corrente, embreagem | `embreagem` (mesma página, no passo 2); `rampas` (no passo 8); `legada`, `legada/embreagem`; `cambio` tem a página dele, no molde; `valvulas` também | sim | nada: já está no molde (P63.3) |
 | Câmbio (`F5-TREM/cambio`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/cambio` | sim | nada: já está no molde (P63.4). Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Válvulas (`F5-TREM/valvulas`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/valvulas` | sim | nada: já está no molde (P63.5). Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Arrefecimento (`F5-ARREF`) | 8 perguntas | radiador, termostato | `dentro` abre no passo 2 (bomba aberta); as antigas em `legada` e `legada/dentro` | sim | nada: já está no molde (P63.6). O líquido que acende por trecho (`arref/liquido.ts`) pode servir ao óleo; se servir, muda para um lugar comum |

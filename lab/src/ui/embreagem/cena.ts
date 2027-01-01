@@ -18,7 +18,7 @@ import { AMPLIA, AMPLIA_GASTO, brilhoDoCaminho, caminhoAceso, DAS_MOLAS, GASTO, 
 import type { VerE } from './definicao';
 import { NOMES, type NomeE } from './nomes';
 import { AJUSTE, ATE_O_PINHAO, CENTRO, COR, CORTE_EIXO, DO_CAMBIO, ELOS, juntar, lc, LUGAR_CAMBIO, LUGAR_MOTOR, partesSimples, pino, pintar as pintura, r, re, TINTAS, Z_PINHAO, type Anda } from './pecas';
-import { grupoDe, naEmbreagem, noTrem, type FocoE } from './separar';
+import { giroNaEmbreagem, grupoDe, naEmbreagem, noTrem, type FocoE } from './separar';
 
 type Lugar = 'simples' | 'cambio' | 'motor' | 'roda' | 'balanca';
 interface Viva { nome: string; id: string; m: THREE.Mesh; me: MaterialDeEstudio; anda: Anda; lugar: Lugar; grupo: string; k?: number; mola?: true; marca?: true; /** a peça que leva a tinta. */ em?: string; vis: number; aceso: number; veu: number }
@@ -78,15 +78,20 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
   // ---------- Força das molas ----------
   const E = v3(CENTRO.cesta), ponto = (s: number, y: number, z = 0) => new THREE.Vector3(E.x + s / 1000, E.y + y / 1000, E.z + z / 1000);
   const setas = [seta(ponto(37, 28, 10), ponto(59, 28, 10), 0.0013, 0xe0a000), seta(ponto(6, 40, 4), ponto(18, 40, 4), 0.0013, 0xe0a000)], brilhos = Array.from({ length: 4 }, () => { const c = clarao('#ff7a2c', 0.012); cena.add(c); return c; }); for (const x of setas) cena.add(x);
+  // As setas das rampas, no corte visto de cima. A do empurrão tem a cor de quem empurra; as amarelas dizem para onde o platô é levado.
+  const FORA = [41, -41].map((z) => seta(ponto(18, 31, z), ponto(47, 31, z), 0.0016, 0xffd000)), DENTRO = [41, -41].map((z) => seta(ponto(47, 31, z), ponto(18, 31, z), 0.0016, 0xffd000));
+  const RAMPAS = { motor: [seta(ponto(40, 31, -12), ponto(40, 31, 9), 0.002, 0xff8a14), ...FORA], roda: [seta(ponto(30, 31, -41), ponto(30, 31, -20), 0.002, 0x2f8cff), ...DENTRO], haste: [seta(ponto(104, 31), ponto(84, 31), 0.0016, 0xffd000)] }; for (const x of Object.values(RAMPAS).flat()) cena.add(x);
+  const toques = [ponto(31, 30, 13), ponto(27, 30, -16.5)].map((p) => { const c = clarao('#ffc400', 0.0075); c.position.copy(p); cena.add(c); return c; });   // onde a torre encosta: na rampa de acelerar, na de reduzir
 
   // ---------- Cortes ----------
-  const PLANOS = [new THREE.Plane(new THREE.Vector3(0, 0, -1), E.z), new THREE.Plane(new THREE.Vector3(0, -1, 0), E.y)], corte = { quarto: 0, meio: 0 };
+  const PLANOS = [new THREE.Plane(new THREE.Vector3(0, 0, -1), E.z), new THREE.Plane(new THREE.Vector3(0, -1, 0), E.y)], corte = { quarto: 0, meio: 0, rampas: 0 };
 
   // ---------- Quadro ----------
   const ex: Record<FocoE, number> = { embreagem: 0, trem: 0 }, off = new THREE.Vector3(), aux = new THREE.Vector3(), ang: Record<Anda, number> = { cesta: 0, entrada: 0, acionador: 0, vira: 0, saida: 0, roda: 0, parada: 0 }; let q!: QuadroE, tirou = false;
   const opaco = (m: THREE.MeshStandardMaterial, op: number) => { const t = op < 0.999; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = op; m.depthWrite = op > 0.6; };
   const mostra = (v: Viva): boolean => {
     const ver = q.ver, par = DO_PAR[(q.m.marcha || 1) as Par]; if (v.marca && !q.marcas) return false; if (v.nome === 'carcaca') return q.carcaca === 'tudo' && ver !== 'embreagem' && ver !== 'caminho'; if (v.grupo === 'cilindro' && !q.carcaca) return false; if (ver === 'tudo') return true; if (v.nome === 'marca_eixo' || v.nome === 'marca_estrias') return ver !== 'motor' && ver !== 'roda';
+    if (q.corte === 'rampas' && (v.grupo === 'primaria' || v.nome === 'eixo_vira')) return false;
     if (ver === 'caminho') return !['balanca', 'eixo_roda', 'cilindro'].includes(v.grupo) && (v.lugar !== 'cambio' || v.grupo === 'pinhao' || (q.m.marcha > 0 && par.includes(v.nome)) || v.nome.startsWith('eixo_'));
     return VISIVEL[ver].includes(v.grupo) || (ver === 'embreagem' && (v.nome === 'eixo_entrada' || v.nome === 'eixo_vira')) || (ver === 'motor' && v.nome === 'eixo_vira');
   };
@@ -104,12 +109,12 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
     q = novo; if (faltam === 0 && !vivas.has('marca_pneu')) pintarMarcas(); const { m, dt } = q, k = q.quente ? 1 : Math.min(1, dt * 6), em = m.embreagem();
     if (!tirou && moto.g.children.length) { tirou = true; tiraDaMoto(moto.g, (a, b) => a[0] > -0.4 && b[0] < 0.6 && b[1] < 0.74 && a[2] > -0.19 && b[2] < 0.19); }
     for (const f of ['embreagem', 'trem'] as const) { const d = q.abre[f] - ex[f]; ex[f] += Math.sign(d) * Math.min(Math.abs(d), q.quente ? 1 : dt / (d > 0 ? 3.6 : 1.8)); }
-    for (const f of ['quarto', 'meio'] as const) corte[f] = q.quente ? +(q.corte === f) : Math.max(0, Math.min(1, corte[f] + (q.corte === f ? dt : -dt) / 1.1));
+    for (const f of ['quarto', 'meio', 'rampas'] as const) corte[f] = q.quente ? +(q.corte === f) : Math.max(0, Math.min(1, corte[f] + (q.corte === f ? dt : -dt) / 1.1));
     // O corte entra de fora e avança até o eixo. Ao trocar o quarto pelo meio, o plano de cima se afasta para baixo.
-    const c = Math.max(corte.quarto, corte.meio); PLANOS[0].constant = E.z + 0.16 * (1 - suave(c)); PLANOS[1].constant = E.y - 0.18 * suave(corte.meio) + 0.16 * (1 - suave(c));
+    const c = Math.max(corte.quarto, corte.meio, corte.rampas), fora = 0.16 * (1 - suave(c)); PLANOS[0].constant = E.z + fora - 0.18 * suave(corte.rampas); PLANOS[1].constant = E.y + fora - 0.18 * suave(corte.meio) + 0.029 * suave(corte.rampas);   // o das rampas: um plano deitado, 29 mm acima do eixo
     const cortando = c > 0.004;
     Object.assign(ang, { cesta: m.aCesta, entrada: m.aEntrada, vira: m.theta, saida: m.aSaida, roda: m.aRoda });
-    const afast = em.folga * AMPLIA - (q.gasto * GASTO * AMPLIA_GASTO) / 1000, kMola = (re.molaMontada - afast) / re.molaMontada, sA = M.sAlmaFim;
+    const afast = em.folga * AMPLIA - (q.gasto * GASTO * AMPLIA_GASTO) / 1000, kMola = (re.molaMontada - afast) / re.molaMontada, sA = M.sAlmaFim, lado = em.rp.lado;
     for (const v of vivas.values()) {
       const quer = mostra(v); v.vis = q.quente ? +quer : esmaecer(v.vis, quer, dt); const casca = v.grupo === 'cilindro' || v.nome === 'carcaca'; v.veu += ((casca ? 0.13 : q.veu && v.lugar === 'cambio' && v.grupo !== 'pinhao' && !DO_PAR[(m.marcha || 1) as Par].includes(v.nome) ? 0.22 : q.veu && (v.grupo === 'roda' || v.grupo === 'balanca' || v.grupo === 'eixo_roda') ? 0.3 : q.lista === 'semaforo' && v.grupo === 'balanca' ? 0.14 : 1) - v.veu) * k;
       const op = v.vis * v.veu; v.m.visible = op > 0.02; v.m.castShadow = op > 0.6; if (!v.m.visible) continue; opaco(v.me.mat, op); v.m.renderOrder = op < 0.999 ? 5 : 0;
@@ -117,7 +122,7 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
       // Lugar: o afastamento da peça, na cena, e o giro dela em volta do próprio eixo.
       const d = noTrem(v.grupo, ex.trem), mv = q.mover[v.id]; off.set(d[0], d[1], d[2]); if (mv) off.add(aux.set(...mv)); if (v.grupo === 'embreagem' && v.nome !== 'ponta_entrada' && v.nome !== 'marca_eixo' && v.id !== 'embreagem.cesta') off.x += naEmbreagem(v.id, v.k ?? 0, ex.embreagem) + 1000 * deslocar(v.id, v.k ?? 0, afast, 0, re.nF); off.divideScalar(1000).applyQuaternion(volta[v.lugar]);
       if (v.lugar === 'simples') {
-        v.m.position.copy(v3(CENTRO[v.anda])).add(off); v.m.rotation.x = -ang[v.anda] + (v.marca ? (v.anda === 'cesta' ? q.tinta.cesta : v.anda === 'entrada' ? q.tinta.cubo : 0) : 0); if (v.mola) { v.m.scale.x = kMola; v.m.position.x += sA * (1 - kMola); }
+        v.m.position.copy(v3(CENTRO[v.anda])).add(off); v.m.rotation.x = -ang[v.anda] + (v.marca ? (v.anda === 'cesta' ? q.tinta.cesta : v.anda === 'entrada' ? q.tinta.cubo : 0) : 0) + (v.grupo === 'embreagem' ? giroNaEmbreagem(v.id, ex.embreagem, afast, lado) : 0); if (v.mola) { v.m.scale.x = kMola; v.m.position.x += sA * (1 - kMola); }
         if (v.nome.startsWith('faixa_')) { const i = (v.k ?? 0) / FORMAS_POR_DISCO, meio = re.sPack0 + i * (re.ef + re.ea) + re.ef / 2, e = 1 - (q.gasto * GASTO * AMPLIA_GASTO) / (re.nF * re.ef * 1000); v.m.scale.x = e; v.m.position.x += meio * (1 - e); }
       } else if (v.lugar === 'cambio') { const n = v.em ?? v.nome, p = pose(n, { ...m.caixa.estado, A: v.anda === 'entrada' && CAMBIO[n].anda === 'entrada' ? m.aEntrada : m.caixa.A }, 0); quat.setFromAxisAngle(X, p.a - (v.marca ? q.tinta.cubo : 0)); v.m.quaternion.copy(quat); aux.set(0, p.c[0] / 1000, p.c[1] / 1000); v.m.position.copy(aux).sub(aux.clone().applyQuaternion(quat)).add(off); v.m.position.x += (p.o[0] + (AJUSTE[n] ?? 0)) / 1000; v.m.position.y += p.o[1] / 1000; v.m.position.z += p.o[2] / 1000;
       } else if (v.lugar === 'motor') { const p = PARTES_VALV[v.nome].anda === 'parada' ? { a: 0, centro: [0, 0, 0], o: [0, 0, 0] } : poseValv(v.nome, { f: m.theta / RAD }); quat.setFromAxisAngle(Zc, p.a); v.m.quaternion.copy(quat); aux.set(p.centro[0] / 1000, p.centro[1] / 1000, p.centro[2] / 1000); v.m.position.copy(aux).sub(aux.clone().applyQuaternion(quat)).add(off); v.m.position.x += p.o[0] / 1000; v.m.position.y += p.o[1] / 1000; v.m.position.z += p.o[2] / 1000;
@@ -125,7 +130,7 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
       // A força por cima da cor da peça; o atrito, vermelho, nos discos.
       const doMotor = v.anda === 'cesta' || v.grupo === 'primaria' || v.grupo === 'vira', gira = v.marca ? 0 : doMotor ? q.lado.motor : v.anda === 'entrada' ? q.lado.cambio : 0, quente = v.id === 'embreagem.discos' || v.id === 'u17.7' ? q.calor : 0, alvo = quente > 0.02 ? 1.7 * quente : gira > 0 ? 1.5 * gira : quanto(v); v.aceso += (alvo - v.aceso) * (q.quente ? 1 : Math.min(1, dt * 9)); v.me.onda.cor.set(quente > 0.02 ? COR.calor : gira > 0 || q.ladosLigados ? (doMotor ? 0xffa030 : 0x4fc4ff) : COR.forca); v.me.onda.forca = v.aceso < 0.01 ? 0 : v.aceso;
     }
-    corrente(k); forcas(em.ap);
+    corrente(k); forcas(em.ap); dasRampas(em.rp, em.ap);
   }
   function corrente(k: number) {
     const { m, dt } = q, quer = ['tudo', 'transmissao', 'caminho'].includes(q.ver); visC = q.quente ? +quer : esmaecer(visC, quer, dt); void k; for (const e of elos) e.m.visible = visC > 0.02; if (visC <= 0.02) return; opaco(matC.mat, visC);
@@ -142,7 +147,13 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
   function forcas(ap: number) {
     const a = q.molas === null ? [0, 0, 0, 0] : molasAcesas(q.molas); setas.forEach((s, i) => { const op = (i ? a[2] : a[0]) * ap; s.visible = op > 0.02 && corte.meio > 0.95; for (const x of s.children as THREE.Mesh[]) (x.material as THREE.Material).opacity = op; });
     // Onde os discos se esfregam: um clarão em cada face de cima do corte.
-    brilhos.forEach((b, i) => { b.visible = q.calor > 0.03 && corte.quarto > 0.95; b.material.opacity = 0.6 * q.calor; b.position.copy(ponto(re.sPack0 * 1000 + 3 + i * 6.6, 0, 52)); });
+    brilhos.forEach((b, i) => { const deCima = corte.rampas > 0.95; b.visible = q.calor > 0.03 && (corte.quarto > 0.95 || deCima); b.material.opacity = 0.6 * q.calor; const s = re.sPack0 * 1000 + 3 + i * 6.6; b.position.copy(deCima ? ponto(s, 30, i % 2 ? 44 : -44) : ponto(s, 0, 52)); });
+  }
+  /** Cada seta cresce com o empurrão; a da manete, com a haste. */
+  function dasRampas(rp: { lado: number }, ap: number) {
+    const sim = corte.rampas > 0.95 && ex.embreagem < 0.02, t = ap > 0 ? q.m.torque : 0, poe = (l: THREE.Group[], x: number) => l.forEach((s, i) => { s.visible = sim && x > 0.06; s.scale.setScalar(0.5 + 0.5 * Math.min(1, x)); for (const m of s.children as THREE.Mesh[]) (m.material as THREE.Material).opacity = Math.min(1, x * 3) * (i ? 0.95 : 1); });
+    poe(RAMPAS.motor, rp.lado > 0.9 ? t : 0); const r = q.m.embreagem().rp.alivio; poe(RAMPAS.roda.slice(0, 1), rp.lado < -0.9 ? -t : 0); poe(RAMPAS.roda.slice(1), r > 0 ? 0.3 + 0.7 * r : 0); poe(RAMPAS.haste, 1 - ap);
+    toques.forEach((c, i) => { const x = i ? (rp.lado < -0.9 ? -t : 0) : rp.lado > 0.9 ? t : 0; c.visible = sim && x > 0.06; c.material.opacity = Math.min(1, 0.35 + 0.65 * x); });
   }
 
   // ---------- Clique e nomes ----------
@@ -153,7 +164,7 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
   }
   const spans = new Map<NomeE, HTMLElement>(); function criarNomes(nome: (t: string) => HTMLElement, selecionar: (id: string) => void) { for (const x of NOMES) { const d = nome(x.t); d.addEventListener('click', () => selecionar(x.id)); spans.set(x, d); } }
   function nomes(projeta: (d: HTMLElement, p: THREE.Vector3) => Chamada[], estreita: boolean): Chamada[] {
-    const e = ex.embreagem, t = ex.trem, lista = e > 0.96 ? (q.lista === 'passo' ? 'passo' : 'aberta') : t > 0.96 ? 'separado' : q.lista === 'passo' ? '' : q.lista; if ((e > 0.02 && e <= 0.96) || (t > 0.02 && t <= 0.96)) return []; if ((lista === 'meio' || lista === 'folgas') && corte.meio < 0.95) return []; if ((lista === 'quarto' || lista === 'lados') && corte.quarto < 0.95) return []; const out: Chamada[] = [];
+    const e = ex.embreagem, t = ex.trem, lista = e > 0.96 ? (q.lista === 'passo' ? 'passo' : 'aberta') : t > 0.96 ? 'separado' : q.lista === 'passo' ? '' : q.lista; if ((e > 0.02 && e <= 0.96) || (t > 0.02 && t <= 0.96)) return []; if ((lista === 'meio' || lista === 'folgas') && corte.meio < 0.95) return []; if ((lista === 'quarto' || lista === 'lados') && corte.quarto < 0.95) return []; if (lista === 'rampas' && corte.rampas < 0.95) return []; const out: Chamada[] = [];
     for (const x of NOMES) {
       if (!x.l.includes(lista) || (x.largo && estreita)) continue; const v = vivas.get(x.parte); if (x.parte === 'corrente' ? visC < 0.5 : !v?.m.visible || v.vis < 0.5) continue;
       const g = v?.grupo ?? 'corrente', d = noTrem(g, t), mv = q.mover[x.id]; aux.set(d[0], d[1], d[2]); if (mv) aux.add(p0.set(...mv)); if (x.s !== undefined && g === 'embreagem' && x.parte !== 'ponta_entrada' && x.id !== 'embreagem.cesta') aux.x += naEmbreagem(x.id, v?.k ?? 0, e) + 1000 * deslocar(x.id, v?.k ?? 0, q.m.embreagem().folga * AMPLIA, 0, re.nF);
@@ -161,5 +172,5 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
     }
     return out;
   }
-  return { pintar, acerta, criarNomes, nomes, pronta: () => faltam === 0, /** nenhuma marca à vista: dá para pintar em outro lugar. */ semMarcas: () => TINTAS.every((t) => (vivas.get(t.nome)?.vis ?? 0) < 0.02), montada: () => ex.embreagem < 0.02 && ex.trem < 0.02, aberta: () => ex.embreagem, cortada: () => Math.max(corte.meio, corte.quarto) };
+  return { pintar, acerta, criarNomes, nomes, pronta: () => faltam === 0, /** nenhuma marca à vista: dá para pintar em outro lugar. */ semMarcas: () => TINTAS.every((t) => (vivas.get(t.nome)?.vis ?? 0) < 0.02), montada: () => ex.embreagem < 0.02 && ex.trem < 0.02, aberta: () => ex.embreagem, cortada: () => Math.max(corte.meio, corte.quarto, corte.rampas) };
 }

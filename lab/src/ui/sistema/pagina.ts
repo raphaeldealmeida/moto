@@ -106,7 +106,8 @@ export function pagina<V extends string, F extends string, X extends object>(el:
   const dica = (m: Modo) => h('p', { class: 'nota sis-dica' }, def.paraQue[m]), pMexer = h('div', { class: 'sis-modo' }); pMexer.append(dica('mexer'));
   const marcaNomes = (onde: HTMLElement) => marca('Nomes das peças', true, (x) => { estado.nomes = x; }, onde);
   const pDesm = h('div', { class: 'sis-modo' }), ext = h('div', { class: 'comando3d' }), proc = h('div', { class: 'procedimento' });
-  const chCorte = new Map(def.cortes.map((c) => [c.v, marca(c.t, false, (x) => { deslizar(); if (x) { estado.sepAlvo = 0; poeSep(0); sis.aoEscolher({ corte: c.v }); } porCorte(x ? c.v : ''); Object.assign(estado, { camSolta: false, vista: x ? c.vista : TUDO.vista }); escolherVer(TUDO.v); selOnde.value = ''; }, ext)]));
+  const chCorte = new Map(def.cortes.map((c) => [c.v, marca(c.t, false, (x) => poeCorte(c, x), ext)]));
+  function poeCorte(c: { v: string; vista: string }, x: boolean) { deslizar(); if (x) { estado.sepAlvo = 0; poeSep(0); sis.aoEscolher({ corte: c.v }); } porCorte(x ? c.v : ''); Object.assign(estado, { camSolta: false, vista: x ? c.vista : TUDO.vista }); escolherVer(TUDO.v); selOnde.value = ''; }
   const porCorte = (v: string) => { estado.corte = v; for (const [x, poe] of chCorte) poe(x === v); };
   pDesm.append(dica('desmontar'), proc, ext, h('p', { class: 'nota' }, 'Para separar tudo de uma vez, use "Separar", na barra da cena.'));
   procedimentos(proc, def.pecas, (passo, desfazer) => {
@@ -254,6 +255,6 @@ export function pagina<V extends string, F extends string, X extends object>(el:
   return {
     est, margem, /** a moto translúcida. */ moto, estado, ida, palco, rotulos, /** painéis e lugares em que a página põe o que é dela. */ topo, pEnt, pMexer, numeros, leit, frase, mais, perguntas: vp,
     deslizar, fechar3d, arrumar, porModo, escolherVer, soltarOnde: () => { selOnde.value = ''; }, tocarOuNao, livreDoPasso, estreita, livre, topoLivre: () => topo_, medidas: () => ({ w: larg, h: alt, peTopo }),
-    seletor, marcaNomes, nome, projeta, selecionar, poe, porPe, porTempo, emLista, comecar, abrirEm,
+    seletor, marcaNomes, nome, projeta, selecionar, poe, porPe, porTempo, emLista, comecar, abrirEm, /** liga um corte sem trocar de modo. */ cortarEm: (v: string) => { const c = def.cortes.find((x) => x.v === v); if (c && estado.corte !== v) poeCorte(c, true); arrumar(); },
   };
 }

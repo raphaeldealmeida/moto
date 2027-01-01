@@ -5,6 +5,7 @@ import { fato } from '../src/fatos';
 import { afastamento, AMPLIA, aperto, deslocar, geometriaEmbreagem, LADO, lugaresDetalhe, M, passoCubo, PECAS_EMBREAGEM, refEmbreagem } from '../src/pecas/embreagem';
 import type { Forma } from '../src/pecas/freio-d';
 import { refTrem } from '../src/pecas/trem-forca';
+import { giroNaEmbreagem } from '../src/ui/embreagem/separar';
 import { pecasDoGlb } from './glb';
 
 const r = refTrem(), g = geometriaEmbreagem(r), e = refEmbreagem(), lc = r.ladoCorrente;
@@ -40,7 +41,7 @@ function solido(id: string, k: number, f: Forma): Solido {
 const solidos = g.flatMap((x) => x.formas.map((f, k) => solido(x.id, k, f)));
 
 function colisoes(afast: number, ex: number): string[] {
-  const out: string[] = [], tol = 2e-5;
+  const out: string[] = [], tol = 2e-5, passos = (id: string) => (((Math.round((giroNaEmbreagem(id, ex, afast, 0) * NA) / (2 * Math.PI)) % NA) + NA) % NA);      // quanto a peça gira contra o cubo, em casas do mapa
   const pos = solidos.map((s) => { const d = deslocar(s.id, s.k, afast, ex, e.nF); return [s.s0 + d, s.id === 'u17.10' && ex === 0 ? s.s1 - afast : s.s1 + d]; });
   for (let a = 0; a < solidos.length; a++) for (let b = a + 1; b < solidos.length; b++) {
     const A = solidos[a], B = solidos[b];
@@ -49,7 +50,7 @@ function colisoes(afast: number, ex: number): string[] {
     // a exceção são as abas dos discos nas fendas da cesta, que são do mesmo lado.
     const juntos = LADO[A.id] === LADO[B.id];
     let n = 0;
-    if (juntos) for (let i = 0; i < A.mapa.length; i++) n += A.mapa[i] & B.mapa[i];
+    if (juntos) { const ga = passos(A.id), gb = passos(B.id); for (let i = 0; i < NR; i++) if (A.raios[i] & B.raios[i]) for (let j = 0; j < NA; j++) n += A.mapa[i * NA + ((j - ga + NA) % NA)] & B.mapa[i * NA + ((j - gb + NA) % NA)]; }
     else for (let i = 0; i < NR; i++) n += A.raios[i] & B.raios[i];
     if (n) out.push(`${A.id}[${A.k}] × ${B.id}[${B.k}]: ${n}`);
   }
