@@ -90,16 +90,16 @@ def tanque(P, dois, SAIDA):
 
 
 # ---------- bancos ----------
-PILOTO = [   # P95: borda de baixo lida de novo nas fotos giro-05 e giro-11 (média dos dois lados), até 34 mm mais alta na frente
+PILOTO = [   # P95: borda de baixo lida de novo nas fotos giro-05 e giro-11 (média dos dois lados), até 24 mm mais alta na frente
     [(.196, 0, .866), (.196, .055, .866), (.196, .104, .862), (.200, .120, .855), (.204, .124, .842)],
     [(.250, 0, .855), (.250, .058, .857), (.250, .112, .848), (.255, .131, .822), (.264, .132, .790)],
     [(.300, 0, .842), (.300, .060, .845), (.300, .116, .832), (.303, .137, .800), (.316, .134, .747)],
     [(.360, 0, .832), (.360, .058, .834), (.360, .110, .818), (.360, .138, .782), (.360, .133, .7425)],
     [(.430, 0, .829), (.430, .050, .830), (.430, .096, .815), (.430, .136, .775), (.430, .133, .7495)],
     [(.500, 0, .845), (.497, .044, .845), (.495, .086, .828), (.495, .132, .776), (.495, .132, .753)],
-    [(.537, 0, .871), (.537, .041, .869), (.545, .083, .848), (.550, .129, .785), (.550, .131, .763)],
-    [(.566, 0, .882), (.566, .044, .878), (.582, .096, .848), (.594, .128, .808), (.595, .130, .782)],
-    [(.590, 0, .880), (.592, .050, .874), (.632, .114, .826), (.640, .126, .822), (.640, .127, .812)],
+    [(.537, 0, .871), (.537, .041, .869), (.545, .083, .848), (.550, .129, .785), (.550, .131, .7575)],
+    [(.566, 0, .882), (.566, .044, .878), (.582, .096, .848), (.594, .128, .802), (.595, .130, .7755)],
+    [(.590, 0, .880), (.592, .050, .874), (.632, .114, .826), (.640, .126, .815), (.640, .127, .801)],
 ]
 GARUPA = [   # vista de cima, alarga até um terço da frente e afina no nariz (anúncio JL191004)
     [(-.078, 0, .949), (-.078, .034, .949), (-.074, .058, .943), (-.071, .066, .929), (-.069, .076, .910)],
@@ -117,7 +117,7 @@ TIRA_PILOTO = [(.268, .082), (.262, .098), (.300, .112), (.345, .108), (.390, .0
 
 def bancos(P):
     for G in (PILOTO, GARUPA):
-        h = (-.002, .004) if G is PILOTO else (-.004, -.003); L = [list(l) + [tuple(R(*l[-1]) + R(0, -.006, h[0])), tuple(R(*l[-1]) + R(0, -.018, h[1]))] for l in G]          # a borda de baixo enrola para dentro; a do piloto passa por cima da aba da tampa lateral
+        h = (.004, .021) if G is PILOTO else (-.004, -.003); L = [list(l) + [tuple(R(*l[-1]) + R(0, -.006, h[0])), tuple(R(*l[-1]) + R(0, -.018, h[1]))] for l in G]          # a borda de baixo enrola para dentro; a do piloto passa por cima da aba da tampa lateral
         P("banco", dobra([espelha_linha(l) for l in L], 65, 73, qv=(2, 4, 8, 10) if G is PILOTO else (2, 10)))
     # o tecido imita uma trama, posta no material do site (moto-cores.ts); nas tiras ele é liso, no mesmo nível da espuma: não há relevo nem risco
     for G, tiras in ((GARUPA, TIRA), (PILOTO, TIRA_PILOTO)):
