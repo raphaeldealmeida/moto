@@ -138,12 +138,16 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | aberta |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
-| P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | aberta |
+| P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
 | P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
-| P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | aberta |
+| P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | feito (01/01/2027) |
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
 | P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | aberta |
 | P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
+| P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | aberta |
+| P127 | Aula "Quadro e direção" | aula | aberta |
+| P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
+| P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1324,6 +1328,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** achar a linha da corrente por fonte ou por foto com escala (pneu, cubo, coroa) e acertar a balança e o pivô com ela; desviar a mangueira e a torre.
 **Pronto:** os 10 pares saem da lista ou ganham o motivo escrito; páginas do trem de força, da suspensão traseira e do freio traseiro conferidas; testes passam.
 **Não fazer:** mudar os fatos do monoshock sem fonte nem a conta de experimento; encolher peça para caber.
+**Da P122 (01/01/2027):** nas fotos do giro, com as câmeras novas, o pivô da balança fica a 401–405 mm do chão; no 3D está a 381.
 
 ## P112: tampa da bomba d'água e cilindro mestre dianteiro
 
@@ -1391,6 +1396,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P120: endereço que guarda a visão da moto inteira
 
+**Feito (01/01/2027):** o endereço de `#MOTO` e de `#MOTO/<peça>` guarda a visão (câmera, modo, cor, separação, transparência, foco e foto), com o botão "Copiar link desta visão". A conta está em `lab/src/ui/moto-visao.ts`; testes em `moto-visao.test.ts`, `moto-endereco.test.ts` e, no Chrome, `tests/moto-endereco.mjs`. Conferido no Chrome em 1300 e 390 px: câmera a 0,00 mm e imagem igual em sete visões, colar, voltar, endereço estragado e copiar. Não guarda tema, tamanho da janela nem tela cheia.
+
 **Pedido do dono (01/01/2027):** `#MOTO/p36.6` já leva a uma peça, mas quem abre `#MOTO`, gira e entra em "Peças por dentro" continua com o mesmo endereço. Ele quer mandar o endereço do que está vendo, no lugar de um print, inclusive para relatar erro.
 **Ler:** `lab/src/ui/moto.ts` (câmera, `modo`, `cor`, `comparando`, `foco`, `esconder`, controles `op` e `ex`, tela cheia); `lerRota` e `abrir` em `lab/src/main.ts`; `tests/moto-cheia.mjs`, `tests/navegacao.mjs`, `tests/assuntos.mjs`.
 **Fazer:**
@@ -1412,6 +1419,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P122: casca alta em relação às rodas
 
+**Feito (01/01/2027):** a casca estava alta só dos lados, por erro de elevação das câmeras guardadas: quadro, abas, quilha, radiador e tampas laterais desceram 10,5 mm, a tampa do magneto 15 e o escape 16,5 (`ref/blender/casca_lugar.py`); tanque, rabeta e topo do banco ficam. Motor de dentro e carcaça: de 20 para 4,6 mm em altura; silhueta de 0,9126 para 0,9173; três juízes às cegas preferiram a nova (retoques finais não julgados de novo). Só verificação; laudo em `docs/lotes/altura-casca-p122.md`.
+
 **Origem (01/01/2027):** P116. Quadro e carcaça da casca estão 14 a 20 mm altos em relação às rodas, e o motor de dentro aparece até uns 20 mm abaixo da carcaça de fora.
 **Fazer:** depois da P94, medir nas fotos do giro e acertar o que for da casca, sem perder a silhueta.
 **Pronto:** motor de dentro e carcaça de fora a menos de 8 mm um do outro, ou o motivo; silhueta por foto igual ou melhor; testes passam.
@@ -1424,6 +1433,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 ## P124: nomes de peça fora do quadro
 
 **Origem (01/01/2027):** teste de câmera da P116. "Embreagem", na vista do câmbio (6 % para fora); "Roda traseira", no semáforo (3 %; 55 % no celular); "Três fios", no alternador de frente (13 %; 35 % no celular). Já era assim antes da P116.
+**Mais dois, vistos nas telas da P116:** em `#F5-ARREF`, passo 1, a bomba d'água passa do fundo da área livre, atrás dos leitores; em `#F5-OLEO`, passo 5, o nome "Pistão: encostado" fica atrás do manômetro (a página pode declarar o manômetro em `pg.margem.quadros`, como a da injeção faz com a lente).
 **Fazer e pronto:** o ponto de cada nome dentro do quadro, na tela larga e no celular, e as três exceções fora de `lab/test/vistas-motor.test.ts`.
 
 ## P125: traseira do tanque interno
@@ -1431,3 +1441,38 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P94. Os suportes de trás do tanque entram 5,0 mm na capa e os prisioneiros 1,1 mm; a escala do tanque pode errar 4 %, uns 15 mm ali atrás.
 **Fazer:** achar foto ou cota que prenda a escala da traseira; acertar suportes e prisioneiros no tanque, e não na capa. Se sobrar tempo, na capa: aresta do lado mais viva, painel preto mais saliente, degrau dos assentos mais nítido.
 **Pronto:** nenhuma parte do tanque entra na capa, ou o motivo; lugar da bomba e da mangueira iguais; testes passam.
+
+## P126: direção por dentro, em 3D
+
+**Pedido do dono (01/01/2027):** primeira de três, com a P127 e a P128. Hoje há só formas simples (`direcao.coluna`, `direcao.rolamentos`, mesas, `garfo.tubos`, `direcao.guidao`), o E009 (cáster e trail) e a manutenção (`proc.folga_direcao`, porca a 49 N·m, graxa).
+**Conferir primeiro:** na UG2, o tipo dos rolamentos (esferas soltas, em gaiola ou roletes cônicos), os códigos, os batentes e a trava; e se o cáster de 26° e o trail de 85 mm, que são do manual da carburada (garfo convencional), valem para ela (garfo invertido). Sem fonte da UG2, dizer de qual versão veio, como manda a ordem das fontes.
+**Ler:** `experimentos/E009-geometria-de-direcao.md`, `lab/src/modelos/direcao.ts`; `proc.folga_direcao` em `dados/grafo.json`; `dados/manutencao/suspensao.json` e `rodas_guidao.json`; pranchas 25, 38 e 39 da UG2; `docs/molde-pecas.md`; skills `mecanismo-vivo` e `referencias`.
+**Fazer:**
+1. Peças principais em 3D por foto: coluna com a mesa inferior, mesa superior, pistas e rolamentos, porca de ajuste, porca ou parafuso de cima, guarda-pó e o tubo da caixa de direção do quadro. Inventário por juiz sem contexto e julgamento às cegas, pela regra do projeto.
+2. Página no molde de sistema, `#F5-DIRECAO`, com corte, vista explodida reversível e roteiro em perguntas: o que gira e o que fica parado; por que dois rolamentos; folga certa, frouxa e apertada demais, com o que se sente no guidão em cada uma; batentes; e o trail desenhado no chão, que muda ao esterçar.
+3. Controle do esterço, com a conta do E009 (a mesma função, sem conta nova), e o procedimento da folga em "Desmontar".
+4. Ligar com a Aula 16, o E009, a manutenção e as fichas em `comum/assuntos.js`; menu de Peças.
+**Pronto:** dúvida dos rolamentos e da geometria resolvida ou escrita na ficha; três juízes sem contexto explicam, só pela tela, para que servem os rolamentos e como se percebe folga e aperto; nada se atravessa de batente a batente nem ao separar; celular, claro e escuro conferidos; testes passam.
+**Não fazer:** inventar tamanho de folga, torque de esterço ou ângulo do batente como medida (o do E009 é calibrado pelo raio de giro, e continua dito assim); mexer na casca da moto.
+
+## P127: aula "Quadro e direção"
+
+**Pedido do dono (01/01/2027):** segunda das três; depois da P126, para levar à página dela.
+**Ler:** `aulas/16-suspensao.html` (parte de geometria, para não repetir), `aulas/08-transmissao-final.html` como modelo de tamanho, `aulas/lesson.js`, `comum/assuntos.js`; E001, E009 e E010; manuais: "Perimeter type, pressed steel" (carburada), "Bastidor perimetral" (FI ABS) e "Tipo Perimetral" (UG2).
+**Fazer:** aula nova no padrão das outras, com esboço antes e desenho próprio que se mexe: o que o quadro segura; perimetral comparado com berço e treliça; por onde a força passa ao frear, acelerar e passar num buraco; caixa de direção, cáster e trail; por que a moto se equilibra andando (efeito do trail, do giro das rodas e de quem pilota, sem dar um só como causa); cuidados e sinais de quadro torto ou de direção com folga. Perguntas no fim, glossário e ligações de assunto.
+**Pronto:** os textos de geometria da Aula 16 e da aula nova não se contradizem; três juízes sem contexto respondem às perguntas só pela aula; cada número com fonte e versão; `tests/assuntos.mjs`, `navegacao.mjs` e `tema.mjs` passam; celular, claro e escuro conferidos.
+**Não fazer:** dar rigidez em número (o manual da versão anterior só diz "3 vezes mais rigidez lateral" que outro quadro: citar como frase do fabricante); setas soltas sobre o desenho sem peça que as explique.
+
+## P128: quadro em 3D, sozinho
+
+**Pedido do dono (01/01/2027):** terceira das três. Espera a P122 (altura do quadro na casca), a P121 com a P111 (pivô da balança) e a P127 (as forças que ele vai mostrar).
+**Ler:** ficha `u25.1` (52JL1045, 4 fotos com o motor montado) e `p27.1`; prancha 25 da UG2; `lab/public/pecas/detalhado/susp-t-quadro.glb`; quadro da casca em `ref/blender/casca_ug2*.py`; laudos da P116 e da P122; skills `referencias` e `mecanismo-vivo`.
+**Fazer:** procurar fotos do quadro nu por três ângulos ou mais; modelar quadro e subchassi, com a caixa de direção da P126; marcar onde prendem motor, balança, amortecedor, apoios, tanque e banco; página ou vista com três situações (frear, acelerar, buraco) que acendem o caminho da força, com a mesma explicação da aula; pôr na ficha e na moto inteira, no lugar do trecho simples.
+**Pronto:** pontos de fixação a menos de 5 mm dos lugares do motor, do pivô e do amortecedor já no 3D, ou o motivo; juízes às cegas com média de 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
+**Não fazer:** calcular rigidez, tensão ou deformação (sem espessura dos tubos nem valor publicado para conferir); se só houver foto com o motor montado, dizer que partes foram supostas.
+
+## P129: acertos da casca vistos na P122
+
+**Origem (01/01/2027):** P122. A comparação com a foto em `#MOTO` ainda usa as câmeras antigas, ajustadas pela própria casca; as novas saem dos pneus e da carroceria e existem para oito fotos.
+**Fazer:** achar as câmeras das seis fotos que faltam e trocar na página; tampas laterais (ponta de baixo uns 10 mm baixa, peça uns 8 mm para trás); parafuso lateral da capa (uns 52 mm à frente do lugar); para-lama dianteiro (10 a 14 mm alto) e copo do freio traseiro (uns 10 mm alto).
+**Pronto:** comparação com a foto melhor ou igual em cada uma das 14; cada peça dentro da faixa da medida; notas das formas mantidas, ou julgadas de novo se a malha mudar; testes passam.
